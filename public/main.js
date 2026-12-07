@@ -32,7 +32,7 @@ function activateAllCubes() {
         }
       });
   });
-  showNotification('Success! You now have access to all university programs.');
+  // (unlock message is shown by onLoginUnlocked)
 }
 
 // ===
