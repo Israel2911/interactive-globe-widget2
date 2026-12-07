@@ -285,7 +285,9 @@ const usaContent = [
   { university: "California Baptist University", logo: "https://static.wixstatic.com/shapes/d77f36_efa51305eeef47e2b02a13e35d17e251.svg", programName: "Int'l Exchange", programLink: "https://calbaptist.edu/admissions-aid/international/international-programs/", applyLink: "https://www.globaleducarealliance.com/6?partner=CaliforniaBaptistUniversity" },
   { university: "LeTourneau University", logo: "https://static.wixstatic.com/media/d77f36_2f89b58cab8349eabfafae4ee16e68a2~mv2.png", programName: "Aviation", programLink: "https://www.letu.edu/academics/aviation/index.html", applyLink: "https://www.globaleducarealliance.com/6?partner=LeTourneauUniversity" },
   { university: "LeTourneau University", logo: "https://static.wixstatic.com/media/d77f36_2f89b58cab8349eabfafae4ee16e68a2~mv2.png", programName: "Engineering", programLink: "https://www.letu.edu/academics/engineering/index.html", applyLink: "https://www.globaleducarealliance.com/6?partner=LeTourneauUniversity" },
-  null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
+  { university: "Trinity International University (TIU Global)", logo: "TIU_LOGO_URL", programName: "Online\nDegrees", programLink: "TIU_FLYER_URL", applyLink: "https://www.globaleducarealliance.com/6?partner=TIUGlobal" },
+  { university: "Trinity International University (TIU Global)", logo: "TIU_LOGO_URL", programName: "MA in\nLeadership", programLink: "TIU_MA_BROCHURE_URL", applyLink: "https://www.globaleducarealliance.com/6?partner=TIUGlobal" },
+  null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
 ];
 
 const indiaContent = [
