@@ -35,7 +35,7 @@ if cases:
     out.append('<h2>Case studies</h2>')
     for c in cases:
         out.append(f"<h3>{e(c['title'])} ({e(c['type'])})</h3><p>{e(c['story'])} <strong>Lesson:</strong> {e(c['lesson'])}</p>")
-out.append(f'<p>Updated {datetime.date.today().isoformat()}. Published by Global Educare Alliance. General information, not immigration advice.</p></details></section>')
+out.append(f'<p>Updated {datetime.date.today().isoformat()}. Published by the Global Educare Alliance REAL Engine. General information, not immigration advice.</p></details></section>')
 summary = '\n'.join(out)
 
 faq = [{"@type": "Question", "name": f"What does the latest {c['region']} policy change mean for international students?",
@@ -44,9 +44,9 @@ graph = {"@context": "https://schema.org", "@graph": [
     {"@type": "Organization", "@id": "https://rajaratnams.wixsite.com/global-educare-allia#org", "name": "Global Educare Alliance",
      "url": "https://rajaratnams.wixsite.com/global-educare-allia", "areaServed": ["Canada", "Malaysia", "Southeast Asia"],
      "description": "Canada-based international education advisory connecting students with partner universities, with a focus on Malaysia and Southeast Asia."},
-    {"@type": "WebPage", "@id": SITE, "url": SITE, "name": "Global Education Insights", "dateModified": datetime.date.today().isoformat(),
+    {"@type": "WebPage", "@id": SITE, "url": SITE, "name": "REAL Engine: Global Education Insights", "dateModified": datetime.date.today().isoformat(),
      "publisher": {"@id": "https://rajaratnams.wixsite.com/global-educare-allia#org"}, "inLanguage": "en"},
-    {"@type": "Dataset", "name": "International student mobility and study-to-work indicators",
+    {"@type": "Dataset", "name": "REAL Engine: international student mobility and study-to-work indicators",
      "description": "Latest official international student numbers by destination, study-to-work rules and policy changes, each with its source.",
      "url": SITE, "creator": {"@id": "https://rajaratnams.wixsite.com/global-educare-allia#org"}, "dateModified": datetime.date.today().isoformat(),
      "isBasedOn": [s['url'] for s in sources if s.get('tier', '').startswith('Official')][:25]},
