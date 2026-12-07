@@ -1722,6 +1722,8 @@ if (event.data && event.data.type === 'SSO_TOKEN' && event.data.token) {
   // FLOWS - student mobility data from Wix CMS → ticker
   if (event.data && event.data.type === 'FLOWS' && Array.isArray(event.data.items)) {
     renderFlowTicker(event.data.items);
+    if (Array.isArray(event.data.insights)) renderInsightRail(event.data.insights);
+    renderMovers(event.data.items);
     return;
   }
 
@@ -1818,4 +1820,73 @@ function renderFlowTicker(items) {
       <span class="meta">${esc(f.period)}</span></span>`;
   }).join('');
   bar.hidden = false;
+}
+
+
+// ===== Side insight cards (country cards with 🟢 opportunity / 🟠 plan-for points) =====
+function escHtml(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
+function fmtDate(d) { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }); }
+
+function renderInsightRail(points) {
+  const rail = document.getElementById('insight-rail');
+  const box = document.getElementById('insight-cards');
+  if (!rail || !box || !points.length) return;
+  const groups = [];
+  points.forEach(p => {
+    const key = p.country + '|' + p.card;
+    let g = groups.find(x => x.key === key);
+    if (!g) { g = { key, country: p.country, card: p.card, points: [] }; groups.push(g); }
+    g.points.push(p);
+  });
+  box.innerHTML = groups.map(g => `
+    <article class="icard">
+      <div class="icard-head"><span class="icard-chip">${escHtml(g.country)}</span><span class="icard-title">${escHtml(g.card)}</span></div>
+      ${g.points.map(p => {
+        const url = safeUrl(p.sourceUrl);
+        const when = fmtDate(p.asOf);
+        return `<div class="ipoint" tabindex="0">
+          <div class="ipoint-top"><span class="idot ${p.kind === 'plan' ? 'plan' : 'opportunity'}"></span><span>${escHtml(p.title)}</span></div>
+          <div class="ipoint-detail">${escHtml(p.detail)}
+            ${url ? `<a class="ipoint-src" href="${escHtml(url)}" target="_blank" rel="noopener">${escHtml(p.source)}${when ? ' · ' + when : ''} ↗</a>` : ''}
+          </div></div>`;
+      }).join('')}
+    </article>`).join('');
+  box.querySelectorAll('.ipoint').forEach(el => {
+    const t = () => el.classList.toggle('open');
+    el.addEventListener('click', e => { if (e.target.closest('a')) return; t(); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } });
+  });
+  const btn = document.getElementById('insight-toggle');
+  if (btn && !btn.dataset.bound) {
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', () => {
+      const mobile = window.matchMedia('(max-width:900px)').matches;
+      const cls = mobile ? 'open-mobile' : 'collapsed';
+      rail.classList.toggle(cls);
+      const shown = mobile ? rail.classList.contains('open-mobile') : !rail.classList.contains('collapsed');
+      btn.textContent = shown ? 'Insights ▾' : 'Insights ▸';
+      btn.setAttribute('aria-expanded', String(shown));
+    });
+  }
+  rail.hidden = false;
+}
+
+// ===== Top movers (biggest rise / biggest fall) =====
+function renderMovers(items) {
+  const box = document.getElementById('movers');
+  if (!box || !items || !items.length) return;
+  const valid = items.filter(f => isFinite(Number(f.changePct)));
+  if (!valid.length) return;
+  const up = valid.reduce((a, b) => Number(b.changePct) > Number(a.changePct) ? b : a);
+  const down = valid.reduce((a, b) => Number(b.changePct) < Number(a.changePct) ? b : a);
+  const card = (label, f) => {
+    const ch = Number(f.changePct);
+    return `<div class="mover"><div class="mover-label">${label}</div>
+      <div class="mover-name">${escHtml(f.title)}</div>
+      <div class="mover-val ${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '▲ +' : '▼ −'}${Math.abs(ch).toFixed(1)}%</div>
+      <div class="mover-meta">${Number(f.latest).toLocaleString()} · ${escHtml(f.period)}</div></div>`;
+  };
+  box.innerHTML = card('Fastest growing', up) + (down !== up ? card('Biggest decline', down) : '');
+  box.hidden = false;
 }

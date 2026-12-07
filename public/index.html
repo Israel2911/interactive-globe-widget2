@@ -4,9 +4,14 @@
   <meta charset="UTF-8" />
   <title>Interactive Globe 2026</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="styles.css?v=20261207b">
+  <link rel="stylesheet" href="styles.css?v=20261207c">
 </head>
 <body>
+  <aside id="movers" class="movers" hidden aria-label="Top movers"></aside>
+  <aside id="insight-rail" class="insight-rail" hidden aria-label="Student insights">
+    <button id="insight-toggle" class="insight-toggle" aria-expanded="true">Insights ▾</button>
+    <div id="insight-cards" class="insight-cards"></div>
+  </aside>
   <div id="flow-ticker" class="flow-ticker" hidden aria-label="Student mobility ticker"><div class="flow-track" id="flow-track"></div></div>
   <div class="header-ui-bar">
     <div class="carousel-wrapper">
@@ -62,7 +67,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/geometries/ConvexGeometry.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.4.0/simplex-noise.min.js"></script>
-  <script src="main.js?v=20261207b"></script>
+  <script src="main.js?v=20261207c"></script>
 
   <!-- === FLOATING SCROLL MASK/OVERLAY (first, z-index: 10000) === -->
   <div id="scrollMaskOverlay"
