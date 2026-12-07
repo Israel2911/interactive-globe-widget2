@@ -1553,7 +1553,11 @@ function animate() {
 
   // --- REST OF YOUR ANIMATE CODE UNCHANGED ---
   // --- START: HOVER CARD LOGIC ---
-  if (hoverCard) {
+  if (hoverCard && !authStatus.isAuthenticated) {
+    // Logged out: no program preview on hover
+    if (currentlyHovered) { currentlyHovered = null; }
+    hoverCard.classList.add('hover-card-hidden');
+  } else if (hoverCard) {
     raycaster.setFromCamera(mouse, camera);
     const intersects = raycaster.intersectObjects(neuronGroup.children, true);
     let foundValidSubCube = false;
