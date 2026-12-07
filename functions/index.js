@@ -245,7 +245,8 @@ const newThailandContent = [
   { university: "Siam University", logo: "https://static.wixstatic.com/media/d77f36_69fce6d5825e467a88fc02a01b416cf7~mv2.png", programName: "Bachelor of Business Admin. (BBA)", programLink: "https://inter.siam.edu/international-business-administration/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=TWU" },
   { university: "Siam University", logo: "https://static.wixstatic.com/media/d77f36_69fce6d5825e467a88fc02a01b416cf7~mv2.png", programName: "Master of Business Admin. (MBA)", programLink: "https://inter.siam.edu/international-masters-in-business-administration/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=TWU" },
   { university: "Siam University", logo: "https://static.wixstatic.com/media/d77f36_69fce6d5825e467a88fc02a01b416cf7~mv2.png", programName: "Semester Abroad / Exchange", programLink: "https://inter.siam.edu/international-masters-in-business-administration/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=TWU" },
-  null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
+  { university: "International Community School (ICS) Bangkok", logo: "ICS_LOGO_URL", programName: "International\nSchool Partner", programLink: "https://www.ics.ac.th/discover", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=ICS" },
+  null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
 ];
 
 const canadaContent = [
@@ -255,7 +256,11 @@ const canadaContent = [
   { university: "Trinity Western University", logo: "https://static.wixstatic.com/media/d77f36_b14379dfcff54ffcad6ed7b604debd6f~mv2.png", programName: "Computing Science", programLink: "https://www.twu.ca/academics/faculty-natural-applied-sciences/computing-science", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=TWU" },
   { university: "Trinity Western University", logo: "https://static.wixstatic.com/media/d77f36_b14379dfcff54ffcad6ed7b604debd6f~mv2.png", programName: "MA in Leadership", programLink: "https://www.twu.ca/academics/graduate-studies/leadership-ma", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=TWU" },
   { university: "Trinity Western University", logo: "https://static.wixstatic.com/media/d77f36_b14379dfcff54ffcad6ed7b604debd6f~mv2.png", programName: "MBA", programLink: "https://www.twu.ca/academics/school-business/master-business-administration", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=TWU" },
-  { university: "Trinity Western University", logo: "https://static.wixstatic.com/media/d77f36_b14379dfcff54ffcad6ed7b604debd6f~mv2.png", programName: "BBA", programLink: "https://www.twu.ca/academics/school-business/bachelor-business-administration", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=TWU" }
+  { university: "Trinity Western University", logo: "https://static.wixstatic.com/media/d77f36_b14379dfcff54ffcad6ed7b604debd6f~mv2.png", programName: "BBA", programLink: "https://www.twu.ca/academics/school-business/bachelor-business-administration", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=TWU" },
+  { university: "Corpus Christi–St. Mark's", logo: "CC_LOGO_URL", programName: "Running Start\nDual Credit", programLink: "CC_BROCHURE_URL", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=CorpusChristi" },
+  { university: "Corpus Christi–St. Mark's", logo: "CC_LOGO_URL", programName: "English\nBridge", programLink: "CC_BROCHURE_URL", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=CorpusChristi" },
+  { university: "Corpus Christi–St. Mark's", logo: "CC_LOGO_URL", programName: "UBC\nTransfer Year", programLink: "https://corpuschristi.ca/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=CorpusChristi" },
+  { university: "Corpus Christi–St. Mark's", logo: "CC_LOGO_URL", programName: "Associate\nof Arts", programLink: "https://corpuschristi.ca/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=CorpusChristi" }
 ];
 
 const ukContent = [
