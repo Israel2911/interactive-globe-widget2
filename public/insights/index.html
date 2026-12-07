@@ -23,7 +23,7 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
 .dash-select{font:inherit;padding:6px 10px;border:1px solid var(--color-border-line);border-radius:8px;background:#fff;color:var(--color-fg)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash.js?v=1"></script>
+<script src="dash.js?v=2"></script>
 </head>
 <body>
 <style>
@@ -112,6 +112,15 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
 .sw-src a { color: inherit; }
 @media print { .gei-more { display: block; } .gei-more > *:not(summary) { display: block !important; } }
 @media print { .gei-tabs { display: none; } .gei-sec { display: block !important; break-before: page; } }
+.pw-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-lg)}
+.pw-card h3{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-heading);margin:6px 0 var(--cds-gap-sm);line-height:1.25}
+.pw-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pw-sig{font:600 12px var(--font-anthropic-sans);border-radius:999px;padding:2px 10px}
+.pw-sig.up{background:#dcfce7;color:#15803d}.pw-sig.down{background:#fee2e2;color:#b91c1c}.pw-sig.mixed{background:#fef3c7;color:#b45309}
+.pw-block{font-size:var(--cds-font-size-caption);line-height:1.55;margin-top:var(--cds-gap-sm)}
+.pw-block b{display:block;color:var(--color-fg);margin-bottom:2px}
+.pw-analysis{background:#eef4ff;border-left:3px solid #2563eb;padding:8px 10px;border-radius:6px}
+.pw-block ul{margin:0;padding-left:1.2em}
 </style>
 
 <div class="gei">
@@ -125,6 +134,8 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
     <button class="gei-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
     <button class="gei-tab" role="tab" data-tab="canada" aria-selected="false">Canada · Hub</button>
     <button class="gei-tab" role="tab" data-tab="study-work" aria-selected="false">Study → Work</button>
+    <button class="gei-tab" role="tab" data-tab="policy" aria-selected="false">World &amp; policy watch</button>
+    <button class="gei-tab" role="tab" data-tab="cases" aria-selected="false">Case studies</button>
     <button class="gei-tab" role="tab" data-tab="luct" aria-selected="false">LUCT Malaysia · Pilot</button>
     <button class="gei-tab" role="tab" data-tab="usa" aria-selected="false">USA</button>
     <button class="gei-tab" role="tab" data-tab="uk" aria-selected="false">UK</button>
@@ -207,6 +218,19 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
     <div class="luct-filter"><label for="sw-filter">Show</label><select class="dash-select" id="sw-filter" aria-label="Filter countries"><option value="">All countries</option><option value="Start now">Start now: Southeast Asia</option><option value="Hub · next step">Canada: next step</option></select></div>
     <div class="sw-cards" data-draw="sw-cards" data-source="study_work"></div>
     <p class="gei-note">Global Educare Alliance guidance for students choosing a study destination. It is general information, not immigration advice: rules change, so confirm with the official source linked on each card before applying.</p>
+  </section>
+
+  <!-- POLICY WATCH -->
+  <section class="gei-sec" id="policy" hidden>
+    <div class="gei-hub"><h2>World &amp; policy watch</h2><p class="gei-sec-intro" style="margin:0">Government decisions and global events, translated into what they mean for students. Each card gives the fact with its source, our analysis, and what to look out for.</p></div>
+    <div class="pw-cards" data-draw="policy-cards"></div>
+    <p class="gei-note">Analysis is Global Educare Alliance's own view of the published facts. It is general information, not immigration advice.</p>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="gei-sec" id="cases" hidden>
+    <div class="gei-hub"><h2>Case studies: decisions students face</h2><p class="gei-sec-intro" style="margin:0">One real story and example scenarios showing how students can route around today's policy changes. Example scenarios are illustrative, not real individuals.</p></div>
+    <div class="pw-cards" data-draw="case-cards"></div>
   </section>
 
   <!-- LUCT PILOT -->
@@ -382,6 +406,6 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
   </details>
 </div>
 
-<script src="page.js?v=1"></script>
+<script src="page.js?v=2"></script>
 </body>
 </html>

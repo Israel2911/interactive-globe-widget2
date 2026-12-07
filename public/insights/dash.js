@@ -1,6 +1,6 @@
 // Minimal stand-in for the dashboard runtime: loads JSON datasets and runs draw/calc functions.
 (function () {
-  const SOURCES = ['asia_markets','canada_holders','canada_pal','canada_targets','destinations','facts','gdp','sectors','study_work','uk_visas','luct_programs','luct_once'];
+  const SOURCES = ['asia_markets','canada_holders','canada_pal','canada_targets','destinations','facts','gdp','sectors','study_work','uk_visas','luct_programs','luct_once','policy','cases'];
   const store = {}, calcs = {}, draws = {};
   let ready = false;
   function data(id) {

@@ -333,6 +333,33 @@ dash.draw('sw-cards', (el) => {
   });
 });
 
+// ---------- Policy watch + case studies ----------
+function geiCard(r, kind) {
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const card = mk('article', 'gei-card pw-card');
+  const top = mk('div', 'pw-top');
+  if (kind === 'policy') {
+    const lab = { up: '▲ Opportunity', down: '▼ Tightening', mixed: '◆ Mixed' }[r.signal] || '◆ Mixed';
+    top.append(mk('span', 'pw-sig ' + (r.signal || 'mixed'), lab), mk('span', 'gei-meta', r.region + ' · ' + new Date(r.date).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })));
+  } else {
+    top.append(mk('span', 'pw-sig ' + (r.type === 'Real story' ? 'up' : 'mixed'), r.type), mk('span', 'gei-meta', r.who));
+  }
+  card.append(top, mk('h3', '', r.headline || r.title));
+  const block = (label, text, cls) => { const d = mk('div', 'pw-block' + (cls ? ' ' + cls : '')); d.append(mk('b', '', label), mk('span', '', text)); return d; };
+  if (kind === 'policy') {
+    const f = block('What happened', r.fact);
+    if (/^https?:\/\//.test(r.url || '')) { const a = mk('a', '', ' Source: ' + r.source + ' ↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.style.color = 'inherit'; f.appendChild(a); }
+    card.append(f, block('Our analysis: what it means for students', r.analysis, 'pw-analysis'));
+  } else {
+    card.append(block('The story', r.story), block('The lesson', r.lesson, 'pw-analysis'));
+  }
+  const lo = mk('div', 'pw-block'); lo.append(mk('b', '', 'What to look out for')); const ul = mk('ul');
+  (r.lookout || []).forEach(t => ul.appendChild(mk('li', '', t))); lo.appendChild(ul); card.appendChild(lo);
+  return card;
+}
+dash.draw('policy-cards', (el) => { const d = dash.data('policy'); el.replaceChildren(); if (d.status === 'ok') d.data.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).forEach(r => el.appendChild(geiCard(r, 'policy'))); });
+dash.draw('case-cards', (el) => { const d = dash.data('cases'); el.replaceChildren(); if (d.status === 'ok') d.data.forEach(r => el.appendChild(geiCard(r, 'case'))); });
+
 // ---------- tabs ----------
 (function () {
   const tabs = Array.from(document.querySelectorAll('.gei-tab'));
