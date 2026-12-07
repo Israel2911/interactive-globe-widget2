@@ -26,6 +26,9 @@ jobs:
         run: npm install
         working-directory: functions
 
+      - name: Prerender Insights text summary and structured data
+        run: python3 tools/prerender_insights.py
+
       - name: Write backend secret (shared with Wix GLOBE_JWT_SECRET)
         env:
           GLOBE_JWT_SECRET: ${{ secrets.GLOBE_JWT_SECRET }}

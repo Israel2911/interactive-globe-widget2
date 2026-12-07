@@ -1,0 +1,20 @@
+# Global Educare Alliance – Global Education Insights
+
+> Canada-based international education advisory (Global Educare Alliance) connecting students with partner universities, with a focus on Malaysia and Southeast Asia as a lower-cost study region and stepping stone to Canada, the UK and Australia. These pages publish official international-student figures, study-to-work rules and policy changes, each with its source, plus our analysis of what they mean for students. General information, not immigration advice.
+
+## Insights
+- [Global Education Insights dashboard](https://interactive-globe-widget.web.app/insights/): international students by destination, Canada caps, UK visas, US enrolment, Europe, Asia regions, economic outlook
+- [Study to work by country](https://interactive-globe-widget.web.app/insights/#study-work): work rights during and after study for Malaysia, Thailand, Singapore, Vietnam, Indonesia, the Philippines and Canada
+- [World and policy watch](https://interactive-globe-widget.web.app/insights/#policy): recent government decisions with source and analysis
+- [Case studies](https://interactive-globe-widget.web.app/insights/#cases): one real story and labelled example scenarios
+- [Sources](https://interactive-globe-widget.web.app/insights/#sources): the official, research and news sources we draw on
+
+## Data (JSON)
+- [Policy watch](https://interactive-globe-widget.web.app/insights/data/policy.json)
+- [Study to work](https://interactive-globe-widget.web.app/insights/data/study_work.json)
+- [International students by destination](https://interactive-globe-widget.web.app/insights/data/destinations.json)
+- [Source registry](https://interactive-globe-widget.web.app/insights/data/sources.json)
+
+## Main website
+- [Global Educare Alliance](https://rajaratnams.wixsite.com/global-educare-allia)
+- [Blog](https://rajaratnams.wixsite.com/global-educare-allia/blog)
