@@ -637,3 +637,18 @@ body {
 
 
 
+
+/* ===== Student-flow ticker ===== */
+.flow-ticker{position:fixed;top:0;left:0;right:0;z-index:50;height:34px;overflow:hidden;
+  background:rgba(10,16,28,.92);border-bottom:1px solid rgba(255,255,255,.08);
+  font:600 13px/34px Inter,Segoe UI,Arial,sans-serif;color:#e6edf6}
+.flow-track{display:inline-flex;gap:36px;white-space:nowrap;padding-left:100%;
+  animation:flowScroll 45s linear infinite}
+.flow-ticker:hover .flow-track{animation-play-state:paused}
+.flow-item{display:inline-flex;gap:8px;align-items:center}
+.flow-item .num{color:#fff}
+.flow-item .up{color:#22c55e}
+.flow-item .down{color:#ef4444}
+.flow-item .meta{color:#8b9bb4;font-weight:400}
+@keyframes flowScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.flow-track{animation:none;padding-left:12px}}

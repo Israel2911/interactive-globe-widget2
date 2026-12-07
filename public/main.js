@@ -1719,6 +1719,12 @@ if (event.data && event.data.type === 'SSO_TOKEN' && event.data.token) {
 }
 
 
+  // FLOWS - student mobility data from Wix CMS → ticker
+  if (event.data && event.data.type === 'FLOWS' && Array.isArray(event.data.items)) {
+    renderFlowTicker(event.data.items);
+    return;
+  }
+
   // SET_CUBE_COLOR - unlock cube highlight
   if (event.data && event.data.type === "SET_CUBE_COLOR" && event.data.universityName) {
     setCubeToAppliedState(event.data.universityName);
@@ -1791,3 +1797,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   
 });
+
+
+// ===== Student-flow ticker (stock style: green ▲ growth, red ▼ decline) =====
+window.flowData = [];
+function renderFlowTicker(items) {
+  window.flowData = items;
+  const bar = document.getElementById('flow-ticker');
+  const track = document.getElementById('flow-track');
+  if (!bar || !track || !items.length) return;
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  track.innerHTML = items.map(f => {
+    const ch = Number(f.changePct);
+    const dir = ch >= 0 ? 'up' : 'down';
+    const arrow = ch >= 0 ? '▲' : '▼';
+    const pct = isFinite(ch) ? (ch >= 0 ? '+' : '−') + Math.abs(ch).toFixed(1) + '%' : '';
+    return `<span class="flow-item"><span>${esc(f.title)}</span>
+      <span class="num">${Number(f.latest).toLocaleString()}</span>
+      <span class="${dir}">${arrow} ${pct}</span>
+      <span class="meta">${esc(f.period)}</span></span>`;
+  }).join('');
+  bar.hidden = false;
+}
