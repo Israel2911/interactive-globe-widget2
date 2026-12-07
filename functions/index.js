@@ -332,6 +332,7 @@ function requireAuth(req, res, next) {
       req.session = req.session || {};
       req.session.isLoggedIn = true;
       req.session.userEmail = decoded.email || decoded.userEmail;
+      req.session.wixUserId = decoded.memberId || req.session.wixUserId;
       req.session.userName = (decoded.email || "").split("@")[0];
       req.session.authMethod = "jwt";
       console.log("[AUTH] JWT authenticated:", req.session.userEmail);
