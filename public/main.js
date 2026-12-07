@@ -74,13 +74,42 @@ let alreadyActivated = false; // <--- ADD THIS LINE HERE
 // ===
 // IMPROVED FETCH AUTH STATUS WITH ERROR HANDLING
 async function fetchAuthStatus() {
-  console.log('🔍 External widget: skipping backend auth');
-  authStatus = { isAuthenticated: true, user: null };
+  const before = authStatus.isAuthenticated;
+  try {
+    const res = await fetch('/api/auth/status', {
+      cache: 'no-store',
+      headers: window.ssoToken ? { 'Authorization': 'Bearer ' + window.ssoToken } : {}
+    });
+    const data = res.ok ? await res.json() : {};
+    authStatus = { isAuthenticated: !!data.isAuthenticated, user: data.user || null };
+  } catch (e) {
+    authStatus = { isAuthenticated: false, user: null };
+  }
+  if (!before && authStatus.isAuthenticated) onLoginUnlocked();
+}
+
+// Runs once when a logged-in Wix member is confirmed
+function onLoginUnlocked() {
+  if (alreadyActivated) return;
+  alreadyActivated = true;
+  if (typeof activateAllCubes === 'function' && Array.isArray(cubes) && cubes.length > 0) activateAllCubes();
+  if (!suppressLoginSuccessMsg) showNotification('🔓 Application forms unlocked. Click a cube to apply.', true);
+}
+
+// Locked cube → ask the Wix page to open login (works on any domain)
+const WIX_HOME_FALLBACK = 'https://rajaratnams.wixsite.com/global-educare-allia/home?promptLogin=1';
+function goToLogin() {
+  try { window.parent.postMessage({ type: 'NAVIGATE', path: '/home?promptLogin=1' }, '*'); } catch (e) {}
+  setTimeout(() => {
+    if (document.visibilityState === 'visible') {
+      try { window.top.location.href = WIX_HOME_FALLBACK; } catch (e) { window.open(WIX_HOME_FALLBACK, '_blank'); }
+    }
+  }, 1200);
 }
 
 
 
-/ --- PLACE THE NEW POSTMESSAGE LISTENER HERE --- //
+// --- PLACE THE NEW POSTMESSAGE LISTENER HERE --- //
 // For debugging, accept all origins (remove this for production or list all trusted origins)
 window.addEventListener("message", event => {
   console.log("[GLOBE] Received postMessage:", event.data); // <--- ADD THIS LINE
@@ -110,12 +139,6 @@ function startAuthStatusPolling() {
     const oldStatus = authStatus.isAuthenticated;
     await fetchAuthStatus();
 
-    // Unlock only once on first authentication
-    if (!oldStatus && authStatus.isAuthenticated && !alreadyActivated) {
-      console.log('🎉 User authentication detected - activating cubes!');
-      activateAllCubes();
-      alreadyActivated = true;
-    }
 
     // Optional: Check if user logged out, re-enable unlock for re-login
     if (oldStatus && !authStatus.isAuthenticated) {
@@ -311,7 +334,7 @@ container.querySelectorAll('.partner-cta.info').forEach(btn => {
 });
 container.querySelectorAll('.partner-cta.apply').forEach(btn => {
   btn.addEventListener('click', e => {
-    window.top.location.href = 'https://www.globaleducarealliance.com/home?promptLogin=1';
+    goToLogin();
   });
 });
 document.getElementById('infoPanelOverlay').style.display = 'flex';
@@ -1266,7 +1289,7 @@ function onCanvasMouseUp(event) {
       if (authStatus.isAuthenticated) {
         showInfoPanel(clickedSubCubeLocal.userData);
       } else {
-        window.open('https://www.globaleducarealliance.com/home?promptLogin=1', '_blank');
+        goToLogin();
       }
     } else {
       const anyExploded = Object.values(explosionStateMap).some(state => state);
@@ -1701,31 +1724,6 @@ if (event.data && event.data.type === 'SSO_TOKEN' && event.data.token) {
     return;
   }
 
-  // Legacy unlock (cookie/session)
-  const { unlock, userEmail } = event.data || {};
-  if (unlock && userEmail) {
-    if (typeof activateAllCubes === 'function' && Array.isArray(cubes) && cubes.length > 0) {
-      activateAllCubes();
-      showNotification("All cubes unlocked for: " + userEmail, true);
-      window.authStatus = { isAuthenticated: true, user: { email: userEmail }};
-      console.log('Cubes unlocked by external message for', userEmail);
-      fetch('/api/unlock-user-links', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userEmail })
-      })
-        .then(res => res.json())
-        .then(data => {
-          console.log('🔗 Backend responded (links unlocked?):', data);
-        })
-        .catch(err => console.error('❌ Error unlocking server links:', err));
-    } else {
-      pendingUnlockUserEmail = userEmail;
-    }
-    return;
-  }
-
   // Unknown messages
   console.warn('GLOBE WIDGET received unknown or unsupported postMessage:', event.data);
 });
@@ -1765,21 +1763,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 5. Create the globe and all university cubes
     await createGlobeAndCubes();
     // 6. Apply any pending "all cubes unlocked" logic (legacy/SSO flows)
-    if (pendingUnlockUserEmail) {
-      activateAllCubes();
-      showNotification("All cubes unlocked for: " + pendingUnlockUserEmail, true);
-      window.authStatus = { isAuthenticated: true, user: { email: pendingUnlockUserEmail }};
-      pendingUnlockUserEmail = null;
-    }
-    // 7. On authenticated reload, do not show the global unlock message if suppressed
+    // 7. If login was confirmed before the cubes existed, unlock them now
     if (authStatus.isAuthenticated) {
-      console.log('🎮 Activating cubes for authenticated user!');
-      setTimeout(() => {
-        if (!suppressLoginSuccessMsg) {
-          showNotification("All cubes unlocked! Explore programs.", true);
-        }
-        activateAllCubes();
-      }, 500);
+      alreadyActivated = false;
+      setTimeout(onLoginUnlocked, 500);
     }
     // 8. Populate carousel for program levels/categories
     await populateCarousel();

@@ -19,6 +19,10 @@ const pendingNotifications = {};
 const wixAccountId = process.env.WIX_ACCOUNT_ID;
 const wixApiKey = process.env.WIX_API_KEY;
 
+// Shared with Wix (Secrets Manager: GLOBE_JWT_SECRET). Set via functions/.env at deploy.
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) throw new Error("JWT_SECRET is not set");
+
 const app = express();
 
 // === CRITICAL FIX: Trust proxy for Functions / Cloud Run ===
@@ -60,7 +64,7 @@ app.use(cookieParser());
 // === SESSION SETUP ===
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || "a-new-super-strong-secret-for-sso",
+    secret: JWT_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -72,63 +76,6 @@ app.use(
   })
 );
 
-// === EMAIL-BASED AUTH MIDDLEWARE ===
-app.use((req, res, next) => {
-  try {
-    console.log("📧 Checking for userEmail in URL...");
-    console.log("🔍 Current session ID:", req.sessionID);
-    console.log("🔍 Session before processing:", req.session);
-
-    if (req.authProcessed) {
-      return next();
-    }
-
-    const parsed = url.parse(req.url, true);
-    const email = parsed.query?.userEmail;
-
-    if (email) {
-      console.log("✅ Processing email authentication:", decodeURIComponent(email));
-
-      req.authProcessed = true;
-
-      req.session.isLoggedIn = true;
-      req.session.wixUserId = "user-" + Date.now();
-      req.session.userEmail = decodeURIComponent(email);
-      req.session.userName = email.split("@")[0];
-      req.session.authMethod = "email_auth";
-
-      console.log("💾 Session AFTER setting:", req.session);
-      console.log(`✅ Session created for ${req.session.userEmail}`);
-
-      req.session.save((err) => {
-        if (err) {
-          console.error("❌ Session save error:", err);
-          return next();
-        } else {
-          console.log("💾 Session saved successfully");
-        }
-
-        const cleanQuery = { ...parsed.query };
-        delete cleanQuery.userEmail;
-        const cleanUrl = url.format({ pathname: parsed.pathname, query: cleanQuery });
-
-        if (req.originalUrl !== cleanUrl) {
-          console.log("🔄 Redirecting to clean URL:", cleanUrl);
-          return res.redirect(cleanUrl || "/");
-        } else {
-          console.log("✅ Already on clean URL, continuing...");
-          return next();
-        }
-      });
-      return;
-    }
-
-    next();
-  } catch (e) {
-    console.error("❌ Email processing error:", e.message);
-    next();
-  }
-});
 
 // === STATIC FILES (will serve from functions dir) ===
 app.use(
@@ -163,7 +110,7 @@ function encryptUrl(realUrl, additionalData = {}) {
       ...additionalData,
       timestamp: Date.now(),
     },
-    process.env.JWT_SECRET || "a-new-super-strong-secret-for-sso",
+    JWT_SECRET,
     { expiresIn: "1h" }
   );
 
@@ -380,7 +327,7 @@ function requireAuth(req, res, next) {
     try {
       const decoded = jwt.verify(
         token,
-        process.env.JWT_SECRET || "a-new-super-strong-secret-for-sso"
+        JWT_SECRET
       );
       req.session = req.session || {};
       req.session.isLoggedIn = true;
@@ -405,15 +352,6 @@ app.get("/", (req, res) => {
 });
 
 // === EXISTING AUTH/SSO ENDPOINTS ===
-app.post("/api/unlock-user-links", (req, res) => {
-  const { userEmail } = req.body;
-  if (!userEmail) return res.status(400).json({ error: "Missing email" });
-  req.session.isLoggedIn = true;
-  req.session.userEmail = userEmail;
-  req.session.userName = userEmail.split("@")[0];
-  req.session.authMethod = "client_unlock";
-  res.json({ success: true, userEmail });
-});
 
 app.post("/api/verify-sso-token", noCache, async (req, res) => {
   const { token } = req.body;
@@ -445,16 +383,6 @@ app.post("/api/verify-sso-token", noCache, async (req, res) => {
   }
 });
 
-app.get("/api/generate-token", noCache, (req, res) => {
-  const email = req.query.email;
-  if (!email) {
-    return res.status(400).json({ error: "Email required" });
-  }
-  const jwtSecret =
-    process.env.JWT_SECRET || "a-new-super-strong-secret-for-sso";
-  const token = jwt.sign({ email }, jwtSecret, { expiresIn: "1h" });
-  res.json({ token });
-});
 
 app.get("/api/auth/status", noCache, (req, res) => {
   console.log("📊 Auth status check - Session ID:", req.sessionID);
@@ -479,7 +407,7 @@ app.get("/api/auth/status", noCache, (req, res) => {
       const token = authHeader.slice(7);
       const decoded = jwt.verify(
         token,
-        process.env.JWT_SECRET || "a-new-super-strong-secret-for-sso"
+        JWT_SECRET
       );
       return res.json({
         isAuthenticated: true,
@@ -574,7 +502,7 @@ app.get("/api/link/:token", requireAuth, (req, res) => {
   try {
     const decoded = jwt.verify(
       req.params.token,
-      process.env.JWT_SECRET || "a-new-super-strong-secret-for-sso"
+      JWT_SECRET
     );
     console.log(
       `🔗 Link access: ${
