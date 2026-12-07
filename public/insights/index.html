@@ -23,7 +23,7 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
 .dash-select{font:inherit;padding:6px 10px;border:1px solid var(--color-border-line);border-radius:8px;background:#fff;color:var(--color-fg)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash.js?v=2"></script>
+<script src="dash.js?v=4"></script>
 </head>
 <body>
 <style>
@@ -145,6 +145,7 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
     <button class="gei-tab" role="tab" data-tab="east-asia" aria-selected="false">East Asia</button>
     <button class="gei-tab" role="tab" data-tab="outlook" aria-selected="false">Economic outlook</button>
     <button class="gei-tab" role="tab" data-tab="insights" aria-selected="false">Insights</button>
+    <button class="gei-tab" role="tab" data-tab="sources" aria-selected="false">Sources</button>
   </nav>
 
   <!-- OVERVIEW -->
@@ -235,7 +236,7 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
 
   <!-- LUCT PILOT -->
   <section class="gei-sec" id="luct" hidden>
-    <div class="gei-hub" id="luct-hub"><h2>Limkokwing University, Malaysia · Pilot partner</h2><p class="gei-sec-intro" style="margin:0">Creative, technology and business programs in Cyberjaya, with intakes in February, June and October. Global Educare Alliance recruits for Limkokwing under a partnership agreement. Every student is shown a route in, not a rejection.</p></div>
+    <div class="gei-hub" id="luct-hub"><h2>Limkokwing University, Malaysia · Pilot partner</h2><p class="gei-sec-intro" style="margin:0">Creative, technology and business programs in Cyberjaya, with intakes in February, June and October. Global Educare Alliance recruits for Limkokwing under a partnership agreement. Each program below lists the entry routes in LUCT's brochure; LUCT makes every admission decision.</p></div>
     <div class="gei-grid">
       <div class="gei-card" id="luct-k1"><p class="gei-label">Programs open to international students</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="luct_count">—</span></p><p class="gei-sub">Foundation to PhD</p></div>
       <div class="gei-card" id="luct-k2"><p class="gei-label">Lowest tuition with the 50% scholarship</p><p class="gei-big">RM <span data-draw="fig" data-fmt="num" data-source="luct_min_fee">—</span></p><p class="gei-sub">Full program, incl. 6% service tax</p></div>
@@ -244,9 +245,9 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
     <div class="gei-card" id="luct-bands" style="margin-bottom: var(--cds-gap-lg)">
       <h3>How we read each program's entry routes</h3>
       <ul class="luct-bands">
-        <li><span class="luct-dot" style="background: var(--color-ok)"></span><span><b>Green · direct entry:</b> meets the standard requirement.</span></li>
-        <li><span class="luct-dot" style="background: var(--color-warn)"></span><span><b>Amber · one step away:</b> admitted with support, such as enhancement courses, a portfolio review, work experience or an assessment.</span></li>
-        <li><span class="luct-dot" data-draw="sw0"></span><span><b>Blue · another way in:</b> a foundation, diploma or earlier qualification that leads into the program.</span></li>
+        <li><span class="luct-dot" style="background: var(--color-ok)"></span><span><b>Green · standard entry:</b> the published entry requirement.</span></li>
+        <li><span class="luct-dot" style="background: var(--color-warn)"></span><span><b>Amber · one step away:</b> LUCT may consider applicants with support, such as enhancement courses, a portfolio review, work experience or an assessment.</span></li>
+        <li><span class="luct-dot" data-draw="sw0"></span><span><b>Blue · other routes:</b> a foundation, diploma or earlier qualification that can lead into the program.</span></li>
       </ul>
     </div>
     <div class="luct-filter"><label for="luct-level">Show</label><select class="dash-select" id="luct-level" aria-label="Filter programs by level"><option value="">All levels</option><option value="Foundation">Foundation</option><option value="Bachelor">Bachelor's</option><option value="Master">Master's</option><option value="PhD">PhD</option></select></div>
@@ -363,15 +364,15 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
           <h4>The cap holds steady</h4>
           <p>IRCC will accept up to <b data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="pal_cap" data-where="year=2027">—</b> study permit applications in 2027 from students who need a provincial attestation letter, the same as in 2026. It plans to issue <b data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="total_permits" data-where="year=2027">—</b> permits in total: <b data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="new_students" data-where="year=2027">—</b> for new students (<b data-draw="fig" data-fmt="pct" data-source="ca_new_change">—</b> on 2026) and <b data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="extensions" data-where="year=2027">—</b> extensions for students already here.</p>
           <h4>Where the room is by province</h4>
-          <p>Ontario (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=Ontario">—</b>) and Quebec (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=Quebec">—</b>) hold the largest allocations, followed by British Columbia (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=British%20Columbia">—</b>) and Alberta (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=Alberta">—</b>). Smaller provinces have fewer spaces but often less competition for each one.</p>
+          <p>Ontario (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=Ontario">—</b>) and Quebec (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=Quebec">—</b>) hold the largest allocations, followed by British Columbia (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=British%20Columbia">—</b>) and Alberta (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=Alberta">—</b>). Smaller provinces have fewer spaces; competition varies by institution and program.</p>
           <h4>A smaller student body</h4>
-          <p>Study permit holders fell from <b data-draw="fig" data-fmt="num" data-source="canada_holders" data-field="holders" data-where="label=Dec%202024">—</b> in December 2024 to <b data-draw="fig" data-fmt="num" data-source="canada_holders" data-field="holders" data-where="label=Jun%202026">—</b> in June 2026, and only <b data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=ca_new_2025">—</b> new international students arrived in 2025. Fewer applicants also means less competition for those who meet the requirements.</p>
+          <p>Study permit holders fell from <b data-draw="fig" data-fmt="num" data-source="canada_holders" data-field="holders" data-where="label=Dec%202024">—</b> in December 2024 to <b data-draw="fig" data-fmt="num" data-source="canada_holders" data-field="holders" data-where="label=Jun%202026">—</b> in June 2026, and only <b data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=ca_new_2025">—</b> new international students arrived in 2025. Fewer applications may mean less competition for some programs, but every application is still assessed on its own merits.</p>
           <h4>The graduate route</h4>
-          <p>Master's and doctoral students at public institutions don't need an attestation letter and aren't counted in the cap. For 2027, graduate programs are the clearest way into Canada.</p>
+          <p>Master's and doctoral students at public institutions don't need an attestation letter and aren't counted in the cap. For 2027, graduate programs at public institutions avoid the cap, which makes them one of the clearer routes into Canada.</p>
           <h4>Choosing a program that leads to work</h4>
           <p>Canada's occupational projections show <b data-draw="fig" data-source="sectors" data-field="value" data-where="id=ca_openings">—</b> job openings to 2033, with shortages concentrated in health, sciences and skilled trades. The IMF expects Canada's economy to grow <b data-draw="fig" data-fmt="pct1" data-source="gdp" data-field="g2026" data-where="economy=Canada">—</b> in 2026, picking up to <b data-draw="fig" data-fmt="pct1" data-source="gdp" data-field="g2027" data-where="economy=Canada">—</b> in 2027.</p>
           <h4>What it means for students</h4>
-          <ul><li>Consider a master's at a public university to avoid the cap.</li><li>Look beyond Ontario and BC to provinces with less competition.</li><li>Choose fields linked to Canada's shortages: nursing, health, engineering and trades.</li></ul>
+          <ul><li>Consider a master's at a public university, which is outside the cap.</li><li>Look beyond Ontario and BC to provinces with less competition.</li><li>Choose fields linked to Canada's shortages: nursing, health, engineering and trades.</li></ul>
           <h4>What it means for universities</h4>
           <p>Partner institutions abroad can build graduate pathways, 2+2 and joint degrees with Canadian universities. Global Educare Alliance, based in Canada, connects partners on both sides and supports students from application to arrival.</p>
         </details>
@@ -400,12 +401,22 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
     </div>
   </section>
 
+  <!-- SOURCES -->
+  <section class="gei-sec" id="sources" hidden>
+    <div class="gei-hub"><h2>Our sources</h2><p class="gei-sec-intro" style="margin:0">The data pool behind these insights. We take figures from official sources first, use research organisations for forecasts and context, and use news only to find and date official releases. Our analysis then interprets what the figures mean for students.</p></div>
+    <div data-draw="source-list"></div>
+  </section>
+
+  <details class="gei-foot gei-note">
+    <summary>Our standards</summary>
+    <p>We report figures only from official or reputable published sources, with the source linked and dated. Our analysis is our own interpretation and may change as new data arrives. Nothing here guarantees admission, a visa or a job: universities and governments make those decisions. This is general information, not immigration or legal advice.</p>
+  </details>
   <details class="gei-foot gei-note">
     <summary>About these numbers</summary>
     <p>Every figure comes from an official or published source, linked from each card and table. Countries count international students differently: the US includes graduates on work training (OPT), Canada counts permit holders, the UK counts enrolments by home address. Germany's year-on-year change is worked out from two DAAD releases (426,200 vs 402,000).</p>
   </details>
 </div>
 
-<script src="page.js?v=2"></script>
+<script src="page.js?v=4"></script>
 </body>
 </html>

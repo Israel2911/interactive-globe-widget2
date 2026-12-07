@@ -360,6 +360,27 @@ function geiCard(r, kind) {
 dash.draw('policy-cards', (el) => { const d = dash.data('policy'); el.replaceChildren(); if (d.status === 'ok') d.data.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).forEach(r => el.appendChild(geiCard(r, 'policy'))); });
 dash.draw('case-cards', (el) => { const d = dash.data('cases'); el.replaceChildren(); if (d.status === 'ok') d.data.forEach(r => el.appendChild(geiCard(r, 'case'))); });
 
+// ---------- Source registry ----------
+dash.draw('source-list', (el) => {
+  const d = dash.data('sources'); el.replaceChildren(); if (d.status !== 'ok') return;
+  const tiers = [...new Set(d.data.map(s => s.tier))];
+  tiers.forEach(t => {
+    const card = document.createElement('div'); card.className = 'gei-card'; card.style.marginBottom = 'var(--cds-gap-md)';
+    const h = document.createElement('h3'); h.textContent = t; card.appendChild(h);
+    const wrap = document.createElement('div'); wrap.className = 'gei-tablewrap';
+    const tb = document.createElement('table'); tb.className = 'gei-table';
+    tb.innerHTML = '<thead><tr><th>Source</th><th>Region</th><th>What it covers</th><th>Updated</th></tr></thead>';
+    const body = tb.createTBody();
+    d.data.filter(s => s.tier === t).forEach(s => {
+      const tr = body.insertRow();
+      const c0 = tr.insertCell(); c0.className = 'c';
+      if (/^https?:\/\//.test(s.url)) { const a = document.createElement('a'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = s.name; a.style.color = 'inherit'; c0.appendChild(a); } else c0.textContent = s.name;
+      tr.insertCell().textContent = s.region; const c2 = tr.insertCell(); c2.className = 'w'; c2.textContent = s.covers; tr.insertCell().textContent = s.frequency;
+    });
+    wrap.appendChild(tb); card.appendChild(wrap); el.appendChild(card);
+  });
+});
+
 // ---------- tabs ----------
 (function () {
   const tabs = Array.from(document.querySelectorAll('.gei-tab'));

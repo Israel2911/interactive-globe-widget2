@@ -1,0 +1,258 @@
+[
+ {
+  "tier": "Official data",
+  "region": "Canada",
+  "name": "IRCC – study permit data (Open Government)",
+  "covers": "Study permit holders, new permits, PAL/TAL caps",
+  "frequency": "Monthly",
+  "url": "https://open.canada.ca/data/en/dataset/90115b00-f9b8-49e8-afa3-b4cff8facaee"
+ },
+ {
+  "tier": "Official data",
+  "region": "Canada",
+  "name": "ESDC – Canadian Occupational Projection System",
+  "covers": "Job openings and shortages to 2033",
+  "frequency": "Yearly",
+  "url": "https://occupations.esdc.gc.ca/sppc-cops/w.2lc.4m.2@-eng.jsp"
+ },
+ {
+  "tier": "Official data",
+  "region": "United Kingdom",
+  "name": "Home Office – Immigration system statistics",
+  "covers": "Study visa grants, refusals, Graduate route",
+  "frequency": "Quarterly",
+  "url": "https://www.gov.uk/government/collections/immigration-statistics-quarterly-release"
+ },
+ {
+  "tier": "Official data",
+  "region": "United Kingdom",
+  "name": "HESA – Higher education student data",
+  "covers": "International enrolments, TNE",
+  "frequency": "Yearly",
+  "url": "https://www.hesa.ac.uk/data-and-analysis/students"
+ },
+ {
+  "tier": "Official data",
+  "region": "United States",
+  "name": "IIE Open Doors",
+  "covers": "International students by origin, level, OPT",
+  "frequency": "Yearly (November)",
+  "url": "https://opendoorsdata.org/"
+ },
+ {
+  "tier": "Official data",
+  "region": "United States",
+  "name": "SEVIS by the Numbers (ICE)",
+  "covers": "Active F/M student records",
+  "frequency": "Yearly",
+  "url": "https://www.ice.gov/sevis/whats-new"
+ },
+ {
+  "tier": "Official data",
+  "region": "Australia",
+  "name": "Department of Education – International student data",
+  "covers": "Enrolments and commencements by country",
+  "frequency": "Monthly",
+  "url": "https://www.education.gov.au/international-education-data-and-research"
+ },
+ {
+  "tier": "Official data",
+  "region": "Germany",
+  "name": "DAAD / Destatis – Wissenschaft weltoffen",
+  "covers": "International students by origin",
+  "frequency": "Yearly",
+  "url": "https://www.wissenschaft-weltoffen.de/en/"
+ },
+ {
+  "tier": "Official data",
+  "region": "France",
+  "name": "Campus France – Key figures",
+  "covers": "International students in France",
+  "frequency": "Yearly",
+  "url": "https://www.campusfrance.org/en/key-figures"
+ },
+ {
+  "tier": "Official data",
+  "region": "Netherlands",
+  "name": "Nuffic – Incoming student mobility",
+  "covers": "International students in Dutch higher education",
+  "frequency": "Yearly",
+  "url": "https://www.nuffic.nl/en/subjects/facts-and-figures"
+ },
+ {
+  "tier": "Official data",
+  "region": "Japan",
+  "name": "JASSO – International student survey",
+  "covers": "International students in Japan",
+  "frequency": "Yearly",
+  "url": "https://www.studyinjapan.go.jp/en/statistics/"
+ },
+ {
+  "tier": "Official data",
+  "region": "Malaysia",
+  "name": "EMGS – Education Malaysia Global Services",
+  "covers": "Student applications, student pass process",
+  "frequency": "Ongoing / annual highlights",
+  "url": "https://educationmalaysia.gov.my/"
+ },
+ {
+  "tier": "Official data",
+  "region": "Malaysia",
+  "name": "Immigration Department of Malaysia",
+  "covers": "Student Pass and Graduate Pass rules",
+  "frequency": "As updated",
+  "url": "https://www.imi.gov.my/"
+ },
+ {
+  "tier": "Official data",
+  "region": "Malaysia",
+  "name": "MIDA – Expatriate system & EP Foreign Graduate",
+  "covers": "Post-study employment pass rules",
+  "frequency": "As updated",
+  "url": "https://www.mida.gov.my/"
+ },
+ {
+  "tier": "Official data",
+  "region": "Malaysia",
+  "name": "DOSM / TalentCorp – MyCOL critical occupations",
+  "covers": "Jobs in demand",
+  "frequency": "Quarterly / yearly",
+  "url": "https://www.dosm.gov.my/"
+ },
+ {
+  "tier": "Official data",
+  "region": "Malaysia",
+  "name": "Ministry of Higher Education (MOHE)",
+  "covers": "Higher education policy and blueprint",
+  "frequency": "As updated",
+  "url": "https://www.mohe.gov.my/en"
+ },
+ {
+  "tier": "Official data",
+  "region": "Singapore",
+  "name": "Ministry of Manpower (MOM)",
+  "covers": "Student work rules, Employment Pass, shortage list",
+  "frequency": "As updated",
+  "url": "https://www.mom.gov.sg/"
+ },
+ {
+  "tier": "Official data",
+  "region": "Thailand",
+  "name": "Ministry of Foreign Affairs – visas",
+  "covers": "ED and Non-ED Plus visa rules",
+  "frequency": "As updated",
+  "url": "https://www.mfa.go.th/en/"
+ },
+ {
+  "tier": "Official data",
+  "region": "India",
+  "name": "Ministry of External Affairs",
+  "covers": "Indian students abroad (parliamentary answers)",
+  "frequency": "Ad hoc",
+  "url": "https://www.mea.gov.in/"
+ },
+ {
+  "tier": "Official data",
+  "region": "Global",
+  "name": "UNESCO Institute for Statistics",
+  "covers": "Global student mobility by country",
+  "frequency": "Yearly",
+  "url": "https://uis.unesco.org/"
+ },
+ {
+  "tier": "Official data",
+  "region": "Global",
+  "name": "OECD – Education at a Glance",
+  "covers": "International comparisons",
+  "frequency": "Yearly (September)",
+  "url": "https://www.oecd.org/education/education-at-a-glance/"
+ },
+ {
+  "tier": "Official data",
+  "region": "Global",
+  "name": "IMF – World Economic Outlook",
+  "covers": "GDP growth forecasts",
+  "frequency": "Twice yearly",
+  "url": "https://www.imf.org/en/Publications/WEO"
+ },
+ {
+  "tier": "Research & sector analysis",
+  "region": "Global",
+  "name": "QS Insights & Global Student Flows",
+  "covers": "Demand forecasts, student surveys",
+  "frequency": "Ongoing",
+  "url": "https://www.qs.com/insights/"
+ },
+ {
+  "tier": "Research & sector analysis",
+  "region": "Global",
+  "name": "ICEF Monitor",
+  "covers": "Market intelligence on student recruitment",
+  "frequency": "Weekly",
+  "url": "https://monitor.icef.com/"
+ },
+ {
+  "tier": "Research & sector analysis",
+  "region": "Global",
+  "name": "British Council – Education Intelligence",
+  "covers": "Mobility and TNE research",
+  "frequency": "Ongoing",
+  "url": "https://www.britishcouncil.org/"
+ },
+ {
+  "tier": "Research & sector analysis",
+  "region": "Global",
+  "name": "WES – World Education News + Reviews",
+  "covers": "Country mobility profiles",
+  "frequency": "Ongoing",
+  "url": "https://wenr.wes.org/"
+ },
+ {
+  "tier": "Research & sector analysis",
+  "region": "Global",
+  "name": "The PIE News",
+  "covers": "Sector news and data releases",
+  "frequency": "Daily",
+  "url": "https://thepienews.com/"
+ },
+ {
+  "tier": "Research & sector analysis",
+  "region": "Global",
+  "name": "Times Higher Education",
+  "covers": "Sector news and analysis",
+  "frequency": "Daily",
+  "url": "https://www.timeshighereducation.com/"
+ },
+ {
+  "tier": "Research & sector analysis",
+  "region": "United States",
+  "name": "NAFSA",
+  "covers": "US international enrolment and policy analysis",
+  "frequency": "Ongoing",
+  "url": "https://www.nafsa.org/"
+ },
+ {
+  "tier": "News (used to find official releases)",
+  "region": "Malaysia",
+  "name": "Bernama / The Star / Malay Mail",
+  "covers": "Malaysian policy and budget news",
+  "frequency": "Daily",
+  "url": "https://www.bernama.com/en/"
+ },
+ {
+  "tier": "News (used to find official releases)",
+  "region": "India",
+  "name": "Business Standard / The Print",
+  "covers": "Indian student visa news",
+  "frequency": "Daily",
+  "url": "https://www.business-standard.com/"
+ },
+ {
+  "tier": "News (used to find official releases)",
+  "region": "Global",
+  "name": "Reuters",
+  "covers": "Geopolitical and policy news",
+  "frequency": "Daily",
+  "url": "https://www.reuters.com/"
+ }
+]
