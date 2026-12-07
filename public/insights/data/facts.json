@@ -1,0 +1,106 @@
+[
+{
+"id": "uk_refusal",
+"value": 6.4,
+"unit": "%",
+"label": "UK sponsored study visa refusal rate, YE Sep 2026 (highest since 2015)",
+"source": "Higher Insights / The Admit via The PIE News",
+"url": "https://thepienews.com/?p=280310"
+},
+{
+"id": "uk_india",
+"value": 69855,
+"unit": "",
+"label": "UK study visas granted to Indian students, YE Sep 2026 (−29%)",
+"source": "Home Office via Business Standard",
+"url": "https://www.business-standard.com/immigration/uk-study-visa-refusals-hit-11-year-high-indian-student-grants-fall-29-126112700911_1.html"
+},
+{
+"id": "uk_tne",
+"value": 669950,
+"unit": "",
+"label": "Students taking UK degrees wholly overseas (TNE), 2024/25, +8%",
+"source": "HESA via Accommodation for Students",
+"url": "https://www.accommodationforstudents.com/student-landlord-guides/4653"
+},
+{
+"id": "erasmus_2024",
+"value": 1444000,
+"unit": "",
+"label": "Erasmus+ participants in 2024",
+"source": "data.europa.eu (European Commission data)",
+"url": "https://data.europa.eu/en/publications/datastories/crossing-borders-finding-futures-inside-erasmus-mobility"
+},
+{
+"id": "erasmus_budget",
+"value": 4.7,
+"unit": "€bn",
+"label": "Erasmus+ annual budget, 2024",
+"source": "European Commission",
+"url": "https://erasmus-plus.ec.europa.eu/pt-pt/news/almost-15-million-people-went-on-an-erasmus-mobility-in-2024-according-to-latest-report"
+},
+{
+"id": "de_new",
+"value": 116600,
+"unit": "",
+"label": "New international students in Germany (record), Wissenschaft weltoffen 2025",
+"source": "DAAD / DZHW",
+"url": "https://idw-online.de/en/news862270"
+},
+{
+"id": "us_new",
+"value": 228120,
+"unit": "",
+"label": "New international students in the US, 2025/26 (−18%)",
+"source": "IIE Open Doors 2026 via ICEF Monitor",
+"url": "https://monitor.icef.com/?p=49317"
+},
+{
+"id": "us_opt",
+"value": 335785,
+"unit": "",
+"label": "International graduates on OPT work training in the US, 2025/26 (+14%)",
+"source": "IIE Open Doors 2026 via ICEF Monitor",
+"url": "https://monitor.icef.com/?p=49317"
+},
+{
+"id": "us_cs",
+"value": 286168,
+"unit": "",
+"label": "International students in maths & computer science in the US, 2025/26 (25% of total)",
+"source": "IIE Open Doors 2026 via The PIE News",
+"url": "https://thepienews.com/?p=280166"
+},
+{
+"id": "my_apps",
+"value": 95000,
+"unit": "+",
+"label": "Applications to study in Malaysia, 2025 (about +17%)",
+"source": "EMGS via Bernama",
+"url": "https://bernama.com/en/news.php?id=2633310"
+},
+{
+"id": "my_target",
+"value": 500000,
+"unit": "",
+"label": "Malaysia's target for international students by 2035",
+"source": "Malay Mail",
+"url": "https://www.malaymail.com/news/malaysia/2026/11/12/malaysia-tightens-screening-of-foreign-students-to-protect-higher-education-standards/243002"
+},
+{
+"id": "ca_new_2025",
+"value": 115385,
+"unit": "",
+"label": "New international students arriving in Canada, 2025 (−61% vs 2024)",
+"source": "IRCC CIMM note, Apr 2026",
+"url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-apr-22-2026/international-students.html"
+},
+{
+"id": "ca_india",
+"value": 427085,
+"unit": "",
+"label": "Indian students in Canadian universities and colleges, 2025 (largest host)",
+"source": "MEA via Madhyamam",
+"url": "https://madhyamamonline.com/amp/india/data-shows-drop-in-number-of-indians-pursuing-higher-education-abroad-1474176"
+}
+]

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Education Insights | Global Educare Alliance</title>
+<meta name="description" content="Latest official international student numbers, study-to-work rights and sector outlooks for Canada, the UK, the US, Europe and Asia, with sources. By Global Educare Alliance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-anthropic-sans: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  --font-anthropic-serif: "Source Serif 4", Georgia, serif;
+  --color-fg:#0f172a; --color-fg-muted:#5b6578; --color-bg:#f5f7fb; --color-panel:#ffffff; --color-border-line:#e3e8f0;
+  --color-ok:#15803d; --color-bad:#dc2626; --color-warn:#d97706;
+  --cds-text-secondary:#5b6578; --cds-surface-popover:#ffffff; --cds-border:#e3e8f0; --cds-shadow-popover:0 6px 20px rgba(15,23,42,.12); --cds-chart-axis:#cbd5e1;
+  --cds-gap-xs:4px; --cds-gap-sm:8px; --cds-gap-md:16px; --cds-gap-lg:24px; --cds-gap-xl:40px;
+  --cds-pad-xs:4px; --cds-pad-sm:8px; --cds-pad-md:12px; --cds-pad-lg:18px;
+  --cds-radius:12px; --cds-font-size-caption:13px; --cds-font-size-body:15px; --cds-font-size-heading:21px; --cds-font-size-title:30px; --cds-font-weight-medium:600;
+}
+html,body{margin:0;background:var(--color-bg)}
+body{padding:24px clamp(12px,3vw,40px) 40px}
+.dash-select{font:inherit;padding:6px 10px;border:1px solid var(--color-border-line);border-radius:8px;background:#fff;color:var(--color-fg)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="dash.js?v=1"></script>
+</head>
+<body>
+<style>
+.gei { font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.gei-head { margin-bottom: var(--cds-gap-lg); }
+.gei-kicker { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 var(--cds-gap-xs); }
+.gei-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
+.gei-lede { margin: 0; color: var(--color-fg-muted); max-width: 70ch; line-height: 1.5; }
+.gei-tabs { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); border-bottom: 1px solid var(--color-border-line); margin: var(--cds-gap-lg) 0; }
+.gei-tab { appearance: none; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--color-fg-muted); font: inherit; font-weight: var(--cds-font-weight-medium); padding: var(--cds-pad-sm) var(--cds-pad-md); cursor: pointer; margin-bottom: -1px; }
+.gei-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--color-fg); }
+.gei-tab:hover { color: var(--color-fg); }
+.gei-sec-intro { margin: 0 0 var(--cds-gap-lg); color: var(--color-fg-muted); max-width: 72ch; line-height: 1.5; }
+.gei-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-lg); }
+.gei-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-lg); }
+.gei-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.gei-card h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.gei-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+.gei-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: 0; line-height: 1.15; }
+.gei-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; }
+.gei-up { color: var(--color-ok); } .gei-down { color: var(--color-bad); } .gei-flat { color: var(--color-fg-muted); }
+.gei-chart { position: relative; min-height: 220px; width: 100%; }
+.gei-chart svg { display: block; width: 100%; }
+.gei-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.gei-chart .gei-val { fill: var(--color-fg); }
+.gei-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; z-index: 2; }
+.gei-legend { display: flex; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+.gei-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.gei-src { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; }
+.gei-src a { color: inherit; }
+.gei-list { list-style: none; margin: 0; padding: 0; }
+.gei-list li { display: flex; justify-content: space-between; gap: var(--cds-gap-md); padding: var(--cds-pad-sm) 0; border-top: 1px solid var(--color-border-line); }
+.gei-list li:first-child { border-top: 0; }
+.gei-list .gei-ind { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.gei-list .gei-v { font-weight: var(--cds-font-weight-medium); text-align: right; font-variant-numeric: tabular-nums; }
+.gei-badge { display: inline-block; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); border-radius: 999px; padding: 2px 10px; border: 1px solid currentColor; margin-bottom: var(--cds-gap-sm); }
+.gei-guide { margin: var(--cds-gap-md) 0 0; padding-top: var(--cds-pad-sm); border-top: 1px dashed var(--color-border-line); font-size: var(--cds-font-size-caption); line-height: 1.5; }
+.gei-guide b { font-weight: var(--cds-font-weight-medium); }
+.gei-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+.gei-foot { margin-top: var(--cds-gap-xl); }
+.gei-tablewrap { overflow-x: auto; }
+.gei-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.gei-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.gei-table td { padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.gei-table td.n { text-align: right; white-space: nowrap; }
+.gei-table td.c { font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+.gei-table td.w { min-width: 220px; color: var(--color-fg-muted); }
+.gei-role { display: inline-block; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+.gei-hub { border-left: 3px solid var(--color-fg); padding-left: var(--cds-pad-md); margin: 0 0 var(--cds-gap-lg); }
+.gei-hub h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); margin: 0 0 var(--cds-gap-xs); }
+.gei-articles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.gei-article h3 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); line-height: 1.25; }
+.gei-article p { line-height: 1.55; margin: 0 0 var(--cds-gap-sm); }
+.gei-meta { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .06em; }
+.gei-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--cds-gap-sm); }
+.gei-tags span { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 1px 8px; }
+.gei-more { margin-top: var(--cds-gap-sm); }
+.gei-more > summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); padding: var(--cds-pad-xs) 0; }
+.gei-more h4 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 var(--cds-gap-xs); }
+.gei-more ul { margin: 0 0 var(--cds-gap-sm); padding-left: 1.2em; line-height: 1.55; }
+.gei-seo { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border-top: 1px dashed var(--color-border-line); padding-top: var(--cds-pad-sm); margin-top: var(--cds-gap-md); }
+.luct-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-lg); }
+.luct-card h3 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); line-height: 1.25; margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); }
+.luct-fees { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; margin-bottom: var(--cds-gap-sm); }
+.luct-fees td { padding: 4px 0; border-bottom: 1px solid var(--color-border-line); }
+.luct-fees td:last-child { text-align: right; font-weight: var(--cds-font-weight-medium); }
+.luct-bands { list-style: none; margin: var(--cds-gap-sm) 0; padding: 0; font-size: var(--cds-font-size-caption); line-height: 1.5; }
+.luct-bands li { display: grid; grid-template-columns: 12px 1fr; gap: 8px; padding: 4px 0; }
+.luct-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; display: inline-block; }
+.luct-tbc { color: var(--color-warn); font-weight: var(--cds-font-weight-medium); }
+.luct-filter { display: flex; align-items: center; gap: var(--cds-gap-sm); margin: 0 0 var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.gei-cta { display: inline-block; background: var(--color-fg); color: var(--color-bg); text-decoration: none; font-weight: var(--cds-font-weight-medium); padding: var(--cds-pad-sm) var(--cds-pad-lg); border-radius: var(--cds-radius); }
+.gei-cta:hover { opacity: .9; }
+.gei-check { margin: 0; padding-left: 1.2em; line-height: 1.6; font-size: var(--cds-font-size-caption); columns: 2 260px; }
+.sw-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-lg); }
+.sw-card h3 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); margin: var(--cds-gap-xs) 0 2px; }
+.sw-role { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+.sw-tag { display: inline-block; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); border-radius: 999px; padding: 1px 10px; border: 1px solid currentColor; }
+.sw-tag.now { color: var(--color-ok); } .sw-tag.hub { color: var(--color-fg); }
+.sw-demand { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-body); margin: var(--cds-gap-sm) 0; padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--color-bg); border-radius: var(--cds-radius); }
+.sw-block { margin: var(--cds-gap-sm) 0 0; font-size: var(--cds-font-size-caption); line-height: 1.55; }
+.sw-block b { display: block; font-weight: var(--cds-font-weight-medium); color: var(--color-fg); margin-bottom: 2px; }
+.sw-block ul { margin: 0; padding-left: 1.2em; }
+.sw-route { margin-top: var(--cds-gap-md); padding-top: var(--cds-pad-sm); border-top: 1px dashed var(--color-border-line); font-size: var(--cds-font-size-caption); }
+.sw-src { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+.sw-src a { color: inherit; }
+@media print { .gei-more { display: block; } .gei-more > *:not(summary) { display: block !important; } }
+@media print { .gei-tabs { display: none; } .gei-sec { display: block !important; break-before: page; } }
+</style>
+
+<div class="gei">
+  <header class="gei-head" id="top">
+    <p class="gei-kicker">Global Educare Alliance · Insights</p>
+    <h1 class="gei-title">Global Education Insights</h1>
+    <p class="gei-lede" data-draw="lede">—</p>
+  </header>
+
+  <nav class="gei-tabs" role="tablist" aria-label="Insight sections">
+    <button class="gei-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button class="gei-tab" role="tab" data-tab="canada" aria-selected="false">Canada · Hub</button>
+    <button class="gei-tab" role="tab" data-tab="study-work" aria-selected="false">Study → Work</button>
+    <button class="gei-tab" role="tab" data-tab="luct" aria-selected="false">LUCT Malaysia · Pilot</button>
+    <button class="gei-tab" role="tab" data-tab="usa" aria-selected="false">USA</button>
+    <button class="gei-tab" role="tab" data-tab="uk" aria-selected="false">UK</button>
+    <button class="gei-tab" role="tab" data-tab="europe" aria-selected="false">Europe</button>
+    <button class="gei-tab" role="tab" data-tab="south-asia" aria-selected="false">South Asia</button>
+    <button class="gei-tab" role="tab" data-tab="southeast-asia" aria-selected="false">Southeast Asia</button>
+    <button class="gei-tab" role="tab" data-tab="east-asia" aria-selected="false">East Asia</button>
+    <button class="gei-tab" role="tab" data-tab="outlook" aria-selected="false">Economic outlook</button>
+    <button class="gei-tab" role="tab" data-tab="insights" aria-selected="false">Insights</button>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <section class="gei-sec" id="overview">
+    <p class="gei-sec-intro">Where international students study now, from each country's latest official count. Counting methods differ by country, so compare direction more than exact size.</p>
+    <div class="gei-card" id="dest-card" style="margin-bottom: var(--cds-gap-lg)">
+      <h3>International students by destination (latest year)</h3>
+      <p class="gei-label">Bar shows students; the label shows the change on the previous year where published.</p>
+      <div class="gei-chart" data-draw="dest-chart" data-source="destinations"></div>
+    </div>
+    <div class="gei-grid">
+      <div class="gei-card" id="ov-ca"><p class="gei-label">Canada · new student permits target, 2027</p><p class="gei-big"><span data-draw="fig" data-fmt="short" data-source="canada_targets" data-field="new_students" data-where="year=2027">—</span></p><p class="gei-sub"><span data-draw="fig" data-fmt="pct" data-source="ca_new_change">—</span> vs 2026</p></div>
+      <div class="gei-card" id="ov-uk"><p class="gei-label">UK · sponsored study visas, YE Sep 2026</p><p class="gei-big"><span data-draw="fig" data-fmt="short" data-source="uk_visas" data-field="grants" data-where="period=YE%20Sep%202026">—</span></p><p class="gei-sub"><span data-draw="fig" data-fmt="pct" data-source="uk_change">—</span> vs YE Dec 2025</p></div>
+      <div class="gei-card" id="ov-us"><p class="gei-label">US · new international students, 2025/26</p><p class="gei-big"><span data-draw="fig" data-fmt="short" data-source="facts" data-field="value" data-where="id=us_new">—</span></p><p class="gei-sub">Down 18% on the year (IIE)</p></div>
+      <div class="gei-card" id="ov-eu"><p class="gei-label">Europe · Erasmus+ participants, 2024</p><p class="gei-big"><span data-draw="fig" data-fmt="short" data-source="facts" data-field="value" data-where="id=erasmus_2024">—</span></p><p class="gei-sub">Up from 259,000 in 2014</p></div>
+    </div>
+  </section>
+
+  <!-- CANADA -->
+  <section class="gei-sec" id="canada" hidden>
+    <div class="gei-hub" id="canada-hub"><h2>Canada: our North American base</h2><p class="gei-sec-intro" style="margin:0">The landing pad for students coming to North America, and the launch point for Canadian students heading out to Europe. Canada caps study permit applications through provincial attestation letters (PAL/TAL); master's and doctoral students at public institutions are exempt from the cap.</p></div>
+    <div class="gei-grid">
+      <div class="gei-card"><p class="gei-label">Study permit holders, 30 Jun 2026</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="canada_holders" data-field="holders" data-where="label=Jun%202026">—</span></p><p class="gei-sub">Down from <span data-draw="fig" data-fmt="num" data-source="canada_holders" data-field="holders" data-where="label=Dec%202024">—</span> in Dec 2024</p></div>
+      <div class="gei-card"><p class="gei-label">New students arrived, 2025</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=ca_new_2025">—</span></p><p class="gei-sub">61% fewer than 2024</p></div>
+      <div class="gei-card"><p class="gei-label">Total study permits target, 2027</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="total_permits" data-where="year=2027">—</span></p><p class="gei-sub"><span data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="extensions" data-where="year=2027">—</span> are extensions</p></div>
+      <div class="gei-card"><p class="gei-label">Indian students in Canada, 2025</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=ca_india">—</span></p><p class="gei-sub">The largest host of Indian students worldwide (MEA)</p></div>
+      <div class="gei-card"><p class="gei-label">PAL/TAL application cap, 2027</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="pal_cap" data-where="year=2027">—</span></p><p class="gei-sub">Same as 2026</p></div>
+    </div>
+    <div class="gei-grid-2">
+      <div class="gei-card" id="pal-card"><h3>2027 application allocations by province</h3><p class="gei-label">Study permit applications IRCC will accept from PAL/TAL-required students</p><div class="gei-chart" data-draw="pal-chart" data-source="canada_pal" style="min-height: 360px"></div></div>
+      <div class="gei-card" id="holders-card"><h3>Study permit holders in Canada</h3><p class="gei-label">Students holding a valid permit on each date</p><div class="gei-chart" data-draw="holders-chart" data-source="canada_holders"></div></div>
+    </div>
+    <div class="gei-card" id="canada-out"><h3>Outbound: Canada → Europe</h3><p class="gei-label">Where Canadian students and partners can go next</p><ul class="gei-list"><li><span class="gei-ind">Germany, international students (WS 2025/26)</span><span class="gei-v" data-draw="fig" data-fmt="num" data-source="destinations" data-field="students" data-where="country=Germany">—</span></li><li><span class="gei-ind">France, international students (2024/25)</span><span class="gei-v" data-draw="fig" data-fmt="num" data-source="destinations" data-field="students" data-where="country=France">—</span></li><li><span class="gei-ind">Erasmus+ participants (2024)</span><span class="gei-v" data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=erasmus_2024">—</span></li></ul><p class="gei-guide"><b>Pathway:</b> Canadian institutions can join Erasmus+ projects as partner countries; short programs and semester exchanges with our European partners are the fastest route.</p></div>
+  </section>
+
+  <!-- UK -->
+  <section class="gei-sec" id="uk" hidden>
+    <p class="gei-sec-intro">UK demand is falling after the 2024 ban on most student dependants, while UK degrees taught overseas (transnational education) keep growing.</p>
+    <div class="gei-grid">
+      <div class="gei-card"><p class="gei-label">International students enrolled, 2024/25</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="destinations" data-field="students" data-where="country=United%20Kingdom">—</span></p><p class="gei-sub"><span data-draw="fig" data-fmt="pct" data-source="destinations" data-field="change_pct" data-where="country=United%20Kingdom">—</span> on 2023/24 (HESA)</p></div>
+      <div class="gei-card"><p class="gei-label">Study visa refusal rate, YE Sep 2026</p><p class="gei-big"><span data-draw="fig" data-fmt="pct1" data-source="facts" data-field="value" data-where="id=uk_refusal">—</span></p><p class="gei-sub">Highest since 2015</p></div>
+      <div class="gei-card"><p class="gei-label">Visas to Indian students, YE Sep 2026</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=uk_india">—</span></p><p class="gei-sub">Down 29%</p></div>
+      <div class="gei-card"><p class="gei-label">Studying UK degrees overseas, 2024/25</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=uk_tne">—</span></p><p class="gei-sub">Up 8%: a partnership opportunity</p></div>
+    </div>
+    <div class="gei-card" id="uk-card"><h3>Sponsored study visas granted (rolling 12 months)</h3><p class="gei-label">Main applicants and dependants</p><div class="gei-chart" data-draw="uk-chart" data-source="uk_visas"></div></div>
+  </section>
+
+  <!-- EUROPE -->
+  <section class="gei-sec" id="europe" hidden>
+    <p class="gei-sec-intro">Continental Europe is the growth story: Germany and France are adding students while English-speaking destinations tighten. Erasmus+ is the main mobility channel.</p>
+    <div class="gei-grid">
+      <div class="gei-card"><p class="gei-label">Germany, WS 2025/26</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="destinations" data-field="students" data-where="country=Germany">—</span></p><p class="gei-sub"><span data-draw="fig" data-fmt="pct" data-source="destinations" data-field="change_pct" data-where="country=Germany">—</span> on the year</p></div>
+      <div class="gei-card"><p class="gei-label">France, 2024/25</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="destinations" data-field="students" data-where="country=France">—</span></p><p class="gei-sub"><span data-draw="fig" data-fmt="pct" data-source="destinations" data-field="change_pct" data-where="country=France">—</span> on the year</p></div>
+      <div class="gei-card"><p class="gei-label">Netherlands, 2025/26</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="destinations" data-field="students" data-where="country=Netherlands">—</span></p><p class="gei-sub">First-ever decrease</p></div>
+      <div class="gei-card"><p class="gei-label">New international students in Germany (record)</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=de_new">—</span></p><p class="gei-sub">Wissenschaft weltoffen 2025</p></div>
+    </div>
+    <div class="gei-grid">
+      <div class="gei-card"><p class="gei-label">Erasmus+ participants, 2024</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=erasmus_2024">—</span></p><p class="gei-sub">Students, staff, trainees and youth</p></div>
+      <div class="gei-card"><p class="gei-label">Erasmus+ annual budget, 2024</p><p class="gei-big">€<span data-draw="fig" data-fmt="dec1" data-source="facts" data-field="value" data-where="id=erasmus_budget">—</span>bn</p><p class="gei-sub">A 50% larger budget is proposed for the next cycle</p></div>
+    </div>
+  </section>
+
+  <!-- STUDY TO WORK -->
+  <section class="gei-sec" id="study-work" hidden>
+    <div class="gei-hub" id="sw-hub"><h2>Study → Work: where your degree can take you</h2><p class="gei-sec-intro" style="margin:0">Most students choose a country for the career it leads to. For each country: whether you can work while studying and after you graduate, which industries are hiring, and what to plan for. Southeast Asia is the place to start now, through short programs and semesters abroad, with Canada as the next step.</p></div>
+    <div class="gei-card" id="sw-compare" style="margin-bottom: var(--cds-gap-lg)">
+      <h3>At a glance</h3>
+      <p class="gei-label">Work rights summarised from each government's official rules, December 2026.</p>
+      <div class="gei-tablewrap"><table class="gei-table" data-source="study_work" data-row-key="country"><thead><tr><th data-field="country">Country</th><th data-field="during">Work while studying</th><th data-field="after">After you graduate</th><th data-field="demand">Hiring signal</th><th data-field="route">Best route now</th></tr></thead><tbody data-draw="sw-rows"></tbody></table></div>
+    </div>
+    <div class="luct-filter"><label for="sw-filter">Show</label><select class="dash-select" id="sw-filter" aria-label="Filter countries"><option value="">All countries</option><option value="Start now">Start now: Southeast Asia</option><option value="Hub · next step">Canada: next step</option></select></div>
+    <div class="sw-cards" data-draw="sw-cards" data-source="study_work"></div>
+    <p class="gei-note">Global Educare Alliance guidance for students choosing a study destination. It is general information, not immigration advice: rules change, so confirm with the official source linked on each card before applying.</p>
+  </section>
+
+  <!-- LUCT PILOT -->
+  <section class="gei-sec" id="luct" hidden>
+    <div class="gei-hub" id="luct-hub"><h2>Limkokwing University, Malaysia · Pilot partner</h2><p class="gei-sec-intro" style="margin:0">Creative, technology and business programs in Cyberjaya, with intakes in February, June and October. Global Educare Alliance recruits for Limkokwing under a partnership agreement. Every student is shown a route in, not a rejection.</p></div>
+    <div class="gei-grid">
+      <div class="gei-card" id="luct-k1"><p class="gei-label">Programs open to international students</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="luct_count">—</span></p><p class="gei-sub">Foundation to PhD</p></div>
+      <div class="gei-card" id="luct-k2"><p class="gei-label">Lowest tuition with the 50% scholarship</p><p class="gei-big">RM <span data-draw="fig" data-fmt="num" data-source="luct_min_fee">—</span></p><p class="gei-sub">Full program, incl. 6% service tax</p></div>
+      <div class="gei-card" id="luct-k3"><p class="gei-label">English needed from</p><p class="gei-big">IELTS <span data-draw="fig" data-fmt="dec1" data-source="luct_min_ielts">—</span></p><p class="gei-sub">Below that, LUCT's English course comes first</p></div>
+    </div>
+    <div class="gei-card" id="luct-bands" style="margin-bottom: var(--cds-gap-lg)">
+      <h3>How we read each program's entry routes</h3>
+      <ul class="luct-bands">
+        <li><span class="luct-dot" style="background: var(--color-ok)"></span><span><b>Green · direct entry:</b> meets the standard requirement.</span></li>
+        <li><span class="luct-dot" style="background: var(--color-warn)"></span><span><b>Amber · one step away:</b> admitted with support, such as enhancement courses, a portfolio review, work experience or an assessment.</span></li>
+        <li><span class="luct-dot" data-draw="sw0"></span><span><b>Blue · another way in:</b> a foundation, diploma or earlier qualification that leads into the program.</span></li>
+      </ul>
+    </div>
+    <div class="luct-filter"><label for="luct-level">Show</label><select class="dash-select" id="luct-level" aria-label="Filter programs by level"><option value="">All levels</option><option value="Foundation">Foundation</option><option value="Bachelor">Bachelor's</option><option value="Master">Master's</option><option value="PhD">PhD</option></select></div>
+    <div class="luct-cards" data-draw="luct-cards" data-source="luct_programs"></div>
+    <div class="gei-grid-2">
+      <div class="gei-card" id="luct-once"><h3>One-time fees for international students</h3><ul class="gei-list" data-draw="luct-once" data-source="luct_once"></ul><p class="gei-note" style="margin-top: var(--cds-gap-sm)">The 6% service tax applies to tuition, resource, registration and administrative fees for non-Malaysian students.</p></div>
+      <div class="gei-card" id="luct-docs"><h3>Documents to prepare</h3><ul class="gei-check"><li>Completed application form</li><li>Certified academic results (high school onwards)</li><li>English test results (IELTS, TOEFL, PTE, etc.)</li><li>Passport copy, all pages with details and visas</li><li>Passport photos, white background (3.5 × 4.5 cm)</li><li>Portfolio of 3 original artworks (creative programs)</li><li>CV (postgraduate, or applicants over 25)</li><li>2 recommendation letters (postgraduate)</li><li>EMGS pre-medical check-up form</li><li>Release letter and transcripts (transfer students)</li></ul></div>
+    </div>
+    <p style="margin: var(--cds-gap-lg) 0 var(--cds-gap-sm)"><a class="gei-cta" href="https://rajaratnams.wixsite.com/global-educare-allia/global-student-enrollment-portal" target="_top" rel="noopener">Apply to LUCT via Global Educare Alliance</a></p>
+    <p class="gei-note">Fees are LUCT's 2026 international fees with Malaysia's 6% service tax added. The 50% scholarship is subject to LUCT's approval; for the MBA in Project Management it is still to be confirmed. Entry routes summarise LUCT's 2026 brochure; LUCT makes every admission decision.</p>
+  </section>
+
+  <!-- USA -->
+  <section class="gei-sec" id="usa" hidden>
+    <p class="gei-sec-intro">Still the world's largest destination, but new enrolments are falling for a third year and the total is propped up by graduates on work training.</p>
+    <div class="gei-grid">
+      <div class="gei-card"><p class="gei-label">Total incl. work training (OPT), 2025/26</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="destinations" data-field="students" data-where="country=United%20States">—</span></p><p class="gei-sub"><span data-draw="fig" data-fmt="pct" data-source="destinations" data-field="change_pct" data-where="country=United%20States">—</span> on the year</p></div>
+      <div class="gei-card"><p class="gei-label">New international students, 2025/26</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=us_new">—</span></p><p class="gei-sub">Down 18% on the year</p></div>
+      <div class="gei-card"><p class="gei-label">On OPT work training</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=us_opt">—</span></p><p class="gei-sub">Up 14%, propping up the total</p></div>
+      <div class="gei-card"><p class="gei-label">Maths &amp; computer science</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=us_cs">—</span></p><p class="gei-sub">The largest field: 25% of all international students</p></div>
+    </div>
+  </section>
+
+  <!-- ASIA REGIONS -->
+  <section class="gei-sec" id="south-asia" hidden>
+    <p class="gei-sec-intro">The world's biggest sending region. India leads by far; Nepal and Bangladesh are the fastest risers. These are the key recruitment pools for Canada, the UK and Europe.</p>
+    <div class="gei-card" style="margin-bottom: var(--cds-gap-lg)"><h3>Students abroad by country</h3><div class="gei-legend"><span><i class="gei-sw" data-draw="sw0"></i>Students studying abroad</span><span><i class="gei-sw" data-draw="sw1"></i>International students hosted</span></div><div class="gei-chart" data-draw="region-chart" data-region="South Asia" data-source="asia_markets"></div></div>
+    <div class="gei-card"><h3>Country snapshot</h3><p class="gei-label">Latest published figures; years differ by country. GDP is the IMF growth forecast, %.</p>
+      <div class="gei-tablewrap"><table class="gei-table" data-source="asia_markets" data-row-key="country"><thead><tr><th data-field="country">Country</th><th data-field="role">Role</th><th data-field="outbound">Studying abroad</th><th data-field="out_period">Year</th><th data-field="inbound">Hosted</th><th data-field="in_period">Year</th><th data-field="gdp2026">GDP 2026</th><th data-field="gdp2027">GDP 2027</th><th data-field="note">What to know</th></tr></thead><tbody data-draw="region-rows" data-region="South Asia"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="gei-sec" id="southeast-asia" hidden>
+    <p class="gei-sec-intro">A source and a rising destination. Vietnam is the region's largest sender; Malaysia and Thailand act as hubs linking Asia and Europe.</p>
+    <div class="gei-grid">
+      <div class="gei-card"><p class="gei-label">Malaysia · applications, 2025</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=my_apps">—</span>+</p><p class="gei-sub">About 17% more than 2024 (EMGS)</p></div>
+      <div class="gei-card"><p class="gei-label">Malaysia · target by 2035</p><p class="gei-big"><span data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=my_target">—</span></p><p class="gei-sub">Higher Education Blueprint 2026–2035</p></div>
+    </div>
+    <div class="gei-card" style="margin-bottom: var(--cds-gap-lg)"><h3>Students abroad and hosted by country</h3><div class="gei-legend"><span><i class="gei-sw" data-draw="sw0"></i>Students studying abroad</span><span><i class="gei-sw" data-draw="sw1"></i>International students hosted</span></div><div class="gei-chart" data-draw="region-chart" data-region="Southeast Asia" data-source="asia_markets"></div></div>
+    <div class="gei-card"><h3>Country snapshot</h3><p class="gei-label">Latest published figures; years differ by country. GDP is the IMF growth forecast, %.</p>
+      <div class="gei-tablewrap"><table class="gei-table" data-source="asia_markets" data-row-key="country"><thead><tr><th data-field="country">Country</th><th data-field="role">Role</th><th data-field="outbound">Studying abroad</th><th data-field="out_period">Year</th><th data-field="inbound">Hosted</th><th data-field="in_period">Year</th><th data-field="gdp2026">GDP 2026</th><th data-field="gdp2027">GDP 2027</th><th data-field="note">What to know</th></tr></thead><tbody data-draw="region-rows" data-region="Southeast Asia"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="gei-sec" id="east-asia" hidden>
+    <p class="gei-sec-intro">Now a destination as much as a source: Japan and South Korea hit record intakes while Chinese outbound students fall from their peak.</p>
+    <div class="gei-card" style="margin-bottom: var(--cds-gap-lg)"><h3>Students abroad and hosted by country</h3><div class="gei-legend"><span><i class="gei-sw" data-draw="sw0"></i>Students studying abroad</span><span><i class="gei-sw" data-draw="sw1"></i>International students hosted</span></div><div class="gei-chart" data-draw="region-chart" data-region="East Asia" data-source="asia_markets"></div></div>
+    <div class="gei-card"><h3>Country snapshot</h3><p class="gei-label">Latest published figures; years differ by country. GDP is the IMF growth forecast, %.</p>
+      <div class="gei-tablewrap"><table class="gei-table" data-source="asia_markets" data-row-key="country"><thead><tr><th data-field="country">Country</th><th data-field="role">Role</th><th data-field="outbound">Studying abroad</th><th data-field="out_period">Year</th><th data-field="inbound">Hosted</th><th data-field="in_period">Year</th><th data-field="gdp2026">GDP 2026</th><th data-field="gdp2027">GDP 2027</th><th data-field="note">What to know</th></tr></thead><tbody data-draw="region-rows" data-region="East Asia"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- OUTLOOK -->
+  <section class="gei-sec" id="outlook" hidden>
+    <p class="gei-sec-intro">Where the jobs are heading, from published forecasts by the IMF, UN Tourism, WTTC, the World Economic Forum, WHO and Canada's occupational projections. Use it to match a course to an economy with demand.</p>
+    <div class="gei-card" id="gdp-card" style="margin-bottom: var(--cds-gap-lg)">
+      <h3>Economic growth forecast, 2026 and 2027</h3>
+      <div class="gei-legend"><span><i class="gei-sw" data-draw="sw0"></i>2026</span><span><i class="gei-sw" data-draw="sw1"></i>2027</span></div>
+      <div class="gei-chart" data-draw="gdp-chart" data-source="gdp" style="min-height: 380px"></div>
+      <p class="gei-src">Real GDP growth, %. IMF World Economic Outlook, October 2026. India is on a fiscal-year basis.</p>
+    </div>
+    <div class="gei-grid-2">
+      <div class="gei-card" id="sec-tour">
+        <span class="gei-badge gei-flat">Growing, but slower in 2026</span>
+        <h3>Tourism &amp; hospitality</h3>
+        <ul class="gei-list" data-draw="sector-list" data-sector="Tourism &amp; hospitality" data-source="sectors"></ul>
+        <p class="gei-guide"><b>Course fit:</b> hospitality management, tourism &amp; event management, culinary arts. Strongest in Europe and Southeast Asia.</p>
+      </div>
+      <div class="gei-card" id="sec-tech">
+        <span class="gei-badge gei-up">Fastest-growing roles</span>
+        <h3>Technology &amp; AI</h3>
+        <ul class="gei-list" data-draw="sector-list" data-sector="Technology &amp; AI" data-source="sectors"></ul>
+        <p class="gei-guide"><b>Course fit:</b> data science, AI &amp; machine learning, cybersecurity, software engineering, fintech.</p>
+      </div>
+      <div class="gei-card" id="sec-health">
+        <span class="gei-badge gei-up">Long-term shortage</span>
+        <h3>Healthcare</h3>
+        <ul class="gei-list" data-draw="sector-list" data-sector="Healthcare" data-source="sectors"></ul>
+        <p class="gei-guide"><b>Course fit:</b> nursing (BSN/MSN), allied health, health administration. Canada's shortages centre on health, sciences and skilled trades.</p>
+      </div>
+    </div>
+    <p class="gei-note">Badges and course fit are Global Educare Alliance guidance based on these forecasts. The forecasts are the publishers' own, not a Global Educare Alliance model.</p>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="gei-sec" id="insights" hidden>
+    <p class="gei-sec-intro">Global Educare Alliance analysis: short reads on what the numbers mean for students and university partners.</p>
+    <div class="gei-articles">
+      <article class="gei-card gei-article" id="ins-asia-magnets">
+        <span class="gei-meta">East Asia · December 2026</span>
+        <h3>Asia's new magnets: Japan and South Korea break records</h3>
+        <p>Japan hosted <b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="inbound" data-where="country=Japan">—</b> international students in May 2025 and South Korea <b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="inbound" data-where="country=South%20Korea">—</b> in April 2026, both up more than a fifth in a year. Vietnam is now Korea's largest source, and Nepal and Bangladesh are growing fast in Japan.</p>
+        <details class="gei-more" id="ins-asia-full"><summary>Read the full article</summary>
+          <h4>Records in Japan and South Korea</h4>
+          <p>Japan counted <b data-draw="fig" data-fmt="num" data-source="destinations" data-field="students" data-where="country=Japan">—</b> international students in May 2025, a rise of <b data-draw="fig" data-fmt="pct" data-source="destinations" data-field="change_pct" data-where="country=Japan">—</b> in a single year, passing its long-term national goal years ahead of schedule. South Korea reached <b data-draw="fig" data-fmt="num" data-source="destinations" data-field="students" data-where="country=South%20Korea">—</b> in April 2026, up <b data-draw="fig" data-fmt="pct" data-source="destinations" data-field="change_pct" data-where="country=South%20Korea">—</b>, a year ahead of its Study Korea 300K target.</p>
+          <h4>Who is coming</h4>
+          <p>The growth comes mostly from South and Southeast Asia. Vietnam is now South Korea's largest source of international students, and about <b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="outbound" data-where="country=Vietnam">—</b> Vietnamese are studying abroad at all levels. Nepal and Bangladesh are among the fastest-growing groups in Japan.</p>
+          <h4>China's two-way shift</h4>
+          <p>China sent <b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="outbound" data-where="country=China">—</b> students abroad in 2025, well below its 2019 peak, while hosting <b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="inbound" data-where="country=China">—</b> international students of its own. East Asia is turning from an exporter of students into a host.</p>
+          <h4>Why these countries are recruiting</h4>
+          <p>The IMF expects Japan's economy to grow <b data-draw="fig" data-fmt="pct1" data-source="asia_markets" data-field="gdp2026" data-where="country=Japan">—</b> in 2026 and South Korea's <b data-draw="fig" data-fmt="pct1" data-source="asia_markets" data-field="gdp2026" data-where="country=South%20Korea">—</b>. Recruitment here is driven less by growth than by ageing populations, empty university places and labour needs, which is why both governments now link study to jobs after graduation.</p>
+          <h4>What it means for students</h4>
+          <ul><li>Japan and Korea offer recognised degrees at lower cost than most English-speaking destinations.</li><li>Many programs teach in English, but local-language skills open the job market after graduation.</li><li>Check post-study work rules and language requirements before applying.</li></ul>
+          <h4>What it means for universities</h4>
+          <p>Japanese and Korean universities are looking for partners in South and Southeast Asia, and for exchange links with Canada and Europe. Global Educare Alliance connects institutions for joint programs, semester exchanges and short programs across these routes.</p>
+        </details>
+        <div class="gei-tags"><span>study in Japan</span><span>study in Korea</span><span>Asia student mobility 2026</span></div>
+      </article>
+      <article class="gei-card gei-article" id="ins-canada-2027">
+        <span class="gei-meta">Canada · December 2026</span>
+        <h3>Canada 2027: where the room is under the cap</h3>
+        <p>The application cap stays at <b data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="pal_cap" data-where="year=2027">—</b>, with Ontario (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=Ontario">—</b>) and Quebec (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=Quebec">—</b>) holding the largest shares. New-student permits are targeted at <b data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="new_students" data-where="year=2027">—</b>.</p>
+        <details class="gei-more" id="ins-canada-full"><summary>Read the full article</summary>
+          <h4>The cap holds steady</h4>
+          <p>IRCC will accept up to <b data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="pal_cap" data-where="year=2027">—</b> study permit applications in 2027 from students who need a provincial attestation letter, the same as in 2026. It plans to issue <b data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="total_permits" data-where="year=2027">—</b> permits in total: <b data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="new_students" data-where="year=2027">—</b> for new students (<b data-draw="fig" data-fmt="pct" data-source="ca_new_change">—</b> on 2026) and <b data-draw="fig" data-fmt="num" data-source="canada_targets" data-field="extensions" data-where="year=2027">—</b> extensions for students already here.</p>
+          <h4>Where the room is by province</h4>
+          <p>Ontario (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=Ontario">—</b>) and Quebec (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=Quebec">—</b>) hold the largest allocations, followed by British Columbia (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=British%20Columbia">—</b>) and Alberta (<b data-draw="fig" data-fmt="num" data-source="canada_pal" data-field="allocation" data-where="province=Alberta">—</b>). Smaller provinces have fewer spaces but often less competition for each one.</p>
+          <h4>A smaller student body</h4>
+          <p>Study permit holders fell from <b data-draw="fig" data-fmt="num" data-source="canada_holders" data-field="holders" data-where="label=Dec%202024">—</b> in December 2024 to <b data-draw="fig" data-fmt="num" data-source="canada_holders" data-field="holders" data-where="label=Jun%202026">—</b> in June 2026, and only <b data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=ca_new_2025">—</b> new international students arrived in 2025. Fewer applicants also means less competition for those who meet the requirements.</p>
+          <h4>The graduate route</h4>
+          <p>Master's and doctoral students at public institutions don't need an attestation letter and aren't counted in the cap. For 2027, graduate programs are the clearest way into Canada.</p>
+          <h4>Choosing a program that leads to work</h4>
+          <p>Canada's occupational projections show <b data-draw="fig" data-source="sectors" data-field="value" data-where="id=ca_openings">—</b> job openings to 2033, with shortages concentrated in health, sciences and skilled trades. The IMF expects Canada's economy to grow <b data-draw="fig" data-fmt="pct1" data-source="gdp" data-field="g2026" data-where="economy=Canada">—</b> in 2026, picking up to <b data-draw="fig" data-fmt="pct1" data-source="gdp" data-field="g2027" data-where="economy=Canada">—</b> in 2027.</p>
+          <h4>What it means for students</h4>
+          <ul><li>Consider a master's at a public university to avoid the cap.</li><li>Look beyond Ontario and BC to provinces with less competition.</li><li>Choose fields linked to Canada's shortages: nursing, health, engineering and trades.</li></ul>
+          <h4>What it means for universities</h4>
+          <p>Partner institutions abroad can build graduate pathways, 2+2 and joint degrees with Canadian universities. Global Educare Alliance, based in Canada, connects partners on both sides and supports students from application to arrival.</p>
+        </details>
+        <div class="gei-tags"><span>Canada study permit cap 2027</span><span>PAL allocations</span><span>study in Canada</span></div>
+      </article>
+      <article class="gei-card gei-article" id="ins-south-asia">
+        <span class="gei-meta">South Asia · December 2026</span>
+        <h3>South Asia's student routes are shifting</h3>
+        <p>About <b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="outbound" data-where="country=India">—</b> Indian students were in higher education abroad in 2025, the first fall after three years of growth. Canada still hosts the most, at <b data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=ca_india">—</b>.</p>
+        <details class="gei-more" id="ins-south-asia-full"><summary>Read the full article</summary>
+          <h4>The world's biggest sending region</h4>
+          <p>India had about <b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="outbound" data-where="country=India">—</b> students in higher education abroad in 2025, the first drop after three years of growth. Pakistan (<b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="outbound" data-where="country=Pakistan">—</b>), Nepal (about <b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="outbound" data-where="country=Nepal">—</b>) and Bangladesh (<b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="outbound" data-where="country=Bangladesh">—</b>) add many more, and <b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="outbound" data-where="country=Sri%20Lanka">—</b> Sri Lankans went abroad between 2022 and 2025.</p>
+          <h4>The traditional destinations are tightening</h4>
+          <p>Canada still hosts more Indian students than any other country (<b data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=ca_india">—</b>), but its cap is shrinking new intake. The UK granted <b data-draw="fig" data-fmt="num" data-source="facts" data-field="value" data-where="id=uk_india">—</b> study visas to Indian students in the year to September 2026, down 29%, and new international enrolments in the US are falling.</p>
+          <h4>Where students are going instead</h4>
+          <p>Germany now hosts <b data-draw="fig" data-fmt="num" data-source="destinations" data-field="students" data-where="country=Germany">—</b> international students and is still growing, with low or no tuition at public universities. Japan (<b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="inbound" data-where="country=Japan">—</b>) and Malaysia (<b data-draw="fig" data-fmt="num" data-source="asia_markets" data-field="inbound" data-where="country=Malaysia">—</b>) are drawing more students from Nepal and Bangladesh in particular.</p>
+          <h4>A stronger home market</h4>
+          <p>The IMF expects India's economy to grow <b data-draw="fig" data-fmt="pct1" data-source="asia_markets" data-field="gdp2026" data-where="country=India">—</b> in 2026. More families can afford study abroad, but stronger universities at home and overseas degrees delivered locally are also competing for the same students.</p>
+          <h4>Advice for students</h4>
+          <ul><li>Compare the total cost (tuition, living, visa) across countries, not just rankings.</li><li>Check post-study work rights; they differ widely between countries.</li><li>Look at Germany, Japan, Korea and Malaysia alongside Canada, the UK and the US.</li><li>Apply early: tighter caps and rising refusal rates reward complete applications.</li></ul>
+          <h4>For universities</h4>
+          <p>Institutions that want South Asian students need clear pathways, scholarships and honest guidance on work rights. Global Educare Alliance works with partners across India, Nepal, Bangladesh and Sri Lanka to match students with the right program.</p>
+        </details>
+        <div class="gei-tags"><span>Indian students abroad 2025</span><span>study abroad from Nepal</span><span>Bangladesh students abroad</span></div>
+      </article>
+    </div>
+  </section>
+
+  <details class="gei-foot gei-note">
+    <summary>About these numbers</summary>
+    <p>Every figure comes from an official or published source, linked from each card and table. Countries count international students differently: the US includes graduates on work training (OPT), Canada counts permit holders, the UK counts enrolments by home address. Germany's year-on-year change is worked out from two DAAD releases (426,200 vs 402,000).</p>
+  </details>
+</div>
+
+<script src="page.js?v=1"></script>
+</body>
+</html>

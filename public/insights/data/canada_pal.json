@@ -1,0 +1,80 @@
+[
+{
+"province": "Ontario",
+"allocation": 104780,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+},
+{
+"province": "Quebec",
+"allocation": 93069,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+},
+{
+"province": "British Columbia",
+"allocation": 32596,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+},
+{
+"province": "Alberta",
+"allocation": 32271,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+},
+{
+"province": "Saskatchewan",
+"allocation": 11349,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+},
+{
+"province": "Manitoba",
+"allocation": 11196,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+},
+{
+"province": "Nova Scotia",
+"allocation": 8480,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+},
+{
+"province": "New Brunswick",
+"allocation": 8004,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+},
+{
+"province": "Newfoundland and Labrador",
+"allocation": 5507,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+},
+{
+"province": "Prince Edward Island",
+"allocation": 1376,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+},
+{
+"province": "Northwest Territories",
+"allocation": 785,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+},
+{
+"province": "Yukon",
+"allocation": 257,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+},
+{
+"province": "Nunavut",
+"allocation": 0,
+"source": "IRCC 2027 allocations via Immigration.ca",
+"url": "https://immigration.ca/canada-announces-2027-international-student-cap-and-provincial-study-permit-allocations/"
+}
+]

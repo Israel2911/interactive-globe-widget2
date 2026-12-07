@@ -1,0 +1,74 @@
+[
+{
+"id": "tour_arrivals",
+"sector": "Tourism & hospitality",
+"indicator": "International tourist arrivals, 2025",
+"value": "1.52bn (+4%)",
+"source": "UN Tourism, Jan 2026",
+"url": "https://www.untourism.int/news/international-tourist-arrivals-up-4-in-2025-reflecting-strong-travel-demand-around-the-world"
+},
+{
+"id": "tour_2026",
+"sector": "Tourism & hospitality",
+"indicator": "Arrivals growth forecast, 2026",
+"value": "+1% to +2%",
+"source": "UN Tourism, Sep 2026",
+"url": "https://www.untourism.int/node/17157"
+},
+{
+"id": "tour_gdp",
+"sector": "Tourism & hospitality",
+"indicator": "Travel & tourism GDP growth, 2026 (vs 2.4% whole economy)",
+"value": "+3.2%",
+"source": "WTTC / Oxford Economics, 2026",
+"url": "https://www.hospitalitynet.org/news/4132369/global-travel-tourism-growth-to-outpace-wider-economy-by-15-times-over-the-next-decade"
+},
+{
+"id": "tour_jobs",
+"sector": "Tourism & hospitality",
+"indicator": "New travel & tourism jobs by 2036",
+"value": "≈89 million",
+"source": "WTTC, 2026",
+"url": "https://wttc.org/news/global-trends-report-trillion-investment-travel-tourism-vote-confidence"
+},
+{
+"id": "tech_jobs",
+"sector": "Technology & AI",
+"indicator": "Jobs created vs displaced by 2030",
+"value": "170M vs 92M (net +78M)",
+"source": "WEF Future of Jobs 2025",
+"url": "https://www.weforum.org/media/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/"
+},
+{
+"id": "tech_roles",
+"sector": "Technology & AI",
+"indicator": "Fastest-growing roles to 2030",
+"value": "Big data, fintech, AI/ML, software",
+"source": "WEF Future of Jobs 2025",
+"url": "https://cn.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/"
+},
+{
+"id": "health_gap",
+"sector": "Healthcare",
+"indicator": "Global health worker shortfall by 2030",
+"value": "11 million",
+"source": "WHO",
+"url": "https://www.who.int/health-topics/health-workforce"
+},
+{
+"id": "ca_openings",
+"sector": "Healthcare",
+"indicator": "Canada job openings 2024–2033 (all sectors)",
+"value": "8.1 million",
+"source": "ESDC COPS via HRD Canada",
+"url": "https://www.hcamag.com/ca/specialization/recruitment/canada-to-see-81-million-job-openings-by-2033-esdc-report/526016"
+},
+{
+"id": "ca_shortage",
+"sector": "Healthcare",
+"indicator": "Canadian occupations at risk of shortage to 2033",
+"value": "100+ (mostly health, sciences, trades)",
+"source": "ESDC COPS 2024–2033",
+"url": "https://occupations.esdc.gc.ca/sppc-cops/w.2lc.4m.2@-eng.jsp;jsessionid=dyBLDEfn8yofuk7LCTVSfT_GfKqppbRnHaXF56PEQ5NSMviaD7lE!11309383"
+}
+]

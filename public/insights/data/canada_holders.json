@@ -1,0 +1,30 @@
+[
+{
+"date": "2024-12-31",
+"label": "Dec 2024",
+"holders": 928430,
+"source": "IRCC CIMM note, Apr 2026",
+"url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-apr-20-2026/international-students.html"
+},
+{
+"date": "2025-12-31",
+"label": "Dec 2025",
+"holders": 691215,
+"source": "IRCC CIMM note, Apr 2026",
+"url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-apr-20-2026/international-students.html"
+},
+{
+"date": "2026-02-28",
+"label": "Feb 2026",
+"holders": 698510,
+"source": "IRCC CIMM note, Apr 2026",
+"url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-apr-20-2026/international-students.html"
+},
+{
+"date": "2026-06-30",
+"label": "Jun 2026",
+"holders": 632535,
+"source": "IRCC statistics via Immigration.ca",
+"url": "https://immigration.ca/canada-international-student-population-down-one-third/"
+}
+]

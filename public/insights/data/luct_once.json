@@ -1,0 +1,20 @@
+[
+ {
+  "item": "Registration fee",
+  "amount": 1000,
+  "amount_with_sst": 1060,
+  "note": "One time, non-refundable"
+ },
+ {
+  "item": "International Student Administrative Fee",
+  "amount": 5000,
+  "amount_with_sst": 5300,
+  "note": "One time: RM4,000 service fee + RM1,000 refundable deposit"
+ },
+ {
+  "item": "Visa processing fee",
+  "amount": 2850,
+  "amount_with_sst": 2850,
+  "note": "1 year (Indonesian students RM3,500 for 2 years)"
+ }
+]

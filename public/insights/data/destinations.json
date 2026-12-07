@@ -1,0 +1,92 @@
+[
+{
+"country": "United States",
+"region": "Americas",
+"students": 1146163,
+"period": "2025/26",
+"change_pct": -2.7,
+"measure": "International students incl. OPT",
+"source": "IIE Open Doors 2026",
+"url": "https://thepienews.com/?p=280166"
+},
+{
+"country": "United Kingdom",
+"region": "Europe",
+"students": 685565,
+"period": "2024/25",
+"change_pct": -6.0,
+"measure": "International students enrolled (HESA)",
+"source": "HESA via The PIE News",
+"url": "https://www.buila.ac.uk/articles/uk-international-pg-enrolments-plummet-10-as-tne-numbers-surge"
+},
+{
+"country": "Canada",
+"region": "Americas",
+"students": 632535,
+"period": "30 Jun 2026",
+"change_pct": -26.0,
+"measure": "Study permit holders (change: 2025 vs 2024)",
+"source": "IRCC via Immigration.ca / IRCC CIMM note",
+"url": "https://immigration.ca/canada-international-student-population-down-one-third/"
+},
+{
+"country": "France",
+"region": "Europe",
+"students": 443500,
+"period": "2024/25",
+"change_pct": 3.0,
+"measure": "Foreign students in higher education",
+"source": "Campus France / MESR-SIES",
+"url": "https://www.campusfrance.org/en/node/305377"
+},
+{
+"country": "Germany",
+"region": "Europe",
+"students": 426200,
+"period": "WS 2025/26",
+"change_pct": 6.0,
+"measure": "International students & doctoral candidates",
+"source": "DAAD Wissenschaft weltoffen 2026 (change vs 402,000 in 2025 edition)",
+"url": "https://www.daad.de/de/pressemitteilungen/2026/deutschland-bleibt-weltweit-gefragter-standort-fuer-studium-und-promotion/"
+},
+{
+"country": "Malaysia",
+"region": "Asia",
+"students": 159138,
+"period": "2025",
+"change_pct": null,
+"measure": "International students enrolled (public & private HEIs)",
+"source": "Bernama",
+"url": "https://bernama.com/en/thoughts/news.php?id=2614530"
+},
+{
+"country": "Netherlands",
+"region": "Europe",
+"students": 129764,
+"period": "2025/26",
+"change_pct": null,
+"measure": "International students (first-ever decrease)",
+"source": "Nuffic via ICEF Monitor",
+"url": "https://monitor.icef.com/?p=46113"
+},
+{
+"country": "Japan",
+"region": "Asia",
+"students": 408069,
+"period": "May 2025",
+"change_pct": 21.2,
+"measure": "International students incl. Japanese-language schools (JASSO)",
+"source": "JASSO survey, May 2026",
+"url": "https://www.studyinjapan.go.jp/en/_mt/2026/05/data2025z_e.pdf"
+},
+{
+"country": "South Korea",
+"region": "Asia",
+"students": 307464,
+"period": "Apr 2026",
+"change_pct": 21.3,
+"measure": "International students in higher education",
+"source": "Korea Ministry of Education / KEDI via Korea JoongAng Daily",
+"url": "https://www.koreajoongangdaily.com/korea/vietnam-overtakes-china-as-no-1-source-of-international-students-in-korea/12845246"
+}
+]
