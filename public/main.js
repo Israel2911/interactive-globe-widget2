@@ -618,7 +618,7 @@ function highlightNeuralCubesByProgram(selectedCategory) {
         else if (category === "upskilling") { shouldHighlight = /upskill|certificat|short|cyber|data|stack|design/i.test(prog); }
         else if (category === "research") { shouldHighlight = !!subCube.userData.researchLink; }
         else if (category === "language") { shouldHighlight = /lang/i.test(prog); }
-        if (shouldHighlight) { subCube.material.emissiveIntensity = 1.5; subCube.material.opacity = 1.0; subCube.scale.setScalar(1.3); }
+        if (shouldHighlight) { subCube.material.emissiveIntensity = 1.2; subCube.material.opacity = 1.0; subCube.scale.setScalar(1.12); }
         else { subCube.material.emissiveIntensity = 0.2; subCube.material.opacity = 0.25; subCube.scale.setScalar(1.0); }
       });
     }
@@ -771,32 +771,90 @@ function getColorByData(data) {
   color.multiplyScalar(data.confidence);
   return color;
 }
+// ===== Glass tile faces for the program cubes =====
+function hexToRgb(hex) {
+  const h = String(hex).replace('#', '');
+  const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+function wrapLines(ctx, text, maxW, maxLines) {
+  const out = [];
+  String(text || '').split('\n').forEach(part => {
+    let line = '';
+    part.split(/\s+/).filter(Boolean).forEach(w => {
+      const t = line ? line + ' ' + w : w;
+      if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t;
+    });
+    if (line) out.push(line);
+  });
+  if (out.length > maxLines) { out.length = maxLines; out[maxLines - 1] = out[maxLines - 1].replace(/\s*\S*$/, '') + '…'; }
+  return out;
+}
+// Program tile: frosted glass in the country colour, thin glowing edge, logo on a light chip, clean name.
 function createTexture(text, logoUrl, bgColor = '#003366') {
-  const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
+  const S = 512, R = 64, c = hexToRgb(bgColor);
+  const canvas = document.createElement('canvas'); canvas.width = S; canvas.height = S;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = bgColor;
-  ctx.fillRect(0, 0, 256, 256);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.textAlign = 'center';
   const texture = new THREE.CanvasTexture(canvas);
-  function drawText() {
-    const lines = text.split('\n');
-    const fontSize = lines.length > 1 ? 28 : 32;
-    ctx.font = `bold ${fontSize}px Arial`;
-    let y = 128 + (lines.length > 1 ? 0 : 10);
-    lines.forEach(line => { ctx.fillText(line, 128, y); y += (fontSize + 6); });
+  texture.anisotropy = 4;
+  function base() {
+    ctx.clearRect(0, 0, S, S);
+    const g = ctx.createLinearGradient(0, 0, S, S);
+    g.addColorStop(0, `rgba(${c.r},${c.g},${c.b},0.78)`);
+    g.addColorStop(1, `rgba(${Math.round(c.r * 0.45)},${Math.round(c.g * 0.45)},${Math.round(c.b * 0.45)},0.62)`);
+    roundRectPath(ctx, 10, 10, S - 20, S - 20, R); ctx.fillStyle = g; ctx.fill();
+    const sheen = ctx.createLinearGradient(0, 0, 0, S * 0.55);
+    sheen.addColorStop(0, 'rgba(255,255,255,0.22)'); sheen.addColorStop(1, 'rgba(255,255,255,0)');
+    roundRectPath(ctx, 10, 10, S - 20, S - 20, R); ctx.fillStyle = sheen; ctx.fill();
+    ctx.save(); ctx.shadowColor = `rgba(${c.r},${c.g},${c.b},1)`; ctx.shadowBlur = 18;
+    roundRectPath(ctx, 14, 14, S - 28, S - 28, R - 4); ctx.lineWidth = 6;
+    ctx.strokeStyle = `rgba(${Math.min(255, c.r + 90)},${Math.min(255, c.g + 90)},${Math.min(255, c.b + 90)},0.95)`; ctx.stroke(); ctx.restore();
+  }
+  function name(top) {
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 6;
+    ctx.font = '600 46px "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif';
+    const lines = wrapLines(ctx, text, S - 110, 3);
+    const lh = 54, start = top + (S - top - 40 - lines.length * lh) / 2 + lh / 2;
+    lines.forEach((l, i) => ctx.fillText(l, S / 2, start + i * lh));
+    ctx.shadowBlur = 0;
     texture.needsUpdate = true;
   }
+  base(); name(60);
   if (logoUrl) {
-    const logoImg = new Image();
-    logoImg.crossOrigin = "Anonymous";
-    logoImg.src = logoUrl;
-    logoImg.onload = () => { ctx.drawImage(logoImg, 16, 16, 64, 64); drawText(); };
-    logoImg.onerror = () => { drawText(); }
-  } else { drawText(); }
-  return new THREE.MeshStandardMaterial({ map: texture, emissive: new THREE.Color(bgColor), emissiveIntensity: 0.6 });
+    const img = new Image(); img.crossOrigin = 'Anonymous'; img.src = logoUrl;
+    img.onload = () => {
+      base();
+      const boxW = 300, boxH = 130, bx = (S - boxW) / 2, by = 56;
+      roundRectPath(ctx, bx, by, boxW, boxH, 28); ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fill();
+      const k = Math.min((boxW - 36) / img.width, (boxH - 28) / img.height);
+      const w = img.width * k, h = img.height * k;
+      try { ctx.drawImage(img, (S - w) / 2, by + (boxH - h) / 2, w, h); } catch (e) { /* tainted or broken logo */ }
+      name(by + boxH + 10);
+    };
+  }
+  return new THREE.MeshStandardMaterial({
+    map: texture, transparent: true, depthWrite: false, alphaTest: 0.02,
+    emissive: new THREE.Color(bgColor), emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.1
+  });
+}
+// Empty slot: a faint ghost outline, no text.
+let ghostTexture = null;
+function createGhostMaterial(bgColor) {
+  if (!ghostTexture) {
+    const S = 256, canvas = document.createElement('canvas'); canvas.width = S; canvas.height = S;
+    const ctx = canvas.getContext('2d');
+    roundRectPath(ctx, 8, 8, S - 16, S - 16, 32); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.stroke();
+    ghostTexture = new THREE.CanvasTexture(canvas);
+  }
+  return new THREE.MeshBasicMaterial({ map: ghostTexture, color: new THREE.Color(bgColor).lerp(new THREE.Color(0xffffff), 0.5), transparent: true, opacity: 0.22, depthWrite: false });
 }
 function setCubeToAppliedState(programOrUniName) {
   const allSubCubes = [
@@ -982,12 +1040,14 @@ function createNeuralCube(content, subCubeArray, explodedPositionArray, color) {
           material = createTexture(item.programName, item.logo, color);
           userData = item;
         } else {
-          material = createTexture('Unassigned', null, '#333333');
+          material = createGhostMaterial(color);
           userData = { university: "Unassigned" };
         }
         
         const microcube = new THREE.Mesh(
-          new THREE.BoxGeometry(vortexCubeSize, vortexCubeSize, vortexCubeSize),
+          THREE.RoundedBoxGeometry
+            ? new THREE.RoundedBoxGeometry(vortexCubeSize, vortexCubeSize, vortexCubeSize, 3, vortexCubeSize * 0.12)
+            : new THREE.BoxGeometry(vortexCubeSize, vortexCubeSize, vortexCubeSize),
           material
         );
         const pos = new THREE.Vector3(
@@ -1968,7 +2028,7 @@ function highlightAdvisorPicks(names) {
   let on = true;
   const tick = () => {
     if (lit !== advisorLit) { clearInterval(lit.timer); return; } // a newer search took over
-    lit.forEach(({ m, i, s }) => { m.material.emissiveIntensity = on ? Math.max(2.5, i * 3) : i * 0.3; m.scale.setScalar(on ? s * 1.3 : s); });
+    lit.forEach(({ m, i, s }) => { m.material.emissiveIntensity = on ? Math.max(2.5, i * 3) : i * 0.3; m.scale.setScalar(on ? s * 1.12 : s); });
     on = !on;
   };
   tick();
