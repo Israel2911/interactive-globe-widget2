@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curriculum Alignment Tool | Global Educare Alliance</title>
+<meta name="description" content="Compare your institution's courses with a Global Educare Alliance partner program: module-by-module matches, gaps and indicative credit transfer for articulation agreements.">
+<style>
+  :root { --bg:#0b0f1a; --panel:rgba(18,26,44,.85); --line:#24304d; --text:#e8ecf5; --muted:#93a0bd; --accent:#7c5cff; --cyan:#5ee7ff; --ok:#39d98a; --mid:#ffb84d; --gap:#ff6b6b; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:radial-gradient(1200px 600px at 70% -10%, #1a2550 0%, var(--bg) 55%); color:var(--text); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; min-height:100%; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  .lead { color:var(--muted); margin:0 0 22px; max-width:720px; }
+  .card { background:var(--panel); border:1px solid rgba(94,231,255,.25); border-radius:16px; padding:18px 20px; margin-bottom:16px; backdrop-filter:blur(10px); }
+  .card h2 { margin:0 0 10px; font-size:16px; letter-spacing:.2px; }
+  .step { display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12.5px; text-align:center; line-height:22px; margin-right:8px; }
+  .progs { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+  .prog { text-align:left; background:#0e1628; border:1px solid var(--line); border-radius:12px; padding:12px 14px; color:var(--text); cursor:pointer; font:inherit; }
+  .prog small { display:block; color:var(--muted); }
+  .prog[aria-pressed="true"] { border-color:var(--cyan); box-shadow:0 0 0 1px var(--cyan), 0 0 18px rgba(94,231,255,.25); }
+  details { margin-top:10px; color:var(--muted); font-size:13px; }
+  details ul { columns:2; margin:6px 0 0; padding-left:18px; }
+  textarea, input, select { width:100%; background:#0b1222; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:14px/1.45 system-ui,sans-serif; }
+  textarea { min-height:180px; resize:vertical; }
+  textarea:focus, input:focus, select:focus { outline:none; border-color:var(--cyan); }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  .btn { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 16px; font:600 14px system-ui,sans-serif; cursor:pointer; }
+  .btn:disabled { opacity:.55; cursor:default; }
+  .btn.ghost { background:transparent; border:1px solid var(--line); color:var(--text); }
+  .hint { color:var(--muted); font-size:12.5px; }
+  .summary { display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; }
+  .ring { width:120px; height:120px; border-radius:50%; display:grid; place-items:center; font:700 26px system-ui; }
+  .ring span { display:block; font:500 11px system-ui; color:var(--muted); text-align:center; }
+  .stats { display:flex; gap:10px; flex-wrap:wrap; }
+  .stat { background:#0e1628; border:1px solid var(--line); border-radius:12px; padding:10px 14px; min-width:110px; }
+  .stat b { display:block; font-size:20px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:8px 6px; border-top:1px solid rgba(255,255,255,.07); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+  .chip { display:inline-block; border-radius:999px; padding:1px 9px; font-size:12px; font-weight:600; }
+  .chip.strong { background:rgba(57,217,138,.15); color:var(--ok); }
+  .chip.partial { background:rgba(255,184,77,.15); color:var(--mid); }
+  .chip.gap { background:rgba(255,107,107,.13); color:var(--gap); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; }
+  label { display:flex; flex-direction:column; gap:4px; font-size:12.5px; color:#b9c4dd; }
+  .note { color:var(--muted); font-size:12.5px; margin-top:10px; }
+  .status.ok { color:var(--ok); } .status.err { color:var(--gap); }
+  .hp { position:absolute; left:-9999px; }
+  @media (max-width:640px) { .summary { grid-template-columns:1fr; } .grid2 { grid-template-columns:1fr; } details ul { columns:1; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Curriculum Alignment Tool</h1>
+  <p class="lead">For universities, colleges and schools exploring program mapping, credit transfer or an articulation agreement with Global Educare Alliance partners. Paste your course list and see, module by module, where it lines up.</p>
+
+  <section class="card">
+    <h2><span class="step">1</span>Choose a partner program</h2>
+    <div class="progs" id="progs"><p class="hint">Loading programs…</p></div>
+    <details id="mods"><summary>Modules in this program</summary><ul id="modlist"></ul></details>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span>Add your courses</h2>
+    <p class="hint">One course per line. Codes and credits are fine, e.g. <em>ACC101 Financial Accounting (3 credits)</em>. You can also load a .txt or .csv file.</p>
+    <textarea id="courses" placeholder="ACC101 Financial Accounting (3 credits)&#10;ECO110 Principles of Microeconomics&#10;MKT100 Introduction to Marketing"></textarea>
+    <div class="row">
+      <button class="btn" id="run" disabled>Check alignment</button>
+      <label class="btn ghost" style="flex-direction:row;cursor:pointer">Load file<input type="file" id="file" accept=".txt,.csv" hidden></label>
+      <span class="hint">Your list is compared on our server and not stored.</span>
+    </div>
+  </section>
+
+  <section class="card" id="results" hidden></section>
+
+  <section class="card" id="send" hidden>
+    <h2><span class="step">3</span>Send this as an articulation inquiry</h2>
+    <form id="sendForm" novalidate>
+      <div class="grid2">
+        <label>Name*<input name="name" required maxlength="120" autocomplete="name"></label>
+        <label>Work email*<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+        <label>Organisation*<input name="organisation" required maxlength="160" autocomplete="organization"></label>
+        <label>Your role<input name="role" maxlength="120"></label>
+        <label>Partner type<select name="partnerType" id="ptype"></select></label>
+        <label>Country<input name="country" maxlength="80" autocomplete="country-name"></label>
+      </div>
+      <label style="margin-top:10px">Anything to add<textarea name="message" style="min-height:90px" maxlength="1500" placeholder="Intakes, cohort size, timeline, the agreement you have in mind…"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row"><button class="btn" type="submit">Send inquiry</button><span class="status" id="status" role="status"></span></div>
+      <p class="note">We use your details only to reply. The comparison summary and your course list are included so our team can prepare a formal mapping with the university.</p>
+    </form>
+  </section>
+</div>
+<script>
+(function () {
+  const ENDPOINT = 'https://rajaratnams.wixsite.com/global-educare-allia/_functions/partnerInquiry';
+  const TYPES = ['University', 'College / pathway provider', 'School (K-12 / dual credit)', 'Industry / employer', 'Government / ministry', 'Scholarship / funding body', 'NGO / foundation', 'Business developer / recruitment agent', 'EdTech / training provider', 'Research institute', 'Other'];
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  let programs = [], chosen = null, last = null;
+  $('ptype').innerHTML = TYPES.map(t => `<option>${esc(t)}</option>`).join('');
+
+  fetch('/api/align/programs').then(r => r.json()).then(d => {
+    programs = d.programs || [];
+    $('progs').innerHTML = programs.map(p => `<button class="prog" data-id="${esc(p.id)}" aria-pressed="false"><b>${esc(p.name)}</b><small>${esc(p.university)} · ${esc(p.country)} · ${p.modules.length} modules compared</small></button>`).join('') +
+      '<p class="hint" style="grid-column:1/-1">Pilot: more partner programs are being added. Need a different one? Send us an inquiry below and we\'ll map it.</p>';
+    $('progs').querySelectorAll('.prog').forEach(b => b.onclick = () => pick(b.dataset.id));
+    const q = new URLSearchParams(location.search).get('program');
+    pick(q && programs.some(p => p.id === q) ? q : programs[0] && programs[0].id);
+  }).catch(() => { $('progs').innerHTML = '<p class="hint">Could not load programs. Please refresh.</p>'; });
+
+  function pick(id) {
+    chosen = programs.find(p => p.id === id); if (!chosen) return;
+    $('progs').querySelectorAll('.prog').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+    $('modlist').innerHTML = chosen.modules.map(m => `<li>${esc(m.title)} <span class="hint">(semester ${m.semester})</span></li>`).join('');
+    $('mods').querySelector('summary').innerHTML = `Modules in this program · <a href="${esc(chosen.source)}" target="_blank" rel="noopener" style="color:#9fb4ff">source</a>, checked ${esc(chosen.checked)}`;
+    update();
+  }
+  function update() { $('run').disabled = !chosen || $('courses').value.trim().length < 3; }
+  $('courses').addEventListener('input', update);
+  $('file').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    if (f.size > 200000) { alert('Please use a file under 200 KB.'); return; }
+    f.text().then(t => { $('courses').value = t.replace(/,/g, ' ').trim(); update(); });
+  });
+
+  $('run').addEventListener('click', async () => {
+    $('run').disabled = true; $('run').textContent = 'Comparing…';
+    try {
+      const r = await fetch('/api/align', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ programId: chosen.id, courses: $('courses').value }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'failed');
+      last = d; show(d);
+    } catch (e) {
+      $('results').hidden = false; $('results').innerHTML = `<p class="status err">${esc(e.message === 'failed' ? 'Could not compare right now. Please try again.' : e.message)}</p>`;
+    } finally { $('run').textContent = 'Check alignment'; update(); }
+  });
+
+  function show(d) {
+    const s = d.summary, c = s.coverage;
+    const color = c >= 60 ? 'var(--ok)' : c >= 30 ? 'var(--mid)' : 'var(--gap)';
+    $('results').hidden = false;
+    $('results').innerHTML = `
+      <h2>Alignment with ${esc(d.program.name)} · ${esc(d.program.university)}</h2>
+      <div class="summary">
+        <div class="ring" style="background:conic-gradient(${color} ${c * 3.6}deg, rgba(255,255,255,.08) 0)"><div style="background:#0e1628;width:92px;height:92px;border-radius:50%;display:grid;place-items:center">${c}%<span>coverage</span></div></div>
+        <div>
+          <div class="stats">
+            <div class="stat"><b style="color:var(--ok)">${s.strong}</b>strong matches</div>
+            <div class="stat"><b style="color:var(--mid)">${s.partial}</b>partial (review)</div>
+            <div class="stat"><b style="color:var(--gap)">${s.gaps}</b>gaps</div>
+            <div class="stat"><b>${s.possibleAdvancedStandingSemesters}</b>semester${s.possibleAdvancedStandingSemesters === 1 ? '' : 's'} of possible advanced standing</div>
+          </div>
+          <p class="note">${esc(d.note)}</p>
+        </div>
+      </div>
+      <table><thead><tr><th>Partner module</th><th>Sem</th><th>Your course</th><th>Match</th></tr></thead><tbody>
+      ${d.rows.map(r => `<tr><td>${esc(r.module)}</td><td>${r.semester}</td><td>${r.matchedCourse ? esc(r.matchedCourse) : '<span class="hint">—</span>'}</td><td><span class="chip ${r.band}">${r.band === 'strong' ? 'Strong' : r.band === 'partial' ? 'Partial' : 'Gap'}${r.score ? ' · ' + r.score : ''}</span></td></tr>`).join('')}
+      </tbody></table>
+      ${d.unmatchedCourses.length ? `<p class="note"><b>Your courses with no direct equivalent:</b> ${d.unmatchedCourses.map(esc).join(' · ')}</p>` : ''}
+      <p class="note">Program modules: <a href="${esc(d.program.source)}" target="_blank" rel="noopener" style="color:#9fb4ff">published programme structure</a>, checked ${esc(d.program.checked)}.</p>`;
+    $('send').hidden = false;
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('sendForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target), st = $('status');
+    const name = fd.get('name'), email = fd.get('email'), org = fd.get('organisation');
+    if (!name || !org || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email || '')) { st.textContent = 'Please add your name, organisation and a valid email.'; st.className = 'status err'; return; }
+    const s = last.summary;
+    const msg = [`Curriculum alignment: ${last.program.name} (${last.program.university})`,
+      `Coverage ${s.coverage}% · ${s.strong} strong · ${s.partial} partial · ${s.gaps} gaps · ${s.possibleAdvancedStandingSemesters} semester(s) possible advanced standing`,
+      fd.get('message') ? `Note: ${fd.get('message')}` : '',
+      `Their courses:\n${$('courses').value.trim().slice(0, 1800)}`].filter(Boolean).join('\n');
+    const body = { name, email, organisation: org, role: fd.get('role'), partnerType: fd.get('partnerType'), country: fd.get('country'),
+      interests: ['Curriculum alignment', 'Articulation agreement', 'Credit transfer / pathways'], message: msg.slice(0, 3000), website: fd.get('website'), source: 'Curriculum alignment tool' };
+    const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = 'Sending…'; st.className = 'status';
+    try {
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'failed');
+      e.target.reset(); st.textContent = 'Thank you. Our partnerships team will reply by email.'; st.className = 'status ok';
+    } catch (err) { st.textContent = err.message && err.message !== 'failed' && err.message !== 'Failed to fetch' ? err.message : 'Could not send right now. Please try again.'; st.className = 'status err'; }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>

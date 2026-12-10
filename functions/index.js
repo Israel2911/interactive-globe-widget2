@@ -617,6 +617,17 @@ app.post("/api/advisor/match", (req, res) => {
   res.json(matcher.match(req.body || {}, PARTNER_CONTENT));
 });
 
+// Curriculum alignment tool (matching runs here, server-side). Nothing submitted is stored.
+const aligner = require("./align");
+app.get("/api/align/programs", (req, res) => { res.set("Cache-Control", "public, max-age=600"); res.json({ programs: aligner.programList() }); });
+app.post("/api/align", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  const b = req.body || {};
+  const out = aligner.align(String(b.programId || ""), typeof b.courses === "string" ? b.courses.slice(0, 20000) : b.courses);
+  if (out.error) return res.status(400).json(out);
+  res.json(out);
+});
+
 // REAL Engine MCP connector (read-only, public data).
 const { mcpHandler } = require("./mcp");
 app.post("/api/mcp", mcpHandler(PARTNER_CONTENT));

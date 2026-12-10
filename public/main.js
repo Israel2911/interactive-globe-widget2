@@ -2268,7 +2268,7 @@ const TOURS = {
     { sel: 'canvas', title: 'Our network', text: 'Outlined countries show where we have partner universities and our key student source markets. Click one for the partner list.' },
     { sel: 'canvas', title: 'Program portfolios', text: 'Each country cube holds its partner programs as glass tiles. Faint outlined slots are open capacity for new programs.' },
     { sel: '#flow-ticker:not([hidden]), #insight-toggle', title: 'Market evidence', text: 'REAL Engine tracks student flows, policy and work rights with sources: the evidence we use for program mapping.' },
-    { sel: '#partner-btn', title: 'Work with us', text: 'Program mapping, articulation agreements, credit transfer, mobility or recruitment: send us an inquiry here.' },
+    { sel: '#partner-btn', title: 'Work with us', text: 'Universities, colleges, employers, governments, funders and agencies: send us an inquiry here. Mapping a program? The form links to our Curriculum Alignment Tool.' },
   ],
 };
 function setupTour() {

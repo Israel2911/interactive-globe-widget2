@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <title>Interactive Globe 2026</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="styles.css?v=20261210u">
+  <link rel="stylesheet" href="styles.css?v=20261210v">
 </head>
 <body>
   <aside id="movers" class="movers" hidden aria-label="Top movers"></aside>
@@ -69,7 +69,7 @@
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.4.0/simplex-noise.min.js"></script>
-  <script src="main.js?v=20261210u"></script>
+  <script src="main.js?v=20261210v"></script>
 
   <!-- === FLOATING SCROLL MASK/OVERLAY (first, z-index: 10000) === -->
   <div id="scrollMaskOverlay"
@@ -96,22 +96,28 @@
     <form id="partner-form" class="gea-card" novalidate>
       <button type="button" class="gea-x" data-close aria-label="Close">✕</button>
       <h2 id="pm-title">Partner with Global Educare Alliance</h2>
-      <p class="gea-sub">For universities, colleges, business developers and agencies. Tell us what you'd like to build together and we'll reply by email.</p>
+      <p class="gea-sub">For universities, colleges, schools, employers, governments, funders, agencies and anyone who'd like to work with us. Tell us what you'd like to build together and we'll reply by email.</p>
+      <p class="gea-sub"><a href="/align/" target="_blank" rel="noopener" style="color:#9fb4ff">Try the Curriculum Alignment Tool →</a> Compare your courses with a partner program before we talk.</p>
       <div class="gea-grid">
         <label>Name*<input name="name" required maxlength="120" autocomplete="name"></label>
         <label>Work email*<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
         <label>Organisation*<input name="organisation" required maxlength="160" autocomplete="organization"></label>
         <label>Your role<input name="role" maxlength="120" autocomplete="organization-title"></label>
-        <label>Partner type<select name="partnerType"><option>University</option><option>College / school</option><option>Business development / agent</option><option>Employer</option><option>Government / agency</option><option>Other</option></select></label>
+        <label>Partner type<select name="partnerType"><option>University</option><option>College / pathway provider</option><option>School (K-12 / dual credit)</option><option>Industry / employer</option><option>Government / ministry</option><option>Scholarship / funding body</option><option>NGO / foundation</option><option>Business developer / recruitment agent</option><option>EdTech / training provider</option><option>Research institute</option><option>Other</option></select></label>
         <label>Country<input name="country" maxlength="80" autocomplete="country-name"></label>
       </div>
       <fieldset class="gea-checks"><legend>Interested in</legend>
         <label><input type="checkbox" name="interests" value="Program mapping"> Program mapping</label>
+        <label><input type="checkbox" name="interests" value="Curriculum alignment"> Curriculum alignment</label>
         <label><input type="checkbox" name="interests" value="Articulation agreement"> Articulation agreement</label>
         <label><input type="checkbox" name="interests" value="Credit transfer / pathways"> Credit transfer / pathways</label>
         <label><input type="checkbox" name="interests" value="Student mobility / exchange"> Student mobility / exchange</label>
-        <label><input type="checkbox" name="interests" value="Recruitment partnership"> Recruitment partnership</label>
         <label><input type="checkbox" name="interests" value="Joint or dual degree"> Joint or dual degree</label>
+        <label><input type="checkbox" name="interests" value="Recruitment partnership"> Recruitment partnership</label>
+        <label><input type="checkbox" name="interests" value="Internships / work-integrated learning"> Internships / work-integrated learning</label>
+        <label><input type="checkbox" name="interests" value="Hiring graduates"> Hiring graduates</label>
+        <label><input type="checkbox" name="interests" value="Scholarships / sponsorship"> Scholarships / sponsorship</label>
+        <label><input type="checkbox" name="interests" value="Training / upskilling"> Training / upskilling</label>
         <label><input type="checkbox" name="interests" value="Research collaboration"> Research collaboration</label>
         <label><input type="checkbox" name="interests" value="Other"> Other</label>
       </fieldset>
