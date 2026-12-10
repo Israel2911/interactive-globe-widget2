@@ -1,0 +1,79 @@
+{
+  "checked": "2026-12-10",
+  "fx": {
+    "note": "Approximate USD conversions for comparison only, at mid-market rates on 2026-12-10 (Alpha Vantage). Visa amounts are set in local currency.",
+    "date": "2026-12-10",
+    "toUSD": { "CAD": 0.6996, "GBP": 1.3036, "EUR": 1.0884, "MYR": 0.2418, "USD": 1 }
+  },
+  "living": [
+    {
+      "country": "Canada",
+      "amount": 23448, "currency": "CAD", "per": "first year",
+      "what": "Minimum living funds a single study-permit applicant must show (outside Quebec), on top of first-year tuition and travel. Applies to applications from 1 Sep 2026; Quebec sets its own amount.",
+      "source": "IRCC: Study permit – proof of financial support",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+      "checked": "2026-12-10"
+    },
+    {
+      "country": "United Kingdom",
+      "amount": 10827, "currency": "GBP", "per": "9 months",
+      "what": "Student visa living funds outside London: £1,203 a month for up to 9 months (London: £1,570 a month, up to £14,130), plus any unpaid tuition. Applies to applications from 30 Nov 2026.",
+      "source": "GOV.UK: Student visa – money you need",
+      "url": "https://www.gov.uk/student-visa/money",
+      "checked": "2026-12-10"
+    },
+    {
+      "country": "Germany",
+      "amount": 11904, "currency": "EUR", "per": "year",
+      "what": "Standard proof of funds for a student visa (often a blocked account): €11,904 a year, released at €992 a month. Many public universities charge low or no tuition; check each university.",
+      "source": "German Federal Foreign Office: blocked account",
+      "url": "https://www.auswaertiges-amt.de/en/sperrkonto/388600",
+      "checked": "2026-12-10"
+    },
+    {
+      "country": "Malaysia",
+      "amount": 5000, "currency": "USD", "per": "year",
+      "what": "EMGS says students can live comfortably within about USD 5,000 a year, depending on city and housing. Tuition is extra and varies by university.",
+      "source": "EMGS: Why Malaysia – reasonable cost of living",
+      "url": "https://hub.emgs.com.my/why-malaysia-reasonable-cost-of-living/",
+      "checked": "2026-12-10"
+    },
+    {
+      "country": "United States",
+      "amount": null, "currency": "USD", "per": "year",
+      "what": "No single national amount. Each school sets the funds you must show on your I-20 from its own tuition and living-cost estimate.",
+      "source": "Study in the States (DHS)",
+      "url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+      "checked": "2026-12-10"
+    }
+  ],
+  "extraCountries": [
+    {
+      "country": "United Kingdom",
+      "region": "Europe",
+      "during": "Up to 20 hours a week in term time at degree level (10 hours below degree level), full-time in vacations.",
+      "after": "Graduate route: 2 years if you apply before 1 Jan 2027; 18 months for bachelor's and master's graduates applying from 1 Jan 2027; 3 years after a PhD.",
+      "plan": ["Show living funds for up to 9 months, held for 28 days.", "Only research-level students can bring dependants.", "Budget the Immigration Health Surcharge as well as the visa fee."],
+      "sources": [["GOV.UK: Graduate visa", "https://www.gov.uk/graduate-visa"], ["UKCISA: Graduate route", "https://www.ukcisa.org.uk/student-advice/working/graduate-route/"], ["GOV.UK: Student visa – money you need", "https://www.gov.uk/student-visa/money"]],
+      "checked": "2026-12-10"
+    },
+    {
+      "country": "Germany",
+      "region": "Europe",
+      "during": "Up to 140 full days or 280 half days a year, or up to 20 hours a week as a working student; full-time in semester breaks.",
+      "after": "A residence permit of up to 18 months to look for work, with any job allowed during that time; a qualified job offer can lead to a skilled-worker permit.",
+      "plan": ["Most programs need German, though many master's programs teach in English.", "Show €11,904 for the first year (blocked account or other accepted proof).", "Check each university's tuition; many public universities charge low or no fees."],
+      "sources": [["Make it in Germany: Study and work", "https://www.make-it-in-germany.com/en/study-vocational-training/studying-in-germany/work"], ["Make it in Germany: Students from abroad", "https://www.make-it-in-germany.com/en/looking-for-foreign-professionals/entering/admission-labour-market/students"], ["Federal Foreign Office: blocked account", "https://www.auswaertiges-amt.de/en/sperrkonto/388600"]],
+      "checked": "2026-12-10"
+    },
+    {
+      "country": "United States",
+      "region": "Americas",
+      "during": "On-campus work up to 20 hours a week in term; off-campus work only through approved training (CPT/OPT).",
+      "after": "Optional Practical Training (OPT): up to 12 months, plus up to 24 more months for eligible STEM degrees. F-1 rules changed several times in 2026 (a proposed OPT fee and a paused fixed-admission rule), so check with the school's designated school official before you plan.",
+      "plan": ["New international enrolments fell about 17% in autumn 2025 after tighter visa rules (IIE Open Doors 2026).", "Keep a back-up destination in the same intake.", "Show the funds your school lists on the I-20."],
+      "sources": [["Study in the States: Working in the US", "https://studyinthestates.dhs.gov/students/work/working-in-the-united-states"], ["Study in the States: Form I-20", "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20"]],
+      "checked": "2026-12-10"
+    }
+  ]
+}

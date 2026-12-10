@@ -9,11 +9,25 @@
 - [Case studies](https://interactive-globe-widget.web.app/insights/#cases): one real story and labelled example scenarios
 - [Sources](https://interactive-globe-widget.web.app/insights/#sources): the official, research and news sources we draw on
 
+## Country guides (study, work rights and what to plan for)
+- [Malaysia](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/malaysia)
+- [Canada](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/canada)
+- [Singapore](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/singapore)
+- [Thailand](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/thailand)
+- [Vietnam](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/vietnam)
+- [Indonesia](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/indonesia)
+- [Philippines](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/philippines)
+
 ## Data (JSON)
+- [Visa living-cost amounts and UK, Germany, US work rules](https://interactive-globe-widget.web.app/insights/data/guided.json)
+- [Fact-check report: source coverage and stale items](https://interactive-globe-widget.web.app/insights/data/factcheck.json)
 - [Policy watch](https://interactive-globe-widget.web.app/insights/data/policy.json)
 - [Study to work](https://interactive-globe-widget.web.app/insights/data/study_work.json)
 - [International students by destination](https://interactive-globe-widget.web.app/insights/data/destinations.json)
 - [Source registry](https://interactive-globe-widget.web.app/insights/data/sources.json)
+
+## MCP connector (for AI assistants)
+- REAL Engine MCP server: https://interactive-globe-widget.web.app/api/mcp (Streamable HTTP, read-only, no sign-in). Tools: find_study_options, get_country_guide, list_partner_programs, get_policy_updates, list_sources. Every fact includes its source and checked date.
 
 ## Main website
 - [Global Educare Alliance](https://rajaratnams.wixsite.com/global-educare-allia)

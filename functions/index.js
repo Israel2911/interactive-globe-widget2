@@ -591,10 +591,25 @@ app.get("/api/applications/notifications", requireAuth, (req, res) => {
 
 // === REAL ENGINE ADMISSIONS ADVISOR (signed-in students only) ===
 const { makeAdvisorHandler } = require("./advisor");
-app.post("/api/advisor/chat", noCache, requireAuth, makeAdvisorHandler({
+const PARTNER_CONTENT = {
   Europe: europeContent, Thailand: newThailandContent, Canada: canadaContent, UK: ukContent,
   USA: usaContent, India: indiaContent, Singapore: singaporeContent, Malaysia: malaysiaContent,
-}));
+};
+// Optional AI chat (off unless ANTHROPIC_API_KEY is set; not used by default).
+app.post("/api/advisor/chat", noCache, requireAuth, makeAdvisorHandler(PARTNER_CONTENT));
+
+// Guided advisor: free, rule-based matching on REAL Engine data. Public; nothing is stored.
+const matcher = require("./matcher");
+app.post("/api/advisor/match", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.json(matcher.match(req.body || {}, PARTNER_CONTENT));
+});
+
+// REAL Engine MCP connector (read-only, public data).
+const { mcpHandler } = require("./mcp");
+app.post("/api/mcp", mcpHandler(PARTNER_CONTENT));
+app.get("/api/mcp", (req, res) => res.status(405).set("Allow", "POST").json({ error: "Use POST (MCP Streamable HTTP)." }));
+module.exports.PARTNER_CONTENT = PARTNER_CONTENT;
 app.get("/api/advisor/status", (req, res) => res.json({ enabled: !!process.env.ANTHROPIC_API_KEY }));
 
 // === EXTRA HEALTH ROUTE (optional) ===

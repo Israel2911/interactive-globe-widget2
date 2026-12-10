@@ -9,6 +9,12 @@
    "Compare total cost, not just tuition",
    "Check whether the same university has a regional campus",
    "Plan the full degree, not just year one"
+  ],
+  "sources": [
+   [
+    "First-hand account (GEA founder)",
+    ""
+   ]
   ]
  },
  {
@@ -21,6 +27,16 @@
    "Confirm the transfer partner and grade needed to progress",
    "Budget for the final year abroad",
    "Keep documents ready for the later UK visa"
+  ],
+  "sources": [
+   [
+    "GOV.UK: Student visa",
+    "https://www.gov.uk/student-visa"
+   ],
+   [
+    "MQA: Malaysian Qualifications Register",
+    "https://www2.mqa.gov.my/mqr/"
+   ]
   ]
  },
  {
@@ -33,6 +49,16 @@
    "Graduate Pass nationality list",
    "EP Foreign Graduate: CGPA 3.50+ and RM4,000 salary",
    "Internships in eligible sectors"
+  ],
+  "sources": [
+   [
+    "Immigration Dept: Graduate Pass FAQ",
+    "https://www.imi.gov.my/index.php/en/contact-us/frequently-ask-question/faq-graduate-social-visit-pass/"
+   ],
+   [
+    "MIDA: EP Foreign Graduate guidelines",
+    "https://www.mida.gov.my/wp-content/uploads/2026/06/Guidelines-EP-Foreign-Graduate_1-June-2026.pdf"
+   ]
   ]
  },
  {
@@ -45,6 +71,16 @@
    "Credit approval from the home institution before leaving",
    "No paid work on most student visas in the region",
    "Travel insurance and housing"
+  ],
+  "sources": [
+   [
+    "Immigration Dept Malaysia: Student Pass",
+    "https://www.imi.gov.my/index.php/en/main-services/visa/student-pass"
+   ],
+   [
+    "IRCC: Study permit",
+    "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html"
+   ]
   ]
  }
 ]

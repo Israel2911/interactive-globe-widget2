@@ -1908,7 +1908,7 @@ function setupAdvisor() {
   const toggle = (open) => {
     panel.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
-    if (open && !frame.src) frame.src = '/advisor/?v=20261209e';
+    if (open && !frame.src) frame.src = '/advisor/?v=20261210a';
     if (open) sendToken();
   };
   btn.addEventListener('click', () => toggle(panel.hidden));

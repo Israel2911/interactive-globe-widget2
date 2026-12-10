@@ -1,0 +1,106 @@
+{
+ "generated": "2026-12-09",
+ "rules": "Every record needs an https source (partner fee sheets cite the partner document). Records or files older than 120 days are flagged for re-checking.",
+ "files": [
+  {
+   "file": "asia_markets.json",
+   "records": 17,
+   "withLinks": 16,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "canada_holders.json",
+   "records": 4,
+   "withLinks": 4,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "canada_pal.json",
+   "records": 13,
+   "withLinks": 13,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "canada_targets.json",
+   "records": 2,
+   "withLinks": 2,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "cases.json",
+   "records": 4,
+   "withLinks": 4,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "destinations.json",
+   "records": 9,
+   "withLinks": 9,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "facts.json",
+   "records": 13,
+   "withLinks": 13,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "gdp.json",
+   "records": 12,
+   "withLinks": 12,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "guided.json",
+   "records": 8,
+   "withLinks": 8,
+   "updated": "2026-12-09"
+  },
+  {
+   "file": "luct_once.json",
+   "records": 3,
+   "withLinks": 0,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "luct_programs.json",
+   "records": 12,
+   "withLinks": 0,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "policy.json",
+   "records": 6,
+   "withLinks": 6,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "sectors.json",
+   "records": 9,
+   "withLinks": 9,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "sources.json",
+   "records": 32,
+   "withLinks": 32,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "study_work.json",
+   "records": 7,
+   "withLinks": 7,
+   "updated": "2026-12-07"
+  },
+  {
+   "file": "uk_visas.json",
+   "records": 3,
+   "withLinks": 3,
+   "updated": "2026-12-07"
+  }
+ ],
+ "errors": [],
+ "staleWarnings": [
+  "asia_markets[16]: pending data (no figures yet)"
+ ]
+}
