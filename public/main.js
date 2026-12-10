@@ -1878,7 +1878,12 @@ function renderInsightRail(points) {
     if (!g) { g = { key, country: p.country, card: p.card, points: [] }; groups.push(g); }
     g.points.push(p);
   });
-  box.innerHTML = groups.map(g => `
+  const INSIGHTS_URL = 'https://interactive-globe-widget.web.app/insights/';
+  const TAB = { canada: 'canada', uk: 'uk', 'united kingdom': 'uk', usa: 'usa', 'united states': 'usa', europe: 'europe', germany: 'europe', france: 'europe',
+    malaysia: 'southeast-asia', singapore: 'southeast-asia', thailand: 'southeast-asia', vietnam: 'southeast-asia', indonesia: 'southeast-asia', philippines: 'southeast-asia', asia: 'southeast-asia',
+    india: 'south-asia', bangladesh: 'south-asia', nepal: 'south-asia', pakistan: 'south-asia', 'sri lanka': 'south-asia', china: 'east-asia', japan: 'east-asia', korea: 'east-asia' };
+  const tabFor = c => TAB[String(c || '').trim().toLowerCase()] || 'insights';
+  box.innerHTML = `<a class="ifull" href="${INSIGHTS_URL}" target="_blank" rel="noopener">Open full REAL Engine insights ↗</a>` + groups.map(g => `
     <article class="icard">
       <div class="icard-head"><span class="icard-chip">${escHtml(g.country)}</span><span class="icard-title">${escHtml(g.card)}</span></div>
       ${g.points.map(p => {
@@ -1890,6 +1895,7 @@ function renderInsightRail(points) {
             ${url ? `<a class="ipoint-src" href="${escHtml(url)}" target="_blank" rel="noopener">${escHtml(p.source)}${when ? ' · ' + when : ''} ↗</a>` : ''}
           </div></div>`;
       }).join('')}
+      <a class="imore" href="${INSIGHTS_URL}#${tabFor(g.country)}" target="_blank" rel="noopener">More on ${escHtml(g.country)} →</a>
     </article>`).join('');
   box.querySelectorAll('.ipoint').forEach(el => {
     const t = () => el.classList.toggle('open');

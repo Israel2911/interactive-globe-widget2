@@ -759,3 +759,9 @@ body {
 
 /* When the rolling ticker is showing, it takes the footer strip */
 body:has(#flow-ticker:not([hidden])) .footer-ui-bar { display:none; }
+
+/* Links from the short insight cards to the full REAL Engine dashboard */
+.insight-rail .ifull { display:block; margin:0 0 10px; padding:9px 12px; border-radius:10px; text-align:center; font:600 13px system-ui,sans-serif; color:#fff; background:#7c5cff; text-decoration:none; }
+.insight-rail .ifull:hover { filter:brightness(1.1); }
+.insight-rail .imore { display:inline-block; margin-top:8px; font:600 12.5px system-ui,sans-serif; color:#5ee7ff; text-decoration:none; }
+.insight-rail .imore:hover { text-decoration:underline; }
