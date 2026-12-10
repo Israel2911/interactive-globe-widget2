@@ -105,10 +105,10 @@
       </section>`;
     }).join('');
     main.innerHTML = `<p class="q">Destinations that fit your answers</p>${cards}
-      ${data.highlight.length ? `<p class="note">Matching partner universities are lit up in gold on the globe. Click a cube to see the program and apply (application links unlock after you sign in).</p>` : ''}
+      ${data.highlight.length ? `<p class="note">Matching partner programs are blinking on the globe. Click a blinking cube to see the program and apply (application links unlock after you sign in).</p>` : ''}
       <div class="actions"><a class="btn" href="${BOOK}" target="_top">Book a free consultation</a><button class="btn ghost" id="restart">Start again</button></div>
       ${data.notes.map(n => `<p class="note">${esc(n)}</p>`).join('')}`;
-    document.getElementById('restart').onclick = () => { step = 0; ask(); };
+    document.getElementById('restart').onclick = () => { try { window.parent.postMessage({ type: 'ADVISOR_HIGHLIGHT', universities: [] }, '*'); } catch (e) {} step = 0; ask(); };
     if (data.highlight.length) { try { window.parent.postMessage({ type: 'ADVISOR_HIGHLIGHT', universities: data.highlight }, '*'); } catch (e) {} }
     main.scrollTop = 0;
   }

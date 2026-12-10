@@ -1936,7 +1936,7 @@ function setupAdvisor() {
   const toggle = (open) => {
     panel.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
-    if (open && !frame.src) frame.src = '/advisor/?v=20261210f';
+    if (open && !frame.src) frame.src = '/advisor/?v=20261210g';
   };
   btn.addEventListener('click', () => toggle(panel.hidden));
   close.addEventListener('click', () => toggle(false));
@@ -1948,12 +1948,13 @@ function setupAdvisor() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupAdvisor); else setupAdvisor();
 
-// Gold on the partner cubes the advisor suggested: pulse first, then stay gold until the next search.
+// The advisor's matched program cubes blink in their own colour until the next search (or "Start again").
 let advisorLit = [];
 function highlightAdvisorPicks(names) {
-  advisorLit.forEach(({ m, e, i, s }) => { if (e !== null) m.material.emissive.setHex(e); m.material.emissiveIntensity = i; m.scale.setScalar(s); });
+  advisorLit.forEach(({ m, i, s }) => { m.material.emissiveIntensity = i; m.scale.setScalar(s); m.visible = true; });
   advisorLit = [];
-  const wanted = names.map(n => String(n).trim().toLowerCase()).filter(Boolean);
+  const wanted = (names || []).map(n => String(n).trim().toLowerCase()).filter(Boolean);
+  if (!wanted.length) return;
   const all = [
     ...europeSubCubes, ...newThailandSubCubes, ...canadaSubCubes, ...ukSubCubes,
     ...usaSubCubes, ...indiaSubCubes, ...singaporeSubCubes, ...malaysiaSubCubes
@@ -1961,15 +1962,14 @@ function highlightAdvisorPicks(names) {
   const meshes = [];
   all.forEach(c => (c.isMesh ? [c] : (c.children || []).filter(ch => ch.isMesh)).forEach(m => meshes.push(m)));
   if (!meshes.length) return;
-  advisorLit = meshes.map(m => ({ m, e: m.material.emissive ? m.material.emissive.getHex() : null, i: m.material.emissiveIntensity, s: m.scale.x }));
+  advisorLit = meshes.map(m => ({ m, i: m.material.emissiveIntensity, s: m.scale.x }));
   const lit = advisorLit;
   const start = performance.now();
-  (function pulse(t) {
+  (function blink(t) {
     if (lit !== advisorLit) return; // a newer search took over
-    const k = (t - start) / 1000;
-    const glow = k > 6 ? 2.2 : 1.5 + Math.sin(k * 6) * 1.2;
-    lit.forEach(({ m, s }) => { if (m.material.emissive) m.material.emissive.setHex(0xffc400); m.material.emissiveIntensity = glow; m.scale.setScalar(s * 1.25); });
-    if (k <= 6) requestAnimationFrame(pulse);
+    const on = Math.floor((t - start) / 450) % 2 === 0;
+    lit.forEach(({ m, i, s }) => { m.material.emissiveIntensity = on ? Math.max(2.5, i * 3) : i * 0.3; m.scale.setScalar(on ? s * 1.3 : s); });
+    requestAnimationFrame(blink);
   })(start);
   // Swing the camera so the first match faces the viewer (the globe group itself never rotates:
   // country labels and arc particles are positioned in world space).
@@ -1989,5 +1989,5 @@ function highlightAdvisorPicks(names) {
     if (typeof TWEEN !== 'undefined') new TWEEN.Tween(state).to({ a: delta }, 1200).easing(TWEEN.Easing.Cubic.InOut).onUpdate(step).start();
     else { state.a = delta; step(); }
   } catch (e) { /* turning is a nicety */ }
-  showNotification('Your matches are lit up in gold. Click one to see the program.', true);
+  showNotification('Your matching programs are blinking. Click one to see the program.', true);
 }
