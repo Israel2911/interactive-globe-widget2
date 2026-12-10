@@ -1951,7 +1951,8 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 // The advisor's matched program cubes blink in their own colour until the next search (or "Start again").
 let advisorLit = [];
 function highlightAdvisorPicks(names) {
-  advisorLit.forEach(({ m, i, s }) => { m.material.emissiveIntensity = i; m.scale.setScalar(s); m.visible = true; });
+  if (advisorLit.timer) clearInterval(advisorLit.timer);
+  advisorLit.forEach(({ m, i, s }) => { m.material.emissiveIntensity = i; m.scale.setScalar(s); });
   advisorLit = [];
   const wanted = (names || []).map(n => String(n).trim().toLowerCase()).filter(Boolean);
   if (!wanted.length) return;
@@ -1964,13 +1965,14 @@ function highlightAdvisorPicks(names) {
   if (!meshes.length) return;
   advisorLit = meshes.map(m => ({ m, i: m.material.emissiveIntensity, s: m.scale.x }));
   const lit = advisorLit;
-  const start = performance.now();
-  (function blink(t) {
-    if (lit !== advisorLit) return; // a newer search took over
-    const on = Math.floor((t - start) / 450) % 2 === 0;
+  let on = true;
+  const tick = () => {
+    if (lit !== advisorLit) { clearInterval(lit.timer); return; } // a newer search took over
     lit.forEach(({ m, i, s }) => { m.material.emissiveIntensity = on ? Math.max(2.5, i * 3) : i * 0.3; m.scale.setScalar(on ? s * 1.3 : s); });
-    requestAnimationFrame(blink);
-  })(start);
+    on = !on;
+  };
+  tick();
+  lit.timer = setInterval(tick, 450);
   // Swing the camera so the first match faces the viewer (the globe group itself never rotates:
   // country labels and arc particles are positioned in world space).
   try {
