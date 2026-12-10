@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <title>Interactive Globe 2026</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="styles.css?v=20261210o">
+  <link rel="stylesheet" href="styles.css?v=20261210p">
 </head>
 <body>
   <aside id="movers" class="movers" hidden aria-label="Top movers"></aside>
@@ -69,7 +69,7 @@
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.4.0/simplex-noise.min.js"></script>
-  <script src="main.js?v=20261210o"></script>
+  <script src="main.js?v=20261210p"></script>
 
   <!-- === FLOATING SCROLL MASK/OVERLAY (first, z-index: 10000) === -->
   <div id="scrollMaskOverlay"
@@ -87,7 +87,41 @@
 </button>
 
   <aside id="country-panel" class="country-panel" hidden aria-live="polite"></aside>
-  <button id="advisor-btn" class="advisor-btn" aria-expanded="false" aria-controls="advisor-panel">🎯 Find my study match</button>
+  <div class="action-bar">
+    <button id="tour-btn" class="action-btn ghost" aria-label="Show me around">?</button>
+    <button id="advisor-btn" class="advisor-btn" aria-expanded="false" aria-controls="advisor-panel">🎯 Find my study match</button>
+    <button id="partner-btn" class="action-btn" aria-haspopup="dialog">🤝 Partner with us</button>
+  </div>
+  <div id="partner-modal" class="gea-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <form id="partner-form" class="gea-card" novalidate>
+      <button type="button" class="gea-x" data-close aria-label="Close">✕</button>
+      <h2 id="pm-title">Partner with Global Educare Alliance</h2>
+      <p class="gea-sub">For universities, colleges, business developers and agencies. Tell us what you'd like to build together and we'll reply by email.</p>
+      <div class="gea-grid">
+        <label>Name*<input name="name" required maxlength="120" autocomplete="name"></label>
+        <label>Work email*<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+        <label>Organisation*<input name="organisation" required maxlength="160" autocomplete="organization"></label>
+        <label>Your role<input name="role" maxlength="120" autocomplete="organization-title"></label>
+        <label>Partner type<select name="partnerType"><option>University</option><option>College / school</option><option>Business development / agent</option><option>Employer</option><option>Government / agency</option><option>Other</option></select></label>
+        <label>Country<input name="country" maxlength="80" autocomplete="country-name"></label>
+      </div>
+      <fieldset class="gea-checks"><legend>Interested in</legend>
+        <label><input type="checkbox" name="interests" value="Program mapping"> Program mapping</label>
+        <label><input type="checkbox" name="interests" value="Articulation agreement"> Articulation agreement</label>
+        <label><input type="checkbox" name="interests" value="Credit transfer / pathways"> Credit transfer / pathways</label>
+        <label><input type="checkbox" name="interests" value="Student mobility / exchange"> Student mobility / exchange</label>
+        <label><input type="checkbox" name="interests" value="Recruitment partnership"> Recruitment partnership</label>
+        <label><input type="checkbox" name="interests" value="Joint or dual degree"> Joint or dual degree</label>
+        <label><input type="checkbox" name="interests" value="Research collaboration"> Research collaboration</label>
+        <label><input type="checkbox" name="interests" value="Other"> Other</label>
+      </fieldset>
+      <label class="gea-full">Message<textarea name="message" rows="4" maxlength="3000" placeholder="Programs, levels and intakes you'd like to map, target markets, timelines…"></textarea></label>
+      <input name="website" class="gea-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="gea-actions"><button type="submit" class="gea-primary">Send inquiry</button><span id="pm-status" role="status"></span></div>
+      <p class="gea-fine">We use your details only to reply to this inquiry.</p>
+    </form>
+  </div>
+  <div id="tour" class="gea-tour" hidden><div class="tour-ring" id="tour-ring"></div><div class="tour-card" id="tour-card" role="dialog" aria-live="polite"></div></div>
   <div id="advisor-panel" class="advisor-panel" hidden>
     <button id="advisor-close" class="advisor-close" aria-label="Close advisor">✕</button>
     <iframe id="advisor-frame" title="REAL Engine Study Advisor" loading="lazy"></iframe>

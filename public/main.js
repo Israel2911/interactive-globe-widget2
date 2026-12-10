@@ -2262,3 +2262,108 @@ function createAppliedMaterial(programName) {
   const tex = new THREE.CanvasTexture(canvas); tex.anisotropy = 4;
   return new THREE.MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, alphaTest: 0.02, emissive: new THREE.Color(0x39ff8c), emissiveIntensity: 0.35, roughness: 0.3 });
 }
+
+
+// ===== Partner with us: collaboration inquiry =====
+// Submissions go to the Wix backend (/_functions/partnerInquiry), which validates and stores them privately.
+const PARTNER_ENDPOINT = 'https://rajaratnams.wixsite.com/global-educare-allia/_functions/partnerInquiry';
+function setupPartnerInquiry() {
+  const btn = document.getElementById('partner-btn'), modal = document.getElementById('partner-modal'), form = document.getElementById('partner-form');
+  if (!btn || !modal || !form) return;
+  const status = document.getElementById('pm-status');
+  const open = () => { modal.hidden = false; status.textContent = ''; status.className = ''; const f = form.querySelector('input[name="name"]'); if (f) f.focus(); };
+  const close = () => { modal.hidden = true; btn.focus(); };
+  btn.addEventListener('click', open);
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const data = { name: fd.get('name'), email: fd.get('email'), organisation: fd.get('organisation'), role: fd.get('role'), partnerType: fd.get('partnerType'), country: fd.get('country'), interests: fd.getAll('interests'), message: fd.get('message'), website: fd.get('website'), source: 'Interactive globe' };
+    if (!data.name || !data.organisation || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email || '')) { status.textContent = 'Please add your name, organisation and a valid email.'; status.className = 'err'; return; }
+    const submit = form.querySelector('button[type="submit"]'); submit.disabled = true; status.textContent = 'Sending…'; status.className = '';
+    try {
+      const r = await fetch(PARTNER_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'failed');
+      form.reset(); status.textContent = 'Thank you. We\'ll reply by email soon.'; status.className = 'ok';
+    } catch (err) {
+      status.textContent = (err && err.message && err.message !== 'failed' && err.message !== 'Failed to fetch') ? err.message : 'Could not send right now. Please try again.'; status.className = 'err';
+    } finally { submit.disabled = false; }
+  });
+}
+
+// ===== Intro guide: short tours for students and partners =====
+const TOURS = {
+  student: [
+    { sel: '.header-ui-bar', title: 'Choose a study level', text: 'Pick Undergraduate, Postgraduate, Diploma, Semester abroad and more. The globe highlights where those programs are.' },
+    { sel: 'canvas', title: 'Explore the globe', text: 'Drag to spin and scroll to zoom. Outlined countries are clickable: tap one to see our partner universities there.' },
+    { sel: 'canvas', title: 'Open a country cube', text: 'The glowing boxes are our partner countries. Click one and its cube opens: each glass tile is a program you can explore.' },
+    { sel: '#advisor-btn', title: 'Not sure where to start?', text: 'Answer six quick questions. You get destinations that fit your budget and goals, and matching programs blink on the globe.' },
+    { sel: '#flow-ticker:not([hidden]), #insight-toggle', title: 'Live insights', text: 'Student-flow numbers and REAL Engine insights, each with its source, help you compare countries.' },
+    { sel: null, title: 'Ready to apply?', text: 'Sign in on our website to unlock application links on every program tile. Your applications show on the cube once they\'re received.' },
+  ],
+  partner: [
+    { sel: 'canvas', title: 'Our network', text: 'Outlined countries show where we have partner universities and our key student source markets. Click one for the partner list.' },
+    { sel: 'canvas', title: 'Program portfolios', text: 'Each country cube holds its partner programs as glass tiles. Faint outlined slots are open capacity for new programs.' },
+    { sel: '#flow-ticker:not([hidden]), #insight-toggle', title: 'Market evidence', text: 'REAL Engine tracks student flows, policy and work rights with sources: the evidence we use for program mapping.' },
+    { sel: '#partner-btn', title: 'Work with us', text: 'Program mapping, articulation agreements, credit transfer, mobility or recruitment: send us an inquiry here.' },
+  ],
+};
+function setupTour() {
+  const tour = document.getElementById('tour'), ring = document.getElementById('tour-ring'), card = document.getElementById('tour-card');
+  if (!tour) return;
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let steps = [], i = 0;
+  const save = () => { try { localStorage.setItem('gea-tour-seen', '1'); } catch (e) {} };
+  const end = () => { tour.hidden = true; save(); };
+  function place() {
+    const s = steps[i];
+    const el = s.sel ? s.sel.split(',').map(q => document.querySelector(q.trim())).find(x => x && x.offsetParent !== null) : null;
+    const vw = window.innerWidth, vh = window.innerHeight, cw = Math.min(340, vw - 32);
+    if (el) {
+      let r = el.getBoundingClientRect();
+      if (el.tagName === 'CANVAS') { const w = Math.min(r.width, vh) * 0.55; r = { left: vw / 2 - w / 2, top: vh / 2 - w / 2 + 20, width: w, height: w }; }
+      const pad = 8;
+      Object.assign(ring.style, { display: 'block', left: (r.left - pad) + 'px', top: (r.top - pad) + 'px', width: (r.width + pad * 2) + 'px', height: (r.height + pad * 2) + 'px', borderRadius: el.tagName === 'CANVAS' ? '50%' : '14px' });
+      const below = r.top + r.height + 16, above = r.top - 16;
+      card.style.left = Math.max(16, Math.min(vw - cw - 16, r.left + r.width / 2 - cw / 2)) + 'px';
+      card.style.top = (below + 200 < vh ? below : Math.max(16, above - card.offsetHeight)) + 'px';
+    } else {
+      Object.assign(ring.style, { display: 'block', left: vw / 2 + 'px', top: vh / 2 + 'px', width: '0px', height: '0px' });
+      card.style.left = (vw / 2 - cw / 2) + 'px'; card.style.top = (vh / 2 - 90) + 'px';
+    }
+  }
+  function show() {
+    const s = steps[i], last = i === steps.length - 1;
+    card.innerHTML = `<div class="tour-step">${i + 1} of ${steps.length}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
+      <div class="tour-actions">${i ? '<button data-act="back">Back</button>' : ''}<button class="primary" data-act="next">${last ? 'Done' : 'Next'}</button><button class="tour-skip" data-act="skip">Skip</button></div>`;
+    place();
+    requestAnimationFrame(place);
+    const nextBtn = card.querySelector('[data-act="next"]'); if (nextBtn) nextBtn.focus();
+  }
+  function start(kind) { steps = TOURS[kind]; i = 0; show(); }
+  function welcome() {
+    tour.hidden = false;
+    ring.style.display = 'none';
+    const cw = Math.min(340, window.innerWidth - 32);
+    card.style.left = (window.innerWidth / 2 - cw / 2) + 'px'; card.style.top = (window.innerHeight / 2 - 110) + 'px';
+    card.innerHTML = `<h3>Welcome to the Global Educare Alliance globe</h3><p>A quick look at what you can do here. Who are you?</p>
+      <div class="tour-actions"><button class="primary" data-act="student">I'm a student</button><button class="primary" data-act="partner">I'm a partner</button><button class="tour-skip" data-act="skip">Skip</button></div>`;
+  }
+  card.addEventListener('click', e => {
+    const act = e.target.closest('button') && e.target.closest('button').dataset.act;
+    if (!act) return;
+    if (act === 'skip') return end();
+    if (act === 'student' || act === 'partner') return start(act);
+    if (act === 'back') { i = Math.max(0, i - 1); return show(); }
+    if (act === 'next') { if (i === steps.length - 1) { end(); if (steps === TOURS.partner) { const b = document.getElementById('partner-btn'); if (b) b.click(); } return; } i++; return show(); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tour.hidden) end(); });
+  window.addEventListener('resize', () => { if (!tour.hidden && steps.length && ring.style.display !== 'none') place(); });
+  const help = document.getElementById('tour-btn'); if (help) help.addEventListener('click', welcome);
+  let seen = false; try { seen = localStorage.getItem('gea-tour-seen') === '1'; } catch (e) {}
+  if (!seen) setTimeout(welcome, 2500);
+}
+function setupGuideAndPartner() { setupPartnerInquiry(); setupTour(); }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupGuideAndPartner); else setupGuideAndPartner();
