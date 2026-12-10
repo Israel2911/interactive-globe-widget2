@@ -696,7 +696,7 @@ body {
 @media (max-width: 640px) { .advisor-panel { left:8px; right:8px; transform:none; width:auto; bottom:94px; height:calc(100vh - 120px); } }
 
 /* Country panel (clicked country shape) */
-.country-panel { position:fixed; left:16px; top:175px; z-index:11500; width:300px; max-height:calc(100vh - 175px - 290px); overflow-y:auto; padding:14px 16px; border-radius:14px; background:rgba(12,20,38,.78); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(94,231,255,.35); box-shadow:0 10px 32px rgba(0,0,0,.45), inset 0 0 18px rgba(94,231,255,.08); color:#e8ecf5; font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+.country-panel { position:fixed; left:16px; top:175px; z-index:11500; width:300px; max-height:calc(100vh - 175px - 290px); box-sizing:border-box; overflow-y:auto; padding:14px 16px; border-radius:14px; background:rgba(12,20,38,.78); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(94,231,255,.35); box-shadow:0 10px 32px rgba(0,0,0,.45), inset 0 0 18px rgba(94,231,255,.08); color:#e8ecf5; font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
 .country-panel h3 { margin:0 0 4px; font-size:17px; }
 .country-panel .cp-sub { margin:0 0 10px; color:#93a0bd; font-size:12.5px; }
 .country-panel .cp-text { margin:0 0 10px; }
