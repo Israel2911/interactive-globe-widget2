@@ -1710,7 +1710,7 @@ function showNotification(message, isSuccess = true) {
 
 // ===== SINGLE postMessage handler for all cases =====
 window.addEventListener('message', (event) => {
-  console.log('[GLOBE] Received postMessage:', event.data);
+  console.log('[GLOBE] Received postMessage:', event.data && event.data.type);
 if (event.data && event.data.type === 'SSO_TOKEN' && event.data.token) {
   window.ssoToken = event.data.token;
   console.log("[GLOBE] SSO_TOKEN received");
@@ -1986,7 +1986,11 @@ function highlightAdvisorPicks(names) {
   // Swing the camera so the first match faces the viewer (the globe group itself never rotates:
   // country labels and arc particles are positioned in world space).
   try {
-    const p = new THREE.Vector3(); meshes[0].getWorldPosition(p);
+    // Face the matched university's country cube (university cubes float inside the globe).
+    const groups = { Europe: europeSubCubes, Thailand: newThailandSubCubes, Canada: canadaSubCubes, UK: ukSubCubes, USA: usaSubCubes, India: indiaSubCubes, Singapore: singaporeSubCubes, Malaysia: malaysiaSubCubes };
+    const country = Object.keys(groups).find(k => groups[k].includes(all[0]));
+    const anchor = (country && countryBlocks[country]) || meshes[0];
+    const p = new THREE.Vector3(); anchor.getWorldPosition(p);
     const t = controls && controls.target ? controls.target.clone() : new THREE.Vector3();
     const rel = camera.position.clone().sub(t);
     let delta = Math.atan2(p.x, p.z) - Math.atan2(rel.x, rel.z);
