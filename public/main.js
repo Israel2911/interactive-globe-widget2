@@ -1733,6 +1733,7 @@ if (event.data && event.data.type === 'SSO_TOKEN' && event.data.token) {
 
   // FLOWS - student mobility data from Wix CMS → ticker
   if (event.data && event.data.type === 'FLOWS' && Array.isArray(event.data.items)) {
+    window.flowsReceived = true;
     renderFlowTicker(event.data.items);
     if (Array.isArray(event.data.insights)) renderInsightRail(event.data.insights);
     renderMovers(event.data.items);
@@ -2335,3 +2336,20 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   const go = () => { send(); setTimeout(send, 3000); };
   if (document.readyState === 'complete') setTimeout(go, 500); else window.addEventListener('load', () => setTimeout(go, 500));
 })();
+
+
+// ===== Standalone: load the ticker and insight cards straight from the Wix feed =====
+// On the Wix page the data arrives by postMessage; opened on its own, the globe fetches it.
+setTimeout(async () => {
+  if (window.flowsReceived) return;
+  try {
+    const r = await fetch('https://rajaratnams.wixsite.com/global-educare-allia/_functions/globeFeed');
+    if (!r.ok || window.flowsReceived) return;
+    const d = await r.json();
+    if (!Array.isArray(d.items)) return;
+    window.flowsReceived = true;
+    renderFlowTicker(d.items);
+    if (Array.isArray(d.insights)) renderInsightRail(d.insights);
+    renderMovers(d.items);
+  } catch (e) { /* the Wix page will send the data when embedded */ }
+}, 4000);
