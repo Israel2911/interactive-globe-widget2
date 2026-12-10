@@ -2367,3 +2367,11 @@ function setupTour() {
 }
 function setupGuideAndPartner() { setupPartnerInquiry(); setupTour(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupGuideAndPartner); else setupGuideAndPartner();
+
+
+// ===== Tell the Wix page the globe is ready, so it sends flows, insights and the login token =====
+(function announceReady() {
+  const send = () => { try { window.parent.postMessage({ type: 'GLOBE_READY' }, '*'); } catch (e) {} };
+  const go = () => { send(); setTimeout(send, 3000); };
+  if (document.readyState === 'complete') setTimeout(go, 500); else window.addEventListener('load', () => setTimeout(go, 500));
+})();
