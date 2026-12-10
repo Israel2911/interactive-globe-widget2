@@ -882,40 +882,21 @@ function setCubeToAppliedState(programOrUniName) {
       meshes = targetCube.children.filter(child => child.isMesh);
     }
     meshes.forEach(mesh => {
-      mesh.material = new THREE.MeshStandardMaterial({
-        color: 0x39ff14, emissive: 0x39ff14, emissiveIntensity: 5, map: null,
-        metalness: 0.18, roughness: 0.05
-      });
-      // --- Animation frame based blink ---
-      let blinkStart = performance.now();
-      function blink(time) {
-        let elapsed = time - blinkStart;
-        let phase = Math.floor(elapsed / 120) % 2;
-        let complete = elapsed > 120 * 12; // blinks for ~1.4s
-        if (complete) {
-          mesh.material.color.set(0x39ff14);
-          mesh.material.emissive.set(0x39ff14);
-          mesh.material.emissiveIntensity = 6;
-          return;
-        }
-        if (phase === 0) {
-          mesh.material.color.set(0x39ff14);
-          mesh.material.emissive.set(0x39ff14);
-          mesh.material.emissiveIntensity = 8;
-        } else {
-          mesh.material.color.set(0x000000);
-          mesh.material.emissive.set(0x000000);
-          mesh.material.emissiveIntensity = 0.3;
-        }
-        requestAnimationFrame(blink);
-      }
-      requestAnimationFrame(blink);
+      mesh.material = createAppliedMaterial(mesh.userData && mesh.userData.programName);
+      mesh.userData.applied = true;
+      // Pulse the green edge for a few seconds, then hold a steady glow.
+      const start = performance.now();
+      const pulse = setInterval(() => {
+        const k = (performance.now() - start) / 1000;
+        mesh.material.emissiveIntensity = k > 4 ? 0.45 : 0.35 + Math.abs(Math.sin(k * 4)) * 0.9;
+        if (k > 4) clearInterval(pulse);
+      }, 60);
 
       // ---- Neon application plaque anchored above each mesh ----
       addSimpleApplicationPlaque(mesh, "APPLICATION RECEIVED");
     });
   });
-  showNotification('Neon green blink (requestAnimationFrame) and plaque applied!', true);
+  showNotification('Application received.', true);
 }
 
 function addSimpleApplicationPlaque(mesh, text="APPLICATION RECEIVED") {
@@ -932,10 +913,10 @@ function addSimpleApplicationPlaque(mesh, text="APPLICATION RECEIVED") {
 
   // Glow frame
   ctx.save();
-  ctx.shadowColor = "#FFD700";
+  ctx.shadowColor = "#39ff8c";
   ctx.shadowBlur = 14;
   ctx.fillStyle = "#222";
-  ctx.strokeStyle = "#FFD700";
+  ctx.strokeStyle = "#39ff8c";
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.roundRect(8, 8, cardWidth-16, cardHeight-16, 12);
@@ -944,10 +925,10 @@ function addSimpleApplicationPlaque(mesh, text="APPLICATION RECEIVED") {
 
   // Smaller font size for better fit
   ctx.font = 'bold 15px Arial';
-  ctx.fillStyle = "#FFD700";
+  ctx.fillStyle = "#39ff8c";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.shadowColor = "#FFD700";
+  ctx.shadowColor = "#39ff8c";
   ctx.shadowBlur = 6;
   ctx.fillText(text, cardWidth / 2, cardHeight / 2);
 
@@ -2055,4 +2036,229 @@ function highlightAdvisorPicks(names) {
     else { state.a = delta; step(); }
   } catch (e) { /* turning is a nicety */ }
   showNotification('Your matching programs are blinking. Click one to see the program.', true);
+}
+
+
+// ===== Clickable country shapes =====
+// Our partner destinations, REAL Engine countries and main source markets are outlined on the globe.
+// Clicking one opens a glass panel with the GEA partner programs there and a button to open its cube.
+const GEO_SHAPES = {
+  // world-atlas name -> { key: partner/cube key or null, label, kind }
+  'Canada': { key: 'Canada', kind: 'partner' }, 'United States of America': { key: 'USA', label: 'USA', kind: 'partner' },
+  'United Kingdom': { key: 'UK', kind: 'partner' }, 'India': { key: 'India', kind: 'partner' },
+  'Malaysia': { key: 'Malaysia', kind: 'partner' }, 'Thailand': { key: 'Thailand', kind: 'partner' },
+  'France': { key: 'Europe', kind: 'partner' }, 'Germany': { key: 'Europe', kind: 'partner' }, 'Italy': { key: 'Europe', kind: 'partner' },
+  'Spain': { key: 'Europe', kind: 'partner' }, 'Netherlands': { key: 'Europe', kind: 'partner' }, 'Belgium': { key: 'Europe', kind: 'partner' },
+  'Austria': { key: 'Europe', kind: 'partner' }, 'Switzerland': { key: 'Europe', kind: 'partner' }, 'Portugal': { key: 'Europe', kind: 'partner' },
+  'Poland': { key: 'Europe', kind: 'partner' }, 'Ireland': { key: 'Europe', kind: 'partner' }, 'Czechia': { key: 'Europe', kind: 'partner' },
+  'Vietnam': { key: null, kind: 'real' }, 'Indonesia': { key: null, kind: 'real' }, 'Philippines': { key: null, kind: 'real' },
+  'China': { key: null, kind: 'source' }, 'Bangladesh': { key: null, kind: 'source' }, 'Nepal': { key: null, kind: 'source' },
+  'Pakistan': { key: null, kind: 'source' }, 'Sri Lanka': { key: null, kind: 'source' }, 'Nigeria': { key: null, kind: 'source' },
+  'Ghana': { key: null, kind: 'source' }, 'Kenya': { key: null, kind: 'source' },
+};
+const PARTNER_LABEL = { Europe: 'Europe', USA: 'United States', UK: 'United Kingdom' };
+const shapeRegistry = []; // { name, info, rings:[[lon,lat]...], line, fill }
+let hoveredShape = null;
+
+function lonLatToVec(lon, lat, r) { return latLonToVector3(lat, lon, r); }
+function ringToLine(ring, r) {
+  const pts = [];
+  for (let i = 0; i < ring.length; i++) {
+    const [lo1, la1] = ring[i], [lo2, la2] = ring[(i + 1) % ring.length];
+    if (Math.abs(lo2 - lo1) > 180) continue; // skip antimeridian jumps
+    pts.push(lonLatToVec(lo1, la1, r), lonLatToVec(lo2, la2, r));
+  }
+  return pts;
+}
+function pointInRing(lon, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
+  }
+  return inside;
+}
+function circleRing(lon, lat, rDeg, n = 24) {
+  return Array.from({ length: n }, (_, i) => [lon + rDeg * Math.cos(2 * Math.PI * i / n), lat + rDeg * Math.sin(2 * Math.PI * i / n)]);
+}
+
+function buildCountryShapes(tries = 0) {
+  if (typeof topojson === 'undefined' || !globeGroup) { if (tries < 40) setTimeout(() => buildCountryShapes(tries + 1), 500); return; }
+  fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r => r.json()).then(topo => {
+    const geo = topojson.feature(topo, topo.objects.countries);
+    const features = geo.features.filter(f => GEO_SHAPES[f.properties.name]).map(f => ({ name: f.properties.name, geometry: f.geometry }));
+    // Singapore is too small for the 110m map: use a small circle.
+    features.push({ name: 'Singapore', geometry: { type: 'Polygon', coordinates: [circleRing(103.82, 1.35, 0.9)] } });
+    GEO_SHAPES['Singapore'] = { key: 'Singapore', kind: 'partner' };
+    features.forEach(f => {
+      const info = GEO_SHAPES[f.name];
+      const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+      const rings = polys.map(p => p[0]);
+      const color = info.kind === 'partner' ? 0x5ee7ff : info.kind === 'real' ? 0xa78bfa : 0xcbd5e1;
+      const linePts = rings.flatMap(r => ringToLine(r, 1.004));
+      const line = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(linePts),
+        new THREE.LineBasicMaterial({ color, transparent: true, opacity: info.kind === 'source' ? 0.35 : 0.6, depthWrite: false }));
+      line.raycast = () => {};
+      globeGroup.add(line);
+      // Soft fill shown on hover/selection.
+      const fillGeoms = polys.map(p => {
+        const ring = p[0].slice(0, -1);
+        const tris = THREE.ShapeUtils.triangulateShape(ring.map(([x, y]) => new THREE.Vector2(x, y)), []);
+        const pos = [];
+        tris.forEach(t => t.forEach(i => { const v = lonLatToVec(ring[i][0], ring[i][1], 1.006); pos.push(v.x, v.y, v.z); }));
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); return g;
+      });
+      const fillMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+      const fills = fillGeoms.map(g => { const m = new THREE.Mesh(g, fillMat); m.raycast = () => {}; globeGroup.add(m); return m; });
+      shapeRegistry.push({ name: f.name, info, rings, line, fillMat, baseOpacity: line.material.opacity });
+    });
+  }).catch(e => console.warn('[GLOBE] country shapes unavailable', e));
+}
+
+function shapeAtPointer(clientX, clientY) {
+  if (!shapeRegistry.length) return null;
+  const rect = renderer.domElement.getBoundingClientRect();
+  const m = new THREE.Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+  const rc = new THREE.Raycaster(); rc.setFromCamera(m, camera);
+  const hit = rc.ray.intersectSphere(new THREE.Sphere(new THREE.Vector3(0, 0, 0), GLOBE_RADIUS), new THREE.Vector3());
+  if (!hit) return null;
+  const local = globeGroup.worldToLocal(hit.clone()).normalize();
+  const lat = 90 - Math.acos(local.y) * 180 / Math.PI;
+  let lon = Math.atan2(local.z, -local.x) * 180 / Math.PI - 180;
+  if (lon < -180) lon += 360;
+  return shapeRegistry.find(s => s.rings.some(r => pointInRing(lon, lat, r))) || null;
+}
+function setShapeState(shape, on) {
+  if (!shape) return;
+  shape.line.material.opacity = on ? 1 : shape.baseOpacity;
+  shape.fillMat.opacity = on ? 0.22 : 0;
+}
+function hitsCubes(clientX, clientY) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  const m = new THREE.Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+  const rc = new THREE.Raycaster(); rc.setFromCamera(m, camera);
+  return rc.intersectObjects([...Object.values(countryBlocks), ...neuronGroup.children], true).length > 0;
+}
+
+function openCountryPanel(shape) {
+  const panel = document.getElementById('country-panel');
+  if (!panel) return;
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const key = shape.info.key;
+  const title = key ? (PARTNER_LABEL[key] || key) : shape.name;
+  const lists = { Europe: europeContent, Thailand: newThailandContent, Canada: canadaContent, UK: ukContent, USA: usaContent, India: indiaContent, Singapore: singaporeContent, Malaysia: malaysiaContent };
+  const rows = key ? (lists[key] || []).filter(Boolean) : [];
+  const byUni = {};
+  rows.forEach(r => { (byUni[r.university] = byUni[r.university] || []).push(String(r.programName || '').replace(/\s+/g, ' ').trim()); });
+  const unis = Object.keys(byUni);
+  let body;
+  if (unis.length) {
+    body = `<p class="cp-sub">${unis.length} partner universit${unis.length === 1 ? 'y' : 'ies'} · ${rows.length} program${rows.length === 1 ? '' : 's'}</p>
+      <ul class="cp-list">${unis.map(u => `<li><strong>${esc(u)}</strong><span>${byUni[u].map(esc).join(' · ')}</span></li>`).join('')}</ul>
+      <button class="cp-btn" id="cp-open">Open the ${esc(title)} cube</button>
+      <p class="cp-note">Click a program tile to see details. Applying unlocks after you sign in.</p>`;
+  } else {
+    const dests = ['Canada', 'United Kingdom', 'Europe', 'United States', 'Malaysia', 'Singapore', 'Thailand', 'India'];
+    body = `<p class="cp-sub">${shape.info.kind === 'real' ? 'REAL Engine country' : 'Student source market'}</p>
+      <p class="cp-text">No GEA partner campuses in ${esc(shape.name)} yet. Students from ${esc(shape.name)} can apply to our partners in ${dests.join(', ')}.</p>
+      <button class="cp-btn" id="cp-match">Find my study match</button>`;
+  }
+  panel.innerHTML = `<button class="cp-close" aria-label="Close">✕</button><h3>${esc(title)}</h3>${body}`;
+  panel.hidden = false;
+  panel.querySelector('.cp-close').onclick = () => { panel.hidden = true; setShapeState(selectedShape, false); selectedShape = null; };
+  const open = panel.querySelector('#cp-open');
+  if (open) open.onclick = () => openCountryCube(key);
+  const match = panel.querySelector('#cp-match');
+  if (match) match.onclick = () => { const b = document.getElementById('advisor-btn'); if (b) b.click(); };
+}
+function openCountryCube(key) {
+  const toggle = toggleFunctionMap[key];
+  const state = { Europe: isEuropeCubeExploded, Thailand: isNewThailandCubeExploded, Canada: isCanadaCubeExploded, UK: isUkCubeExploded, USA: isUsaCubeExploded, India: isIndiaCubeExploded, Singapore: isSingaporeCubeExploded, Malaysia: isMalaysiaCubeExploded };
+  if (!toggle || state[key]) return;
+  const anyOpen = Object.values(state).some(Boolean);
+  closeAllExploded();
+  setTimeout(() => toggle(), anyOpen ? 810 : 100);
+}
+
+let selectedShape = null;
+function setupCountryShapes() {
+  if (!renderer || !renderer.domElement) { setTimeout(setupCountryShapes, 500); return; }
+  buildCountryShapes();
+  const el = renderer.domElement;
+  let down = null, lastMove = 0;
+  el.addEventListener('mousedown', e => { down = { x: e.clientX, y: e.clientY }; });
+  el.addEventListener('mouseup', e => {
+    if (!down || Math.abs(e.clientX - down.x) > 5 || Math.abs(e.clientY - down.y) > 5) return;
+    if (hitsCubes(e.clientX, e.clientY)) return; // cubes keep their own click behaviour
+    const s = shapeAtPointer(e.clientX, e.clientY);
+    if (!s) return;
+    if (selectedShape && selectedShape !== s) setShapeState(selectedShape, false);
+    selectedShape = s; setShapeState(s, true);
+    openCountryPanel(s);
+  });
+  el.addEventListener('mousemove', e => {
+    const now = performance.now(); if (now - lastMove < 60) return; lastMove = now;
+    const s = shapeAtPointer(e.clientX, e.clientY);
+    if (s === hoveredShape) return;
+    if (hoveredShape && hoveredShape !== selectedShape) setShapeState(hoveredShape, false);
+    hoveredShape = s;
+    if (s) setShapeState(s, true);
+    el.style.cursor = s ? 'pointer' : '';
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(setupCountryShapes, 800)); else setTimeout(setupCountryShapes, 800);
+
+
+// ===== Glass country boxes =====
+function glassifyCountryBlocks(tries = 0) {
+  const blocks = Object.values(countryBlocks || {});
+  if (!blocks.length) { if (tries < 40) setTimeout(() => glassifyCountryBlocks(tries + 1), 500); return; }
+  blocks.forEach(b => {
+    if (b.userData.glass) return;
+    b.userData.glass = true;
+    const col = b.material.color.clone();
+    b.material = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.9, transparent: true, opacity: 0.45, roughness: 0.15, metalness: 0.2, depthWrite: false });
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry), new THREE.LineBasicMaterial({ color: col.clone().lerp(new THREE.Color(0xffffff), 0.55), transparent: true, opacity: 0.95 }));
+    edges.raycast = () => {};
+    b.add(edges);
+    const core = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.012, 0.012), new THREE.MeshBasicMaterial({ color: col.clone().lerp(new THREE.Color(0xffffff), 0.4) }));
+    core.raycast = () => {};
+    b.add(core);
+    b.userData.core = core;
+  });
+  // Gentle spin of the inner core so the boxes feel alive.
+  (function spin() { blocks.forEach(b => { if (b.userData.core) { b.userData.core.rotation.x += 0.01; b.userData.core.rotation.y += 0.015; } }); requestAnimationFrame(spin); })();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(glassifyCountryBlocks, 1000)); else setTimeout(glassifyCountryBlocks, 1000);
+
+
+// ===== Application received: scroll icon + glowing grid on the glass tile =====
+function createAppliedMaterial(programName) {
+  const S = 512, canvas = document.createElement('canvas'); canvas.width = S; canvas.height = S;
+  const ctx = canvas.getContext('2d');
+  roundRectPath(ctx, 10, 10, S - 20, S - 20, 64);
+  const g = ctx.createLinearGradient(0, 0, S, S); g.addColorStop(0, 'rgba(10,80,50,0.92)'); g.addColorStop(1, 'rgba(6,40,30,0.88)');
+  ctx.fillStyle = g; ctx.fill();
+  ctx.save(); roundRectPath(ctx, 10, 10, S - 20, S - 20, 64); ctx.clip();
+  ctx.strokeStyle = 'rgba(57,255,140,0.18)'; ctx.lineWidth = 2;
+  for (let x = 10; x < S; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, S); ctx.stroke(); }
+  for (let y = 10; y < S; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(S, y); ctx.stroke(); }
+  ctx.restore();
+  ctx.save(); ctx.shadowColor = '#39ff8c'; ctx.shadowBlur = 22; roundRectPath(ctx, 14, 14, S - 28, S - 28, 60);
+  ctx.lineWidth = 7; ctx.strokeStyle = '#39ff8c'; ctx.stroke(); ctx.restore();
+  // Scroll / application form icon
+  ctx.save(); ctx.translate(S / 2, 190); ctx.strokeStyle = '#d9ffe9'; ctx.fillStyle = 'rgba(217,255,233,0.12)'; ctx.lineWidth = 8; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-80, -90); ctx.lineTo(70, -90); ctx.quadraticCurveTo(95, -90, 95, -65); ctx.lineTo(95, 70);
+  ctx.quadraticCurveTo(95, 95, 70, 95); ctx.lineTo(-80, 95); ctx.quadraticCurveTo(-55, 95, -55, 70); ctx.lineTo(-55, -65);
+  ctx.quadraticCurveTo(-55, -90, -80, -90); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(-80, -65, 25, Math.PI / 2, Math.PI * 1.5, false); ctx.stroke();
+  ctx.lineWidth = 6; [-50, -20, 10].forEach(y => { ctx.beginPath(); ctx.moveTo(-30, y); ctx.lineTo(70, y); ctx.stroke(); });
+  ctx.beginPath(); ctx.moveTo(-20, 50); ctx.lineTo(5, 72); ctx.lineTo(60, 30); ctx.strokeStyle = '#39ff8c'; ctx.lineWidth = 10; ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '700 40px "Segoe UI", Inter, Arial, sans-serif'; ctx.fillText('Application', S / 2, 345); ctx.fillText('received', S / 2, 392);
+  ctx.font = '500 28px "Segoe UI", Inter, Arial, sans-serif'; ctx.fillStyle = 'rgba(217,255,233,0.85)';
+  ctx.fillText(wrapLines(ctx, programName || '', S - 120, 1)[0] || '', S / 2, 445);
+  const tex = new THREE.CanvasTexture(canvas); tex.anisotropy = 4;
+  return new THREE.MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, alphaTest: 0.02, emissive: new THREE.Color(0x39ff8c), emissiveIntensity: 0.35, roughness: 0.3 });
 }
