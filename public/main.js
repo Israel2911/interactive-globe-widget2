@@ -619,7 +619,7 @@ function highlightNeuralCubesByProgram(selectedCategory) {
         else if (category === "research") { shouldHighlight = !!subCube.userData.researchLink; }
         else if (category === "language") { shouldHighlight = /lang/i.test(prog); }
         if (shouldHighlight) { subCube.material.emissiveIntensity = 1.2; subCube.material.opacity = 1.0; subCube.scale.setScalar(1.12); }
-        else { subCube.material.emissiveIntensity = 0.2; subCube.material.opacity = 0.25; subCube.scale.setScalar(1.0); }
+        else { subCube.material.emissiveIntensity = 0.15; subCube.material.opacity = 0.6; subCube.scale.setScalar(1.0); }
       });
     }
   });
