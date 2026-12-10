@@ -1933,29 +1933,17 @@ function setupAdvisor() {
   const frame = document.getElementById('advisor-frame');
   const close = document.getElementById('advisor-close');
   if (!btn || !panel || !frame) return;
-
-  const sendToken = () => {
-    if (window.ssoToken && frame.contentWindow) {
-      frame.contentWindow.postMessage({ type: 'SSO_TOKEN', token: window.ssoToken }, window.location.origin);
-    }
-  };
   const toggle = (open) => {
     panel.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
-    if (open && !frame.src) frame.src = '/advisor/?v=20261210a';
-    if (open) sendToken();
+    if (open && !frame.src) frame.src = '/advisor/?v=20261210f';
   };
   btn.addEventListener('click', () => toggle(panel.hidden));
   close.addEventListener('click', () => toggle(false));
-
+  // The guided advisor needs no sign-in; it only tells the globe which partner cubes to light up.
   window.addEventListener('message', (e) => {
     if (e.source !== frame.contentWindow || !e.data) return;
-    if (e.data.type === 'ADVISOR_READY') sendToken();
     if (e.data.type === 'ADVISOR_HIGHLIGHT' && Array.isArray(e.data.universities)) highlightAdvisorPicks(e.data.universities);
-  });
-  // Forward the token when it arrives after the panel is already open.
-  window.addEventListener('message', (e) => {
-    if (e.data && e.data.type === 'SSO_TOKEN' && e.source !== frame.contentWindow) setTimeout(sendToken, 0);
   });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupAdvisor); else setupAdvisor();
