@@ -36,6 +36,14 @@ jobs:
           if [ -z "$GLOBE_JWT_SECRET" ]; then echo "GLOBE_JWT_SECRET repo secret is missing"; exit 1; fi
           printf 'JWT_SECRET=%s\n' "$GLOBE_JWT_SECRET" > functions/.env
 
+      - name: Advisor knowledge and key (optional until the key is added)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          mkdir -p functions/knowledge
+          cp public/insights/data/*.json functions/knowledge/
+          if [ -n "$ANTHROPIC_API_KEY" ]; then printf 'ANTHROPIC_API_KEY=%s\n' "$ANTHROPIC_API_KEY" >> functions/.env; else echo "ANTHROPIC_API_KEY not set: advisor stays off"; fi
+
       - name: Deploy Hosting and Functions
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}

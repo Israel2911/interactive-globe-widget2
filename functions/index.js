@@ -589,6 +589,14 @@ app.get("/api/applications/notifications", requireAuth, (req, res) => {
   }
 });
 
+// === REAL ENGINE ADMISSIONS ADVISOR (signed-in students only) ===
+const { makeAdvisorHandler } = require("./advisor");
+app.post("/api/advisor/chat", noCache, requireAuth, makeAdvisorHandler({
+  Europe: europeContent, Thailand: newThailandContent, Canada: canadaContent, UK: ukContent,
+  USA: usaContent, India: indiaContent, Singapore: singaporeContent, Malaysia: malaysiaContent,
+}));
+app.get("/api/advisor/status", (req, res) => res.json({ enabled: !!process.env.ANTHROPIC_API_KEY }));
+
 // === EXTRA HEALTH ROUTE (optional) ===
 app.get("/health", (req, res) => {
   res.json({

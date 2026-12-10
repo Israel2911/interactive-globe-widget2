@@ -486,7 +486,7 @@ window.ssoToken = null;
 window.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SSO_TOKEN' && event.data.token) {
     window.ssoToken = event.data.token;
-    console.log("[GLOBE] SSO_TOKEN received and stored:", window.ssoToken);
+    console.log("[GLOBE] SSO_TOKEN received");
     fetchAuthStatus(); // ← Updates authStatus, triggers unlock if authenticated
   }
 });
@@ -1713,7 +1713,7 @@ window.addEventListener('message', (event) => {
   console.log('[GLOBE] Received postMessage:', event.data);
 if (event.data && event.data.type === 'SSO_TOKEN' && event.data.token) {
   window.ssoToken = event.data.token;
-  console.log("[GLOBE] SSO_TOKEN received and stored:", window.ssoToken);
+  console.log("[GLOBE] SSO_TOKEN received");
   fetchAuthStatus(); // <-- This updates authStatus, triggers unlock and updates UI!
   return;
 }
@@ -1889,4 +1889,63 @@ function renderMovers(items) {
   };
   box.innerHTML = card('Fastest growing', up) + (down !== up ? card('Biggest decline', down) : '');
   box.hidden = false;
+}
+
+
+// ===== REAL Engine Admissions Advisor =====
+(function setupAdvisor() {
+  const btn = document.getElementById('advisor-btn');
+  const panel = document.getElementById('advisor-panel');
+  const frame = document.getElementById('advisor-frame');
+  const close = document.getElementById('advisor-close');
+  if (!btn || !panel || !frame) return;
+
+  const sendToken = () => {
+    if (window.ssoToken && frame.contentWindow) {
+      frame.contentWindow.postMessage({ type: 'SSO_TOKEN', token: window.ssoToken }, window.location.origin);
+    }
+  };
+  const toggle = (open) => {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open && !frame.src) frame.src = '/advisor/';
+    if (open) sendToken();
+  };
+  btn.addEventListener('click', () => toggle(panel.hidden));
+  close.addEventListener('click', () => toggle(false));
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.type === 'ADVISOR_READY') sendToken();
+    if (e.data.type === 'ADVISOR_HIGHLIGHT' && Array.isArray(e.data.universities)) highlightAdvisorPicks(e.data.universities);
+  });
+  // Forward the token when it arrives after the panel is already open.
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'SSO_TOKEN' && e.source !== frame.contentWindow) setTimeout(sendToken, 0);
+  });
+})();
+
+// Gold pulse on the partner cubes the advisor suggested, then back to normal.
+function highlightAdvisorPicks(names) {
+  const wanted = names.map(n => String(n).trim().toLowerCase()).filter(Boolean);
+  const all = [
+    ...europeSubCubes, ...newThailandSubCubes, ...canadaSubCubes, ...ukSubCubes,
+    ...usaSubCubes, ...indiaSubCubes, ...singaporeSubCubes, ...malaysiaSubCubes
+  ].filter(c => c && c.userData && c.userData.university && wanted.includes(c.userData.university.trim().toLowerCase()));
+  const meshes = [];
+  all.forEach(c => (c.isMesh ? [c] : (c.children || []).filter(ch => ch.isMesh)).forEach(m => meshes.push(m)));
+  if (!meshes.length) return;
+  const saved = meshes.map(m => ({ m, e: m.material.emissive ? m.material.emissive.getHex() : null, i: m.material.emissiveIntensity, s: m.scale.x }));
+  const start = performance.now();
+  (function pulse(t) {
+    const k = (t - start) / 1000;
+    if (k > 8) {
+      saved.forEach(({ m, e, i, s }) => { if (e !== null) m.material.emissive.setHex(e); m.material.emissiveIntensity = i; m.scale.setScalar(s); });
+      return;
+    }
+    const glow = 1.5 + Math.sin(k * 6) * 1.2;
+    saved.forEach(({ m, s }) => { if (m.material.emissive) m.material.emissive.setHex(0xffc400); m.material.emissiveIntensity = glow; m.scale.setScalar(s * 1.25); });
+    requestAnimationFrame(pulse);
+  })(start);
+  showNotification('Advisor picks lit up in gold. Click one to see the program.', true);
 }
