@@ -46,6 +46,15 @@
             "value": "no-cache"
           }
         ]
+      },
+      {
+        "source": "/advisor/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
   },
