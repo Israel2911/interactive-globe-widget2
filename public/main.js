@@ -1926,8 +1926,11 @@ function setupAdvisor() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupAdvisor); else setupAdvisor();
 
-// Gold pulse on the partner cubes the advisor suggested, then back to normal.
+// Gold on the partner cubes the advisor suggested: pulse first, then stay gold until the next search.
+let advisorLit = [];
 function highlightAdvisorPicks(names) {
+  advisorLit.forEach(({ m, e, i, s }) => { if (e !== null) m.material.emissive.setHex(e); m.material.emissiveIntensity = i; m.scale.setScalar(s); });
+  advisorLit = [];
   const wanted = names.map(n => String(n).trim().toLowerCase()).filter(Boolean);
   const all = [
     ...europeSubCubes, ...newThailandSubCubes, ...canadaSubCubes, ...ukSubCubes,
@@ -1936,17 +1939,15 @@ function highlightAdvisorPicks(names) {
   const meshes = [];
   all.forEach(c => (c.isMesh ? [c] : (c.children || []).filter(ch => ch.isMesh)).forEach(m => meshes.push(m)));
   if (!meshes.length) return;
-  const saved = meshes.map(m => ({ m, e: m.material.emissive ? m.material.emissive.getHex() : null, i: m.material.emissiveIntensity, s: m.scale.x }));
+  advisorLit = meshes.map(m => ({ m, e: m.material.emissive ? m.material.emissive.getHex() : null, i: m.material.emissiveIntensity, s: m.scale.x }));
+  const lit = advisorLit;
   const start = performance.now();
   (function pulse(t) {
+    if (lit !== advisorLit) return; // a newer search took over
     const k = (t - start) / 1000;
-    if (k > 8) {
-      saved.forEach(({ m, e, i, s }) => { if (e !== null) m.material.emissive.setHex(e); m.material.emissiveIntensity = i; m.scale.setScalar(s); });
-      return;
-    }
-    const glow = 1.5 + Math.sin(k * 6) * 1.2;
-    saved.forEach(({ m, s }) => { if (m.material.emissive) m.material.emissive.setHex(0xffc400); m.material.emissiveIntensity = glow; m.scale.setScalar(s * 1.25); });
-    requestAnimationFrame(pulse);
+    const glow = k > 6 ? 2.2 : 1.5 + Math.sin(k * 6) * 1.2;
+    lit.forEach(({ m, s }) => { if (m.material.emissive) m.material.emissive.setHex(0xffc400); m.material.emissiveIntensity = glow; m.scale.setScalar(s * 1.25); });
+    if (k <= 6) requestAnimationFrame(pulse);
   })(start);
-  showNotification('Advisor picks lit up in gold. Click one to see the program.', true);
+  showNotification('Your matches are lit up in gold. Click one to see the program.', true);
 }
