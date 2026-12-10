@@ -1949,5 +1949,15 @@ function highlightAdvisorPicks(names) {
     lit.forEach(({ m, s }) => { if (m.material.emissive) m.material.emissive.setHex(0xffc400); m.material.emissiveIntensity = glow; m.scale.setScalar(s * 1.25); });
     if (k <= 6) requestAnimationFrame(pulse);
   })(start);
+  // Turn the globe so the first match faces the viewer.
+  try {
+    const p = new THREE.Vector3(); meshes[0].getWorldPosition(p);
+    const c = camera.position.clone();
+    let delta = Math.atan2(c.x, c.z) - Math.atan2(p.x, p.z);
+    delta = Math.atan2(Math.sin(delta), Math.cos(delta));
+    const target = { y: globeGroup.rotation.y + delta };
+    if (typeof TWEEN !== 'undefined') new TWEEN.Tween(globeGroup.rotation).to(target, 1200).easing(TWEEN.Easing.Cubic.InOut).start();
+    else globeGroup.rotation.y = target.y;
+  } catch (e) { /* rotation is a nicety */ }
   showNotification('Your matches are lit up in gold. Click one to see the program.', true);
 }
