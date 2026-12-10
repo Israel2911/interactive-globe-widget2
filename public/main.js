@@ -619,7 +619,7 @@ function highlightNeuralCubesByProgram(selectedCategory) {
         else if (category === "research") { shouldHighlight = !!subCube.userData.researchLink; }
         else if (category === "language") { shouldHighlight = /lang/i.test(prog); }
         if (shouldHighlight) { subCube.material.emissiveIntensity = 1.2; subCube.material.opacity = 1.0; subCube.scale.setScalar(1.12); }
-        else { subCube.material.emissiveIntensity = 0.15; subCube.material.opacity = 0.6; subCube.scale.setScalar(1.0); }
+        else { subCube.material.emissiveIntensity = 0.3; subCube.material.opacity = 0.75; subCube.scale.setScalar(1.0); }
       });
     }
   });
@@ -809,8 +809,8 @@ function createTexture(text, logoUrl, bgColor = '#003366') {
     const g = ctx.createLinearGradient(0, 0, S, S);
     // Tint toward deep navy so white text stays readable on light colours (e.g. Malaysia's gold).
     const mix = (k) => `${Math.round(c.r * (1 - k) + 11 * k)},${Math.round(c.g * (1 - k) + 18 * k)},${Math.round(c.b * (1 - k) + 38 * k)}`;
-    g.addColorStop(0, `rgba(${mix(0.45)},0.82)`);
-    g.addColorStop(1, `rgba(${mix(0.72)},0.72)`);
+    g.addColorStop(0, `rgba(${mix(0.4)},0.94)`);
+    g.addColorStop(1, `rgba(${mix(0.65)},0.88)`);
     roundRectPath(ctx, 10, 10, S - 20, S - 20, R); ctx.fillStyle = g; ctx.fill();
     const sheen = ctx.createLinearGradient(0, 0, 0, S * 0.55);
     sheen.addColorStop(0, 'rgba(255,255,255,0.22)'); sheen.addColorStop(1, 'rgba(255,255,255,0)');
@@ -844,7 +844,7 @@ function createTexture(text, logoUrl, bgColor = '#003366') {
   }
   return new THREE.MeshStandardMaterial({
     map: texture, transparent: true, depthWrite: false, alphaTest: 0.02,
-    emissive: new THREE.Color(bgColor), emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.1
+    emissive: new THREE.Color(bgColor), emissiveIntensity: 0.5, roughness: 0.3, metalness: 0.1
   });
 }
 // Empty slot: a faint ghost outline, no text.
@@ -853,10 +853,11 @@ function createGhostMaterial(bgColor) {
   if (!ghostTexture) {
     const S = 256, canvas = document.createElement('canvas'); canvas.width = S; canvas.height = S;
     const ctx = canvas.getContext('2d');
-    roundRectPath(ctx, 8, 8, S - 16, S - 16, 32); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.stroke();
+    roundRectPath(ctx, 8, 8, S - 16, S - 16, 32); ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.fill();
+    ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,1)'; ctx.stroke();
     ghostTexture = new THREE.CanvasTexture(canvas);
   }
-  return new THREE.MeshBasicMaterial({ map: ghostTexture, color: new THREE.Color(bgColor).lerp(new THREE.Color(0xffffff), 0.5), transparent: true, opacity: 0.22, depthWrite: false });
+  return new THREE.MeshBasicMaterial({ map: ghostTexture, color: new THREE.Color(bgColor).lerp(new THREE.Color(0xffffff), 0.55), transparent: true, opacity: 0.55, depthWrite: false });
 }
 function setCubeToAppliedState(programOrUniName) {
   const allSubCubes = [
