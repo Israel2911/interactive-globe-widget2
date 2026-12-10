@@ -756,3 +756,6 @@ body {
 
 /* Mid-size screens: keep the insight cards open but narrower so they don't cover the globe */
 @media (min-width:901px) and (max-width:1300px) { .insight-rail { width:260px; } .insight-rail .insight-cards { font-size:12.5px; } }
+
+/* When the rolling ticker is showing, it takes the footer strip */
+body:has(#flow-ticker:not([hidden])) .footer-ui-bar { display:none; }
