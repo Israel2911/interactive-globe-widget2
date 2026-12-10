@@ -1893,7 +1893,7 @@ function renderMovers(items) {
 
 
 // ===== REAL Engine Admissions Advisor =====
-(function setupAdvisor() {
+function setupAdvisor() {
   const btn = document.getElementById('advisor-btn');
   const panel = document.getElementById('advisor-panel');
   const frame = document.getElementById('advisor-frame');
@@ -1923,7 +1923,8 @@ function renderMovers(items) {
   window.addEventListener('message', (e) => {
     if (e.data && e.data.type === 'SSO_TOKEN' && e.source !== frame.contentWindow) setTimeout(sendToken, 0);
   });
-})();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupAdvisor); else setupAdvisor();
 
 // Gold pulse on the partner cubes the advisor suggested, then back to normal.
 function highlightAdvisorPicks(names) {
