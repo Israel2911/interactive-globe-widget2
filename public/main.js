@@ -807,8 +807,10 @@ function createTexture(text, logoUrl, bgColor = '#003366') {
   function base() {
     ctx.clearRect(0, 0, S, S);
     const g = ctx.createLinearGradient(0, 0, S, S);
-    g.addColorStop(0, `rgba(${c.r},${c.g},${c.b},0.78)`);
-    g.addColorStop(1, `rgba(${Math.round(c.r * 0.45)},${Math.round(c.g * 0.45)},${Math.round(c.b * 0.45)},0.62)`);
+    // Tint toward deep navy so white text stays readable on light colours (e.g. Malaysia's gold).
+    const mix = (k) => `${Math.round(c.r * (1 - k) + 11 * k)},${Math.round(c.g * (1 - k) + 18 * k)},${Math.round(c.b * (1 - k) + 38 * k)}`;
+    g.addColorStop(0, `rgba(${mix(0.45)},0.82)`);
+    g.addColorStop(1, `rgba(${mix(0.72)},0.72)`);
     roundRectPath(ctx, 10, 10, S - 20, S - 20, R); ctx.fillStyle = g; ctx.fill();
     const sheen = ctx.createLinearGradient(0, 0, 0, S * 0.55);
     sheen.addColorStop(0, 'rgba(255,255,255,0.22)'); sheen.addColorStop(1, 'rgba(255,255,255,0)');
