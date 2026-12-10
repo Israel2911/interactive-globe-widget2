@@ -1803,8 +1803,37 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 // ===== Student-flow ticker (stock style: green ▲ growth, red ▼ decline) =====
 window.flowData = [];
+// Arcs for the student-flow corridors in the Wix CMS (e.g. India -> United Kingdom), so the globe
+// shows the same pathways as the ticker. Only corridors whose both ends have a country cube are drawn.
+const FLOW_BLOCK = { 'india': 'India', 'united kingdom': 'UK', 'uk': 'UK', 'united states': 'USA', 'usa': 'USA', 'us': 'USA',
+  'canada': 'Canada', 'malaysia': 'Malaysia', 'singapore': 'Singapore', 'thailand': 'Thailand', 'europe': 'Europe' };
+let flowArcsDrawn = false;
+function addFlowArcs(items, tries = 0) {
+  if (flowArcsDrawn || !Array.isArray(items)) return;
+  if (!countryBlocks || !countryBlocks.India) { if (tries < 40) setTimeout(() => addFlowArcs(items, tries + 1), 500); return; }
+  const have = new Set(arcPairs.map(([a, b]) => a + '>' + b));
+  items.forEach(f => {
+    const m = String(f.title || '').split(/\s*(?:→|->)\s*/);
+    if (m.length !== 2) return;
+    const from = FLOW_BLOCK[m[0].trim().toLowerCase()], to = FLOW_BLOCK[m[1].trim().toLowerCase()];
+    if (!from || !to || from === to || have.has(from + '>' + to)) return;
+    const fb = countryBlocks[from], tb = countryBlocks[to];
+    if (!fb || !tb) return;
+    have.add(from + '>' + to);
+    const ch = Number(f.changePct);
+    const key = `${from.toLowerCase()}-${to.toLowerCase()}`;
+    arcTrafficMeta[key] = { label: isFinite(ch) ? `${ch >= 0 ? '+' : '−'}${Math.abs(ch).toFixed(0)}%` : 'Flow', color: isFinite(ch) && ch < 0 ? 0xff5c5c : 0x2ecc71 };
+    arcRouteColors[key] = arcTrafficMeta[key].color;
+    const path = createConnectionPath(fb, tb, arcPaths.length);
+    arcPaths.push(path);
+    animateArcParticles(path, from, to);
+  });
+  flowArcsDrawn = true;
+}
+
 function renderFlowTicker(items) {
   window.flowData = items;
+  addFlowArcs(items);
   const bar = document.getElementById('flow-ticker');
   const track = document.getElementById('flow-track');
   if (!bar || !track || !items.length) return;
@@ -1868,6 +1897,11 @@ function renderInsightRail(points) {
       btn.textContent = shown ? 'Insights ▾' : 'Insights ▸';
       btn.setAttribute('aria-expanded', String(shown));
     });
+  }
+  if (!rail.dataset.sized) {
+    rail.dataset.sized = '1';
+    const midWidth = window.matchMedia('(min-width:901px) and (max-width:1300px)').matches;
+    if (midWidth && btn) { rail.classList.add('collapsed'); btn.textContent = 'Insights ▸'; btn.setAttribute('aria-expanded', 'false'); }
   }
   rail.hidden = false;
 }
@@ -1949,15 +1983,19 @@ function highlightAdvisorPicks(names) {
     lit.forEach(({ m, s }) => { if (m.material.emissive) m.material.emissive.setHex(0xffc400); m.material.emissiveIntensity = glow; m.scale.setScalar(s * 1.25); });
     if (k <= 6) requestAnimationFrame(pulse);
   })(start);
-  // Turn the globe so the first match faces the viewer.
+  // Swing the camera so the first match faces the viewer (the globe group itself never rotates:
+  // country labels and arc particles are positioned in world space).
   try {
     const p = new THREE.Vector3(); meshes[0].getWorldPosition(p);
-    const c = camera.position.clone();
-    let delta = Math.atan2(c.x, c.z) - Math.atan2(p.x, p.z);
+    const t = controls && controls.target ? controls.target.clone() : new THREE.Vector3();
+    const rel = camera.position.clone().sub(t);
+    let delta = Math.atan2(p.x, p.z) - Math.atan2(rel.x, rel.z);
     delta = Math.atan2(Math.sin(delta), Math.cos(delta));
-    const target = { y: globeGroup.rotation.y + delta };
-    if (typeof TWEEN !== 'undefined') new TWEEN.Tween(globeGroup.rotation).to(target, 1200).easing(TWEEN.Easing.Cubic.InOut).start();
-    else globeGroup.rotation.y = target.y;
-  } catch (e) { /* rotation is a nicety */ }
+    const state = { a: 0 }; let last = 0;
+    const axis = new THREE.Vector3(0, 1, 0);
+    const step = () => { const d = state.a - last; last = state.a; const r = camera.position.clone().sub(t).applyAxisAngle(axis, d); camera.position.copy(t.clone().add(r)); camera.lookAt(t); };
+    if (typeof TWEEN !== 'undefined') new TWEEN.Tween(state).to({ a: delta }, 1200).easing(TWEEN.Easing.Cubic.InOut).onUpdate(step).start();
+    else { state.a = delta; step(); }
+  } catch (e) { /* turning is a nicety */ }
   showNotification('Your matches are lit up in gold. Click one to see the program.', true);
 }
