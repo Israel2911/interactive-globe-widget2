@@ -47,13 +47,23 @@
   .note { color:var(--muted); font-size:12.5px; margin-top:10px; }
   .status.ok { color:var(--ok); } .status.err { color:var(--gap); }
   .hp { position:absolute; left:-9999px; }
+  .flow { list-style:none; counter-reset:f; margin:0 0 16px; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .flow li { counter-increment:f; background:#0e1628; border:1px solid var(--line); border-radius:12px; padding:12px; font-size:13px; }
+  .flow li::before { content:counter(f); display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:rgba(94,231,255,.15); color:var(--cyan); font-weight:700; font-size:12px; margin-bottom:6px; }
+  .flow b { display:block; margin-bottom:2px; }
+  .flow span { color:var(--muted); }
+  .wants { border:0; padding:0; margin:0 0 12px; display:grid; grid-template-columns:repeat(3,1fr); gap:6px 12px; }
+  .wants legend { font-size:12.5px; color:#b9c4dd; margin-bottom:6px; }
+  .wants label { flex-direction:row; align-items:center; gap:8px; color:var(--text); font-size:13.5px; }
+  .wants input { width:auto; }
+  @media (max-width:760px) { .flow { grid-template-columns:1fr 1fr; } .wants { grid-template-columns:1fr 1fr; } }
   @media (max-width:640px) { .summary { grid-template-columns:1fr; } .grid2 { grid-template-columns:1fr; } details ul { columns:1; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Curriculum Alignment Tool</h1>
-  <p class="lead">For universities, colleges and schools exploring program mapping, credit transfer or an articulation agreement with Global Educare Alliance partners. Paste your course list and see, module by module, where it lines up.</p>
+  <p class="lead">For universities, colleges and schools exploring program mapping, credit transfer, joint programs or an articulation agreement with Global Educare Alliance partners. Run a first check yourself, then Global Educare Alliance brings both institutions together and facilitates the agreement from mapping to launch.</p>
 
   <section class="card">
     <h2><span class="step">1</span>Choose a partner program</h2>
@@ -75,8 +85,22 @@
   <section class="card" id="results" hidden></section>
 
   <section class="card" id="send" hidden>
-    <h2><span class="step">3</span>Send this as an articulation inquiry</h2>
+    <h2><span class="step">3</span>Ask Global Educare Alliance to facilitate</h2>
+    <ol class="flow">
+      <li><b>Mapping review</b><span>Our team checks your syllabi and learning outcomes against the partner program and prepares a credit map.</span></li>
+      <li><b>Introductions</b><span>We connect your academic and partnerships leads with the partner university.</span></li>
+      <li><b>Agreement</b><span>We coordinate the articulation, credit-transfer or joint-program terms between both institutions.</span></li>
+      <li><b>Launch</b><span>We set up the pathway, student recruitment and onboarding, and stay as your point of contact.</span></li>
+    </ol>
     <form id="sendForm" novalidate>
+      <fieldset class="wants"><legend>What would you like us to facilitate?</legend>
+        <label><input type="checkbox" name="wants" value="Articulation agreement" checked> Articulation agreement</label>
+        <label><input type="checkbox" name="wants" value="Credit transfer / pathways" checked> Credit transfer / pathway</label>
+        <label><input type="checkbox" name="wants" value="Joint or dual degree"> Joint or dual program</label>
+        <label><input type="checkbox" name="wants" value="Student mobility / exchange"> Exchange / mobility</label>
+        <label><input type="checkbox" name="wants" value="Recruitment partnership"> Student recruitment</label>
+        <label><input type="checkbox" name="wants" value="Program mapping"> Further program mapping</label>
+      </fieldset>
       <div class="grid2">
         <label>Name*<input name="name" required maxlength="120" autocomplete="name"></label>
         <label>Work email*<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
@@ -87,8 +111,8 @@
       </div>
       <label style="margin-top:10px">Anything to add<textarea name="message" style="min-height:90px" maxlength="1500" placeholder="Intakes, cohort size, timeline, the agreement you have in mind…"></textarea></label>
       <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="row"><button class="btn" type="submit">Send inquiry</button><span class="status" id="status" role="status"></span></div>
-      <p class="note">We use your details only to reply. The comparison summary and your course list are included so our team can prepare a formal mapping with the university.</p>
+      <div class="row"><button class="btn" type="submit">Request facilitation</button><span class="status" id="status" role="status"></span></div>
+      <p class="note">Your comparison summary and course list are included so our team can start the mapping review. We use your details only for this partnership.</p>
     </form>
   </section>
 </div>
@@ -104,7 +128,7 @@
   fetch('/api/align/programs').then(r => r.json()).then(d => {
     programs = d.programs || [];
     $('progs').innerHTML = programs.map(p => `<button class="prog" data-id="${esc(p.id)}" aria-pressed="false"><b>${esc(p.name)}</b><small>${esc(p.university)} · ${esc(p.country)} · ${p.modules.length} modules compared</small></button>`).join('') +
-      '<p class="hint" style="grid-column:1/-1">Pilot: more partner programs are being added. Need a different one? Send us an inquiry below and we\'ll map it.</p>';
+      '<p class="hint" style="grid-column:1/-1">More partner programs are being added. Interested in a different one? Request facilitation below and we\'ll map it with the university.</p>';
     $('progs').querySelectorAll('.prog').forEach(b => b.onclick = () => pick(b.dataset.id));
     const q = new URLSearchParams(location.search).get('program');
     pick(q && programs.some(p => p.id === q) ? q : programs[0] && programs[0].id);
@@ -170,18 +194,18 @@
     const name = fd.get('name'), email = fd.get('email'), org = fd.get('organisation');
     if (!name || !org || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email || '')) { st.textContent = 'Please add your name, organisation and a valid email.'; st.className = 'status err'; return; }
     const s = last.summary;
-    const msg = [`Curriculum alignment: ${last.program.name} (${last.program.university})`,
+    const msg = [`Facilitation request · curriculum alignment: ${last.program.name} (${last.program.university})`,
       `Coverage ${s.coverage}% · ${s.strong} strong · ${s.partial} partial · ${s.gaps} gaps · ${s.possibleAdvancedStandingSemesters} semester(s) possible advanced standing`,
       fd.get('message') ? `Note: ${fd.get('message')}` : '',
       `Their courses:\n${$('courses').value.trim().slice(0, 1800)}`].filter(Boolean).join('\n');
     const body = { name, email, organisation: org, role: fd.get('role'), partnerType: fd.get('partnerType'), country: fd.get('country'),
-      interests: ['Curriculum alignment', 'Articulation agreement', 'Credit transfer / pathways'], message: msg.slice(0, 3000), website: fd.get('website'), source: 'Curriculum alignment tool' };
+      interests: ['Curriculum alignment', ...fd.getAll('wants')].filter((v, i, a) => a.indexOf(v) === i), message: msg.slice(0, 3000), website: fd.get('website'), source: 'Curriculum alignment tool' };
     const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = 'Sending…'; st.className = 'status';
     try {
       const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || 'failed');
-      e.target.reset(); st.textContent = 'Thank you. Our partnerships team will reply by email.'; st.className = 'status ok';
+      e.target.reset(); st.textContent = 'Thank you. Our partnerships team will be in touch to start the mapping review.'; st.className = 'status ok';
     } catch (err) { st.textContent = err.message && err.message !== 'failed' && err.message !== 'Failed to fetch' ? err.message : 'Could not send right now. Please try again.'; st.className = 'status err'; }
     finally { btn.disabled = false; }
   });
