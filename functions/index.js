@@ -32,6 +32,9 @@ app.set("trust proxy", 1);
 app.use(
   cors({
     origin: [
+      "https://rajaratnams.wixsite.com",
+      "https://interactive-globe-widget.web.app",
+      "https://interactive-globe-widget.firebaseapp.com",
       "https://www.globaleducarealliance.com",
       "https://globaleducarealliance-com.filesusr.com",
     ],
@@ -204,10 +207,10 @@ const canadaContent = [
   { university: "Trinity Western University", logo: "https://static.wixstatic.com/media/d77f36_b14379dfcff54ffcad6ed7b604debd6f~mv2.png", programName: "MA in Leadership", programLink: "https://www.twu.ca/academics/graduate-studies/leadership-ma", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=TWU" },
   { university: "Trinity Western University", logo: "https://static.wixstatic.com/media/d77f36_b14379dfcff54ffcad6ed7b604debd6f~mv2.png", programName: "MBA", programLink: "https://www.twu.ca/academics/school-business/master-business-administration", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=TWU" },
   { university: "Trinity Western University", logo: "https://static.wixstatic.com/media/d77f36_b14379dfcff54ffcad6ed7b604debd6f~mv2.png", programName: "BBA", programLink: "https://www.twu.ca/academics/school-business/bachelor-business-administration", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=TWU" },
-  { university: "Corpus Christi–St. Mark's", logo: "https://corpuschristi.ca/wp-content/uploads/2022/04/Corpus-Horizontal-Logo-White.png", programName: "Running Start\nDual Credit", programLink: "https://corpuschristi.ca/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=CorpusChristi" },
-  { university: "Corpus Christi–St. Mark's", logo: "https://corpuschristi.ca/wp-content/uploads/2022/04/Corpus-Horizontal-Logo-White.png", programName: "English\nBridge", programLink: "https://corpuschristi.ca/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=CorpusChristi" },
-  { university: "Corpus Christi–St. Mark's", logo: "https://corpuschristi.ca/wp-content/uploads/2022/04/Corpus-Horizontal-Logo-White.png", programName: "UBC\nTransfer Year", programLink: "https://corpuschristi.ca/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=CorpusChristi" },
-  { university: "Corpus Christi–St. Mark's", logo: "https://corpuschristi.ca/wp-content/uploads/2022/04/Corpus-Horizontal-Logo-White.png", programName: "Associate\nof Arts", programLink: "https://corpuschristi.ca/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=CorpusChristi" }
+  { university: "Corpus Christi–St. Mark's", logo: "https://static.wixstatic.com/media/d77f36_a17547febaaf4de9bde31d80491ddad3~mv2.png", programName: "Running Start\nDual Credit", programLink: "https://corpuschristi.ca/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=CorpusChristi" },
+  { university: "Corpus Christi–St. Mark's", logo: "https://static.wixstatic.com/media/d77f36_a17547febaaf4de9bde31d80491ddad3~mv2.png", programName: "English\nBridge", programLink: "https://corpuschristi.ca/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=CorpusChristi" },
+  { university: "Corpus Christi–St. Mark's", logo: "https://static.wixstatic.com/media/d77f36_a17547febaaf4de9bde31d80491ddad3~mv2.png", programName: "UBC\nTransfer Year", programLink: "https://corpuschristi.ca/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=CorpusChristi" },
+  { university: "Corpus Christi–St. Mark's", logo: "https://static.wixstatic.com/media/d77f36_a17547febaaf4de9bde31d80491ddad3~mv2.png", programName: "Associate\nof Arts", programLink: "https://corpuschristi.ca/", applyLink: "https://www.globaleducarealliance.com/blank-8?partner=CorpusChristi" }
 ];
 
 const ukContent = [
@@ -232,8 +235,8 @@ const usaContent = [
   { university: "California Baptist University", logo: "https://static.wixstatic.com/shapes/d77f36_efa51305eeef47e2b02a13e35d17e251.svg", programName: "Int'l Exchange", programLink: "https://calbaptist.edu/admissions-aid/international/international-programs/", applyLink: "https://www.globaleducarealliance.com/6?partner=CaliforniaBaptistUniversity" },
   { university: "LeTourneau University", logo: "https://static.wixstatic.com/media/d77f36_2f89b58cab8349eabfafae4ee16e68a2~mv2.png", programName: "Aviation", programLink: "https://www.letu.edu/academics/aviation/index.html", applyLink: "https://www.globaleducarealliance.com/6?partner=LeTourneauUniversity" },
   { university: "LeTourneau University", logo: "https://static.wixstatic.com/media/d77f36_2f89b58cab8349eabfafae4ee16e68a2~mv2.png", programName: "Engineering", programLink: "https://www.letu.edu/academics/engineering/index.html", applyLink: "https://www.globaleducarealliance.com/6?partner=LeTourneauUniversity" },
-  { university: "Trinity International University (TIU Global)", logo: "https://www.tiu.edu/wp-content/uploads/2024/05/cropped-TIUFinalBlueWhiteFavicon-1-270x270.png", programName: "Online\nDegrees", programLink: "https://catalog.tiu.edu/university/programs/", applyLink: "https://www.globaleducarealliance.com/6?partner=TIUGlobal" },
-  { university: "Trinity International University (TIU Global)", logo: "https://www.tiu.edu/wp-content/uploads/2024/05/cropped-TIUFinalBlueWhiteFavicon-1-270x270.png", programName: "MA in\nLeadership", programLink: "https://catalog.tiu.edu/university/programs/", applyLink: "https://www.globaleducarealliance.com/6?partner=TIUGlobal" },
+  { university: "Trinity International University (TIU Global)", logo: "https://static.wixstatic.com/media/d77f36_877a03b93d3a4789bfefa6868dd2af60~mv2.png", programName: "Online\nDegrees", programLink: "https://catalog.tiu.edu/university/programs/", applyLink: "https://www.globaleducarealliance.com/6?partner=TIUGlobal" },
+  { university: "Trinity International University (TIU Global)", logo: "https://static.wixstatic.com/media/d77f36_877a03b93d3a4789bfefa6868dd2af60~mv2.png", programName: "MA in\nLeadership", programLink: "https://catalog.tiu.edu/university/programs/", applyLink: "https://www.globaleducarealliance.com/6?partner=TIUGlobal" },
   null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
 ];
 
@@ -563,6 +566,15 @@ app.get("/api/carousel/data", (req, res) => {
 
 // === APPLICATION SUBMISSION / NOTIFICATIONS ===
 app.post("/api/application-submitted", (req, res) => {
+  // Only the Wix site can send these: it signs each notice with the shared secret.
+  try {
+    const token = (req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+    const claim = jwt.verify(token, JWT_SECRET, { algorithms: ["HS256"] });
+    if (claim.type !== "application-submitted") throw new Error("wrong type");
+    req.body = { userId: claim.userId, universityName: claim.universityName };
+  } catch (e) {
+    return res.status(401).send("Unauthorized.");
+  }
   const { userId, universityName } = req.body;
   if (!userId || !universityName) {
     return res.status(400).send("Missing required fields.");

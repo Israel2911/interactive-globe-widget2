@@ -16,7 +16,6 @@ async function uploadDocument() { await requireLoginAndGo(); }
 // AUTH-DEPENDENT ACTIVATION (UI visual only — still allowed for engagement)
 // ===
 function activateAllCubes() {
-  console.log('🎮 Activating all university cubes for authenticated member');
   Object.entries(countryBlocks).forEach(([country, group]) => {
     group.userData.isClickable = true;
     group.material.opacity = 1.0;
@@ -39,7 +38,6 @@ function activateAllCubes() {
 // SAFE FETCH WRAPPER - NEW ADDITION
 async function safeFetch(url, options = {}) {
   try {
-    console.log(`🌐 Fetching: ${url}`);
     let headers = {
       'Content-Type': 'application/json',
       ...(options.headers || {})
@@ -59,7 +57,6 @@ async function safeFetch(url, options = {}) {
       return null;
     }
     const data = await response.json();
-    console.log(`✅ Success fetching: ${url}`);
     return data;
 
   } catch (error) {
@@ -142,7 +139,6 @@ function startAuthStatusPolling() {
 
     // Optional: Check if user logged out, re-enable unlock for re-login
     if (oldStatus && !authStatus.isAuthenticated) {
-      console.log('👋 User logged out');
       showNotification('Logged out successfully', false);
       alreadyActivated = false; // Allow cubes to unlock again on next login
     }
@@ -173,7 +169,6 @@ function startPollingForApplicationUpdates() {
             
             // If the server sends back new notifications, process them
             if (data && data.notifications && data.notifications.length > 0) {
-                console.log(`✅ Received ${data.notifications.length} new application updates.`);
                 
                 data.notifications.forEach(notification => {
                     if (notification.universityName) {
@@ -201,13 +196,11 @@ function buildLinkWithToken(baseUrl) {
   // Only need the university name from clicked cube
   const universityName = data.university;
   if (!universityName || universityName === 'Unassigned') {
-    console.log('❌ Clicked on an unassigned cube.');
     return;
   }
   // All programs for this university
   const uniData = allUniversityContent.filter(item => item && item.university === universityName);
   if (uniData.length === 0) {
-    console.log(`❌ No content found for ${universityName}`);
     // Fallback: open whichever link is present
     const linkToOpen = data.programLink || data.applyLink;
     if (linkToOpen && linkToOpen !== '#') window.open(buildLinkWithToken(linkToOpen), '_blank');
@@ -253,7 +246,6 @@ function buildLinkWithToken(baseUrl) {
     subcardsContainer.insertAdjacentHTML('beforeend', subcardHTML);
   });
   document.getElementById('infoPanelOverlay').style.display = 'flex';
-  console.log(`✅ Info panel displayed for ${universityName}`);
 }
 function hideInfoPanel() {
   document.getElementById('infoPanelOverlay').style.display = 'none';
@@ -293,7 +285,6 @@ document.addEventListener('DOMContentLoaded', addInfoPanelStyles);
 /*
 const uniData = allUniversityContent.filter(item => item && item.university === data.university);
 if (uniData.length === 0) {
-  console.log('❌ No university content found');
   return;
 }
 const mainErasmusLink = uniData[0].erasmusLink;
@@ -338,7 +329,6 @@ container.querySelectorAll('.partner-cta.apply').forEach(btn => {
   });
 });
 document.getElementById('infoPanelOverlay').style.display = 'flex';
-console.log('✅ Info panel displayed with both university and application links');
 */
 function hideInfoPanel() {
   document.getElementById('infoPanelOverlay').style.display = 'none';
@@ -483,13 +473,7 @@ let arcParticles = []; // <<--- ADD THIS LINE for arc travelers
 
 // ====== SSO TOKEN LISTENER GOES HERE ======
 window.ssoToken = null;
-window.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SSO_TOKEN' && event.data.token) {
-    window.ssoToken = event.data.token;
-    console.log("[GLOBE] SSO_TOKEN received");
-    fetchAuthStatus(); // ← Updates authStatus, triggers unlock if authenticated
-  }
-});
+// (SSO_TOKEN is handled once, in the main message listener below.)
 
 
 
@@ -501,11 +485,9 @@ async function fetchCarouselData() {
     const response = await fetch('/api/carousel/data');
     if (response.ok) {
       carouselData = await response.json();
-      console.log('📊 Carousel data loaded:', carouselData);
       return true;
     }
   } catch (error) {
-    console.log('Using fallback carousel data');
     carouselData = [
       { category: "UG", img: "https://static.wixstatic.com/media/d77f36_deddd99f45db4a55953835f5d3926246~mv2.png", title: "Undergraduate", text: "Bachelor-level opportunities." },
       { category: "PG", img: "https://static.wixstatic.com/media/d77f36_ae2a1e8b47514fb6b0a995be456a9eec~mv2.png", title: "Postgraduate", text: "Master's & advanced ." },
@@ -519,11 +501,9 @@ async function fetchCarouselData() {
 }
 async function fetchDataFromBackend() {
   try {
-    console.log('🔄 Fetching data from server...');
     const response = await fetch('/api/globe-data');
     if (response.ok) {
       const data = await response.json();
-      console.log('✅ Server data received:', data);
       europeContent = data.europeContent || [];
       newThailandContent = data.newThailandContent || [];
       canadaContent = data.canadaContent || [];
@@ -542,7 +522,6 @@ async function fetchDataFromBackend() {
         ...europeContent, ...newThailandContent, ...canadaContent, ...ukContent,
         ...usaContent, ...indiaContent, ...singaporeContent, ...malaysiaContent
       ];
-      console.log('✅ Data loaded successfully!');
       return true;
     }
   } catch (error) {
@@ -578,7 +557,6 @@ function getMatchingCountries(category) {
   return Object.keys(globalContentMap).filter(country => matcher(globalContentMap[country]));
 }
 function highlightCountriesByProgram(level) {
-  console.log('🌍 Highlighting countries for program:', level);
   const matchingCountries = getMatchingCountries(level);
   Object.entries(countryBlocks).forEach(([country, group]) => {
     const isActive = matchingCountries.includes(country);
@@ -591,10 +569,8 @@ function highlightCountriesByProgram(level) {
       new TWEEN.Tween(group.material).to({ emissiveIntensity: 2.0 }, 300).yoyo(true).repeat(2).start();
     }
   });
-  console.log(`✨ Highlighted ${matchingCountries.length} countries:`, matchingCountries);
 }
 function highlightNeuralCubesByProgram(selectedCategory) {
-  console.log(`🌍 Global neural cube filtering for: ${selectedCategory}`);
   const category = selectedCategory.toLowerCase();
   const matchingCountries = getMatchingCountries(category);
   Object.keys(neuralCubeMap).forEach(countryName => {
@@ -623,7 +599,6 @@ function highlightNeuralCubesByProgram(selectedCategory) {
       });
     }
   });
-  console.log(`✨ Scaled ${matchingCountries.length} neural cubes for ${selectedCategory}`);
 }
 
 // =======
@@ -652,7 +627,6 @@ async function populateCarousel() {
       document.querySelectorAll('.carousel-card').forEach(c => c.classList.remove('selected'));
       this.classList.add('selected');
       const category = this.dataset.category;
-      console.log(`🌍 Global filtering activated for: ${category}`);
       highlightCountriesByProgram(category);
       highlightNeuralCubesByProgram(category);
     });
@@ -662,7 +636,6 @@ async function populateCarousel() {
     defaultCard.classList.add('selected');
     setTimeout(() => { highlightCountriesByProgram('UG'); highlightNeuralCubesByProgram('UG'); }, 1000);
   }
-  console.log('✅ Carousel populated successfully');
 }
 function scrollCarousel(direction) {
   const container = document.getElementById('carouselContainer');
@@ -712,7 +685,6 @@ function setInteractionMode(mode) {
 // Three.js initialization
 // =======
 function initializeThreeJS() {
-  console.log('🔄 Initializing Three.js...');
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.001, 1000);
   camera.position.z = 3.5;
@@ -744,7 +716,6 @@ function initializeThreeJS() {
   scene.add(pointLight);
   renderer.domElement.addEventListener('mousedown', () => { isInteracting = true; clearTimeout(hoverTimeout); if (isPanMode) renderer.domElement.style.cursor = 'grabbing'; });
   renderer.domElement.addEventListener('mouseup', () => { hoverTimeout = setTimeout(() => { isInteracting = false; }, 200); if (isPanMode) renderer.domElement.style.cursor = 'grab'; });
-  console.log('✅ Three.js initialized successfully');
 }
 function updateCanvasSize() {
   const headerHeight = document.querySelector('.header-ui-bar')?.offsetHeight || 0;
@@ -882,6 +853,7 @@ function setCubeToAppliedState(programOrUniName) {
       meshes = targetCube.children.filter(child => child.isMesh);
     }
     meshes.forEach(mesh => {
+      if (mesh.userData && mesh.userData.applied) return; // already shown as received
       mesh.material = createAppliedMaterial(mesh.userData && mesh.userData.programName);
       mesh.userData.applied = true;
       // Pulse the green edge for a few seconds, then hold a steady glow.
@@ -1492,7 +1464,6 @@ function setupEventListeners() {
 // GLOBE AND CUBES CREATION
 // ===
 async function createGlobeAndCubes() {
-  console.log('🔄 Creating globe and cubes...');
   createNeuralNetwork();
   for (let i = 0; i < count; i++) {
     const r = maxRadius * Math.random();
@@ -1554,7 +1525,6 @@ async function createGlobeAndCubes() {
     drawAllConnections();
     setTimeout(() => { highlightCountriesByProgram("UG"); }, 500);
   });
-  console.log('✅ Globe and cubes created successfully');
 }
 // ===== FLOATING SCROLL BUTTON AND MASK VARIABLES =====
 let scrollUnlocked = false;
@@ -1754,10 +1724,8 @@ function showNotification(message, isSuccess = true) {
 
 // ===== SINGLE postMessage handler for all cases =====
 window.addEventListener('message', (event) => {
-  console.log('[GLOBE] Received postMessage:', event.data && event.data.type);
 if (event.data && event.data.type === 'SSO_TOKEN' && event.data.token) {
   window.ssoToken = event.data.token;
-  console.log("[GLOBE] SSO_TOKEN received");
   fetchAuthStatus(); // <-- This updates authStatus, triggers unlock and updates UI!
   return;
 }
@@ -1803,12 +1771,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   hoverCard = document.getElementById('hover-card');
-  console.log('🚀 Loading Interactive Globe Widget...');
   try {
     // 1. Check auth status
     await fetchAuthStatus();
     if (authStatus.isAuthenticated) {
-      console.log('✅ User is already authenticated on load!');
     }
     // 2. Fetch all program/cube content data
     await fetchDataFromBackend();
@@ -1837,7 +1803,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (rightBtn) rightBtn.onclick = () => scrollCarousel(1);
     // 12. Adjust canvas/globe size for UI headers/footers
     updateCanvasSize();
-    console.log('✅ Globe Widget loaded successfully!');
   } catch (error) {
     console.error('❌ Error during initialization:', error);
   }
