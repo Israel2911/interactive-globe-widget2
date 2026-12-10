@@ -753,3 +753,6 @@ body {
 .tour-card button { border-radius:10px; padding:8px 13px; font:600 13.5px system-ui,sans-serif; cursor:pointer; border:1px solid #24304d; background:transparent; color:#e8ecf5; }
 .tour-card button.primary { background:#7c5cff; border-color:#7c5cff; color:#fff; }
 .tour-card .tour-skip { margin-left:auto; border:0; color:#93a0bd; padding:8px 4px; }
+
+/* Mid-size screens: keep the insight cards open but narrower so they don't cover the globe */
+@media (min-width:901px) and (max-width:1300px) { .insight-rail { width:260px; } .insight-rail .insight-cards { font-size:12.5px; } }

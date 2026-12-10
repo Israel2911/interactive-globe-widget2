@@ -1942,11 +1942,6 @@ function renderInsightRail(points) {
       btn.setAttribute('aria-expanded', String(shown));
     });
   }
-  if (!rail.dataset.sized) {
-    rail.dataset.sized = '1';
-    const midWidth = window.matchMedia('(min-width:901px) and (max-width:1300px)').matches;
-    if (midWidth && btn) { rail.classList.add('collapsed'); btn.textContent = 'Insights ▸'; btn.setAttribute('aria-expanded', 'false'); }
-  }
   rail.hidden = false;
 }
 
