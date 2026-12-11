@@ -46,7 +46,8 @@ function splitColumns(line) {
   for (const i of idx) {
     const before = line.slice(start, i);
     // Only split when the text before the next code already looks like a full course (code + words).
-    if (CODE_RE.test(before.trim()) && /[A-Za-z]{3}/.test(before.replace(CODE_RE, ""))) { parts.push(before); start = i; }
+    const b = before.trim(), afterCode = b.replace(CODE_RE, "").trim();
+    if (CODE_RE.test(b) && (/[A-Za-z]{3}/.test(afterCode) || /^\(?\d(\.\d)?\)?$/.test(afterCode))) { parts.push(before); start = i; }
   }
   parts.push(line.slice(start));
   return parts.map(clean).filter(Boolean);
@@ -66,8 +67,14 @@ function parseLine(line) {
   const code = m[1].replace(/\s+/g, " ").replace(/^([A-Z]+)(\d)/, "$1 $2");
   let rest = line.slice(m[0].length).replace(/^\s*[-–:|.]\s*/, "").trim();
   let credits = null;
+  if (/^_{2,}|^_ _/.test(rest)) return null; // blank form line: "BUSI __________ 3"
   const lead = rest.match(LEAD_CREDITS);
   if (lead) { credits = Number(lead[1]); rest = rest.slice(lead[0].length); }
+  else {
+    // Checklist style: "BUSI 111 3" or "FNDN 102 3 Normally taken before year three." -> code and credits, no title.
+    const bare = rest.match(/^(\d(?:\.\d)?)(?:\s+(?:s\.\s?h\.?|credits?|cr\.?))?(?:\s|$)/i);
+    if (bare) { const n = Number(bare[1]); return n > 0 && n <= 12 ? { code, title: null, credits: n } : null; }
+  }
   const tail = rest.match(TAIL_CREDITS);
   if (tail && tail.index > 2) { if (credits == null) credits = Number(tail[1]); rest = rest.slice(0, tail.index); }
   const title = clean(rest.replace(/\([A-Z .&]{3,}\)\s*$/, "").replace(/[\s,;:.-]+$/, "")); // drop "(INTER BUS LAW)" abbreviations
@@ -87,10 +94,11 @@ function parseCourseText(text) {
     if (t && line0.length < 60) term = t;
     if (!CODE_RE.test(line0) && SECTION_RE.test(line0) && line0.length < 70) section = line0.replace(/\(?\d+\s*credits?\)?/i, "").trim();
     if (SKIP_RE.test(line0) && !CODE_RE.test(line0)) continue;
+    if (/^(choose|select|any|or)\b/i.test(line0) || /\d{3}\s*,\s*\d{3}/.test(line0)) continue; // option lists, not the student's courses
     for (const part of splitColumns(line0)) {
       const c = parseLine(part);
       if (!c) continue;
-      const key = c.code + "|" + c.title.toLowerCase();
+      const key = c.code + "|" + String(c.title || "").toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
       courses.push({ ...c, term, section });
@@ -101,6 +109,9 @@ function parseCourseText(text) {
   const titled = head.split("\n").map(l => (l === l.toUpperCase() ? l.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()).replace(/\bOf\b/g, "of") : l)).join("\n");
   const uni = (titled.match(uniRe) || raw.match(uniRe) || [])[0] || null;
   const program = (raw.match(/\b(Bachelor|Master|Diploma|Doctor|Associate|Certificate)\s+(?:of|in)\s+[A-Z][^\n]{3,90}/) || [])[0] || null;
+  // A code that also appears with a title elsewhere keeps the titled entry only.
+  const titledCodes = new Set(courses.filter(c => c.title).map(c => c.code));
+  for (let i = courses.length - 1; i >= 0; i--) if (!courses[i].title && titledCodes.has(courses[i].code)) courses.splice(i, 1);
   const withCredits = courses.filter(c => c.credits != null);
   return {
     university: uni ? clean(uni) : null,
@@ -111,6 +122,7 @@ function parseCourseText(text) {
       withCredits: withCredits.length,
       totalCredits: withCredits.reduce((s, c) => s + c.credits, 0),
       terms: [...new Set(courses.map(c => c.term).filter(Boolean))],
+      withoutTitles: courses.filter(c => !c.title).length,
     },
   };
 }
@@ -183,6 +195,7 @@ async function extract(body) {
   } else if (body.text) src = { text: String(body.text).slice(0, 400000), kind: body.ocr ? "image" : "text" };
   else throw new Error("Upload a file, paste a link or paste text.");
   const parsed = parseCourseText(src.text);
+  if (!parsed.university && body.url) { try { parsed.source_site = new URL(body.url).hostname.replace(/^www\./, ""); } catch (e) {} }
   return { source: { kind: src.kind, pages: src.pages || null, characters: (src.text || "").length }, ...parsed, ...(body.debug === "raw-text" && body.url ? { rawText: String(src.text).slice(0, 12000) } : {}) };
 }
 

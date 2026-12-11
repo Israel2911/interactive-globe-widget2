@@ -188,7 +188,7 @@
     update();
   }
   function update() { $('run').disabled = !chosen || $('courses').value.trim().length < 3; }
-  $('courses').addEventListener('input', update);
+  $('courses').addEventListener('input', () => { $('courses').dataset.edited = '1'; update(); });
   // ---- Brochure upload: text comes out on our server (PDF/text) or in the browser (photos, via OCR).
   let extracted = null;
   const found = $('found');
@@ -205,12 +205,17 @@
   function useExtract(d) {
     if (!d.courses.length) { say('No course list found in that file. Try the programme structure or study plan pages, or paste the list below.', true); return; }
     extracted = d;
-    $('courses').value = d.courses.map(c => `${c.code} ${c.title}${c.credits != null ? ` (${c.credits} credits)` : ''}`).join('\n');
-    const st = d.stats;
-    say(`Found <b>${st.courses} courses</b>${st.withCredits ? `, <b>${st.totalCredits} credits</b>` : ''}${d.university ? ` from <b>${esc(d.university)}</b>` : ''}${d.program ? ` · ${esc(d.program)}` : ''}${st.terms.length ? ` · ${st.terms.length} terms` : ''}. Check the list below, then compare.`);
+    $('courses').value = d.courses.map(c => `${c.code}${c.title ? ' ' + c.title : ''}${c.credits != null ? ` (${c.credits} credits)` : ''}`).join('\n');
+    delete $('courses').dataset.edited;
+    const st = d.stats, from = d.university || d.source_site;
+    const noTitles = st.withoutTitles || 0;
+    say(`Found <b>${st.courses} courses</b>${st.withCredits ? `, <b>${st.totalCredits} credits</b>` : ''}${from ? ` from <b>${esc(from)}</b>` : ''}${d.program ? ` · ${esc(d.program)}` : ''}${st.terms.length ? ` · ${st.terms.length} terms` : ''}.` +
+      (noTitles ? ` <b>${noTitles}</b> ${noTitles === 1 ? 'is' : 'are'} listed by code only: add the course name after each code below so ${noTitles === 1 ? 'it' : 'they'} can be matched.` : ' Check the list below, then compare.'));
     if (d.university) $('cUni').value = d.university;
+    else if (d.source_site) $('cWeb').value = d.source_site;
     if (d.program) $('cProg').value = d.program;
     update();
+    if (noTitles === st.courses) { $('courses').focus(); return; }
     if (chosen) $('run').click(); else document.getElementById('progs').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   $('brochure').addEventListener('change', async e => {
@@ -287,7 +292,7 @@
     const url = URL.createObjectURL(f); const im = new Image(); im.onload = () => { logoImg = im; }; im.src = url;
   });
   function courseTitles() {
-    const list = extracted ? extracted.courses.map(c => ({ t: c.title, cr: c.credits })) :
+    const list = extracted && !$('courses').dataset.edited ? extracted.courses.filter(c => c.title).map(c => ({ t: c.title, cr: c.credits })) :
       $('courses').value.split(/\n+/).map(l => ({ t: l.replace(/^[A-Z]{2,5}[ -]?\d{3,4}[A-Z]?\s*/, '').replace(/\(\s*\d+(\.\d)?\s*credits?\s*\)/i, '').trim(), cr: null })).filter(x => x.t);
     const skip = /^(english|thai|bahasa|moral|islamic|malaysian|co-curricul|physical education|free elective|elective)/i;
     const seen = new Set(), out = [];
