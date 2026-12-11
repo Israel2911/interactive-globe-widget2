@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program Builder: Mix Courses Across Universities | Global Educare Alliance</title>
+<meta name="description" content="Build hybrid programs by mixing courses across departments and universities. Drag courses into semesters, see credits add up, check the fit against a target program and find courses to fill the gaps.">
+<link rel="canonical" href="https://interactive-globe-widget.web.app/align/builder/">
+<style>
+
+
+  :root { --bg:#0b0f1a; --panel:rgba(18,26,44,.85); --line:#24304d; --text:#e8ecf5; --muted:#93a0bd; --accent:#7c5cff; --cyan:#5ee7ff; --ok:#39d98a; --mid:#ffb84d; --gap:#ff6b6b; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:radial-gradient(1200px 600px at 70% -10%, #1a2550 0%, var(--bg) 55%); color:var(--text); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; min-height:100%; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  .lead { color:var(--muted); margin:0 0 22px; max-width:720px; }
+  .card { background:var(--panel); border:1px solid rgba(94,231,255,.25); border-radius:16px; padding:18px 20px; margin-bottom:16px; backdrop-filter:blur(10px); }
+  .card h2 { margin:0 0 10px; font-size:16px; letter-spacing:.2px; }
+  .step { display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12.5px; text-align:center; line-height:22px; margin-right:8px; }
+  .progs { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+  .prog { text-align:left; background:#0e1628; border:1px solid var(--line); border-radius:12px; padding:12px 14px; color:var(--text); cursor:pointer; font:inherit; }
+  .prog small { display:block; color:var(--muted); }
+  .prog[aria-pressed="true"] { border-color:var(--cyan); box-shadow:0 0 0 1px var(--cyan), 0 0 18px rgba(94,231,255,.25); }
+  details { margin-top:10px; color:var(--muted); font-size:13px; }
+  details ul { columns:2; margin:6px 0 0; padding-left:18px; }
+  textarea, input, select { width:100%; background:#0b1222; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:14px/1.45 system-ui,sans-serif; }
+  textarea { min-height:180px; resize:vertical; }
+  textarea:focus, input:focus, select:focus { outline:none; border-color:var(--cyan); }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  .btn { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 16px; font:600 14px system-ui,sans-serif; cursor:pointer; }
+  .btn:disabled { opacity:.55; cursor:default; }
+  .btn.ghost { background:transparent; border:1px solid var(--line); color:var(--text); }
+  .hint { color:var(--muted); font-size:12.5px; }
+  .summary { display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; }
+  .ring { width:120px; height:120px; border-radius:50%; display:grid; place-items:center; font:700 26px system-ui; }
+  .ring span { display:block; font:500 11px system-ui; color:var(--muted); text-align:center; }
+  .stats { display:flex; gap:10px; flex-wrap:wrap; }
+  .stat { background:#0e1628; border:1px solid var(--line); border-radius:12px; padding:10px 14px; min-width:110px; }
+  .stat b { display:block; font-size:20px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:8px 6px; border-top:1px solid rgba(255,255,255,.07); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+  .chip { display:inline-block; border-radius:999px; padding:1px 9px; font-size:12px; font-weight:600; }
+  .chip.strong { background:rgba(57,217,138,.15); color:var(--ok); }
+  .chip.partial { background:rgba(255,184,77,.15); color:var(--mid); }
+  .chip.gap { background:rgba(255,107,107,.13); color:var(--gap); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; }
+  label { display:flex; flex-direction:column; gap:4px; font-size:12.5px; color:#b9c4dd; }
+  .note { color:var(--muted); font-size:12.5px; margin-top:10px; }
+  .status.ok { color:var(--ok); } .status.err { color:var(--gap); }
+  .hp { position:absolute; left:-9999px; }
+  .flow { list-style:none; counter-reset:f; margin:0 0 16px; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .flow li { counter-increment:f; background:#0e1628; border:1px solid var(--line); border-radius:12px; padding:12px; font-size:13px; }
+  .flow li::before { content:counter(f); display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:rgba(94,231,255,.15); color:var(--cyan); font-weight:700; font-size:12px; margin-bottom:6px; }
+  .flow b { display:block; margin-bottom:2px; }
+  .flow span { color:var(--muted); }
+  .wants { border:0; padding:0; margin:0 0 12px; display:grid; grid-template-columns:repeat(3,1fr); gap:6px 12px; }
+  .wants legend { font-size:12.5px; color:#b9c4dd; margin-bottom:6px; }
+  .wants label { flex-direction:row; align-items:center; gap:8px; color:var(--text); font-size:13.5px; }
+  .wants input { width:auto; }
+  @media (max-width:760px) { .flow { grid-template-columns:1fr 1fr; } .wants { grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px) { .summary { grid-template-columns:1fr; } .grid2 { grid-template-columns:1fr; } details ul { columns:1; } }
+  .drop { border:1.5px dashed var(--line); border-radius:12px; padding:16px; display:grid; gap:10px; margin:0 0 12px; background:rgba(255,255,255,.02); }
+  .drop.over { border-color:var(--cyan); background:rgba(56,189,248,.06); }
+  .drop .row { margin:0; }
+  .found { font-size:13px; color:var(--muted, #9aa7bd); }
+  .found b { color:var(--text); }
+  .by { display:inline-block; min-width:20px; text-align:center; border-radius:6px; padding:0 6px; font-size:12px; font-weight:700; }
+  .by.A { background:rgba(124,92,255,.25); color:#c7b8ff; } .by.C { background:rgba(94,231,255,.18); color:var(--cyan); } .by.D { background:rgba(255,184,77,.18); color:var(--mid); }
+  .contrib { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; font-size:13px; }
+  .contrib span { background:#0e1628; border:1px solid var(--line); border-radius:10px; padding:6px 10px; }
+  .cr { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:12px 0 0; }
+  .cr div { background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:13px; }
+  .cr b { display:block; font-size:20px; }
+  .formats { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .formats label { display:flex; gap:6px; align-items:center; width:auto; border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; font-size:13px; }
+  .formats input { width:auto; }
+  .previews { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:14px; }
+  .previews figure { margin:0; background:#0b1222; border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .previews img { width:100%; border-radius:6px; display:block; }
+  .previews figcaption { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; font-size:13px; }
+  .previews a { color:#9fb4ff; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted, #9aa7bd); justify-content:center; }
+  .legend span { display:flex; align-items:center; gap:5px; }
+  .legend i { width:10px; height:10px; border-radius:2px; display:inline-block; }
+  .crbar { display:flex; gap:2px; height:12px; border-radius:6px; overflow:hidden; margin:14px 0 0; }
+  .crbar span { display:block; height:100%; }
+
+  .sides { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:820px) { .sides { grid-template-columns:1fr; } }
+  .side h2 small { display:block; font-weight:400; color:var(--muted); font-size:12.5px; margin-top:2px; }
+  .plist { display:grid; gap:8px; margin:10px 0; }
+  .pcard { text-align:left; background:#0e1628; border:1px solid var(--line); border-radius:10px; padding:9px 12px; color:var(--text); cursor:pointer; font:inherit; }
+  .pcard small { display:block; color:var(--muted); font-size:12px; }
+  .pcard[aria-pressed="true"] { border-color:var(--cyan); box-shadow:0 0 0 1px var(--cyan); }
+  .q { font-size:11px; padding:1px 7px; border-radius:999px; margin-left:6px; }
+  .q.good { background:rgba(57,217,138,.15); color:var(--ok); } .q.partial { background:rgba(255,184,77,.15); color:var(--mid); }
+  .side textarea { min-height:150px; font-size:13px; }
+  .verdict { background:#0e1628; border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:0; padding:10px 14px; margin:12px 0; }
+  .twocol td:nth-child(1), .twocol td:nth-child(3) { width:36%; }
+  .term { color:var(--muted); font-size:12px; display:block; }
+  .found { font-size:13px; color:var(--muted); display:block; margin-top:6px; }
+  .found b { color:var(--text); }
+
+  .wrap { max-width:1200px; }
+  .bgrid { display:grid; grid-template-columns:340px 1fr; gap:16px; align-items:start; }
+  @media (max-width:900px) { .bgrid { grid-template-columns:1fr; } }
+  .vault { position:sticky; top:12px; max-height:calc(100vh - 24px); display:flex; flex-direction:column; }
+  .vlist { overflow:auto; display:grid; gap:8px; padding-right:4px; margin-top:10px; flex:1; }
+  .course { background:#0e1628; border:1px solid var(--line); border-radius:10px; padding:8px 10px; cursor:grab; display:grid; grid-template-columns:1fr auto; gap:6px; align-items:center; font-size:13px; }
+  .course small { display:block; color:var(--muted); font-size:11.5px; }
+  .course.new { border-style:dashed; border-color:var(--mid); }
+  .course .add, .course .rm { background:transparent; border:1px solid var(--line); color:var(--text); border-radius:8px; width:28px; height:28px; cursor:pointer; font-size:15px; }
+  .uni-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:1px; }
+  .sems { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; }
+  .sem { background:rgba(255,255,255,.02); border:1.5px dashed var(--line); border-radius:12px; padding:10px; min-height:160px; display:grid; align-content:start; gap:8px; }
+  .sem.over { border-color:var(--cyan); background:rgba(94,231,255,.06); }
+  .sem h3 { margin:0; font-size:13px; display:flex; justify-content:space-between; color:#c9d3ea; }
+  .tally { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0; }
+  .sug { display:grid; gap:10px; margin-top:12px; }
+  .sug .g { background:#0e1628; border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .sug .g h4 { margin:0 0 6px; font-size:13.5px; }
+  .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); justify-content:center; }
+  .legend span { display:flex; align-items:center; gap:5px; } .legend i { width:10px; height:10px; border-radius:2px; display:inline-block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="hint"><a href="/align/" style="color:#9fb4ff">← Curriculum Alignment Tool</a> · <a href="/align/compare/" style="color:#9fb4ff">Compare two universities</a></p>
+  <h1>Program builder</h1>
+  <p class="lead">Mix courses across departments and universities to design hybrid programs. Drag courses into semesters, watch the credits add up, then check the fit against a target program. Gaps become opportunities: a course from another department or partner, or a new course to develop together.</p>
+
+  <div class="bgrid">
+    <aside class="card vault">
+      <h2 style="margin:0 0 8px">Course vault</h2>
+      <input id="q" type="search" placeholder="Search courses, e.g. finance, statistics">
+      <div class="row" style="margin-top:8px"><select id="fu"><option value="">All universities</option></select></div>
+      <span class="hint" id="vmsg" style="margin-top:6px">Loading the vault…</span>
+      <div class="vlist" id="vlist"></div>
+    </aside>
+
+    <main>
+      <section class="card">
+        <div class="grid2">
+          <label>Program name<input id="pname" value="Hybrid program" maxlength="100"></label>
+          <label>Build towards (target program)<select id="target"><option value="">No target</option></select></label>
+        </div>
+        <div class="tally" id="tally"></div>
+        <div class="sems" id="sems"></div>
+        <div class="row">
+          <button class="btn ghost" id="addSem" type="button">+ Add semester</button>
+          <button class="btn" id="check" type="button" disabled>Check against target</button>
+          <button class="btn ghost" id="clear" type="button">Clear</button>
+          <span class="hint">Tip: drag a course, or press + to add it to the highlighted semester.</span>
+        </div>
+      </section>
+
+      <section class="card" id="results" hidden></section>
+
+      <section class="card" id="send" hidden>
+        <h2><span class="step">✦</span>Request these courses</h2>
+        <p class="hint">Global Educare Alliance brokers the agreements: course licensing, co-teaching, online delivery or new course development.</p>
+        <form id="sendForm" novalidate>
+          <div class="grid2">
+            <label>Name*<input name="name" required maxlength="120" autocomplete="name"></label>
+            <label>Work email*<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+            <label>Organisation*<input name="organisation" required maxlength="160" autocomplete="organization"></label>
+            <label>Partner type<select name="partnerType" id="ptype"></select></label>
+          </div>
+          <label style="margin-top:10px">Anything to add<textarea name="message" style="min-height:80px" maxlength="1500" placeholder="Intakes, delivery mode, timeline…"></textarea></label>
+          <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="row"><button class="btn" type="submit">Send request</button><span class="status" id="status" role="status"></span></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <p class="note">Prototype. Seeded from public programme documents; institutions add their own course lists by choice. Credits are converted to semester-credit equivalents (approximate); the receiving university decides credit recognition.</p>
+</div>
+<script>
+(() => {
+  const ENDPOINT = 'https://rajaratnams.wixsite.com/global-educare-allia/_functions/partnerInquiry';
+  const TYPES = ['University', 'College / pathway provider', 'School (K-12 / dual credit)', 'Industry / employer', 'Government / ministry', 'Scholarship / funding body', 'NGO / foundation', 'Business developer / recruitment agent', 'EdTech / training provider', 'Research institute', 'Other'];
+  const FACTOR = { us: 1, mqa: 1, ects: 0.5, cats: 0.25 };
+  const COLORS = ['#7c5cff', '#5ee7ff', '#ffb84d', '#39d98a', '#ff6b9a', '#9fb4ff'];
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  $('ptype').innerHTML = TYPES.map(t => `<option>${esc(t)}</option>`).join('');
+  let vault = [], byId = {}, uniColor = {}, sems = [[], [], [], []], active = 0, last = null, newSeq = 0;
+
+  const conv = c => c.credits == null ? null : Math.round(c.credits * (FACTOR[c.system] || 1) * 10) / 10;
+  function card(c, inCanvas) {
+    const col = uniColor[c.university] || '#93a0bd';
+    return `<div class="course${c.isNew ? ' new' : ''}" draggable="true" data-id="${esc(c.id)}">
+      <div>${esc(c.code ? c.code + ' ' : '')}${esc(c.title)}
+        <small><span class="uni-dot" style="background:${col}"></span>${esc(c.isNew ? 'New course opportunity' : c.university)}${c.credits != null ? ` · ${c.credits} cr${c.system !== 'us' && conv(c) !== c.credits ? ` (≈${conv(c)})` : ''}` : ' · credits not listed'}</small></div>
+      ${inCanvas ? `<button class="rm" type="button" aria-label="Remove">×</button>` : `<button class="add" type="button" aria-label="Add to semester">+</button>`}
+    </div>`;
+  }
+  function renderVault() {
+    const q = $('q').value.trim().toLowerCase(), u = $('fu').value, used = new Set(sems.flat());
+    const list = [];
+    vault.forEach(p => { if (u && p.university !== u) return; p.courses.forEach(c => { if (used.has(c.id)) return; if (q && !(c.title + ' ' + c.code + ' ' + p.name).toLowerCase().includes(q)) return; list.push(byId[c.id]); }); });
+    $('vlist').innerHTML = list.slice(0, 250).map(c => card(c, false)).join('') || '<span class="hint">No courses match.</span>';
+    $('vmsg').textContent = `${list.length} courses from ${new Set(list.map(c => c.university)).size} universities`;
+  }
+  function renderSems() {
+    $('sems').innerHTML = sems.map((ids, i) => {
+      const cr = ids.reduce((t, id) => t + (conv(byId[id]) || 0), 0);
+      return `<div class="sem" data-sem="${i}" style="${i === active ? 'border-color:var(--accent)' : ''}"><h3><span>Semester ${i + 1}</span><span>${Math.round(cr * 10) / 10} cr</span></h3>${ids.map(id => card(byId[id], true)).join('')}</div>`;
+    }).join('');
+    const all = sems.flat().map(id => byId[id]);
+    const total = all.reduce((t, c) => t + (conv(c) || 0), 0), unis = new Set(all.filter(c => !c.isNew).map(c => c.university));
+    const missingCr = all.filter(c => c.credits == null && !c.isNew).length;
+    $('tally').innerHTML = `<div class="stat"><b>${all.length}</b>courses</div><div class="stat"><b>${Math.round(total * 10) / 10}</b>credits (semester-credit equivalent)</div><div class="stat"><b>${unis.size}</b>universities</div>${all.some(c => c.isNew) ? `<div class="stat"><b style="color:var(--mid)">${all.filter(c => c.isNew).length}</b>new course opportunities</div>` : ''}${missingCr ? `<div class="stat" style="max-width:220px"><span class="hint">${missingCr} course${missingCr > 1 ? 's' : ''} without listed credits</span></div>` : ''}`;
+    $('check').disabled = !(all.length >= 2 && $('target').value);
+    renderVault();
+  }
+  function addTo(id, sem) { sems.forEach(s => { const i = s.indexOf(id); if (i >= 0) s.splice(i, 1); }); sems[sem].push(id); renderSems(); }
+  function remove(id) { sems.forEach(s => { const i = s.indexOf(id); if (i >= 0) s.splice(i, 1); }); renderSems(); }
+
+  document.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('.course'); if (c) e.dataTransfer.setData('text/plain', c.dataset.id); });
+  $('sems').addEventListener('dragover', e => { const s = e.target.closest('.sem'); if (s) { e.preventDefault(); s.classList.add('over'); } });
+  $('sems').addEventListener('dragleave', e => { const s = e.target.closest('.sem'); if (s) s.classList.remove('over'); });
+  $('sems').addEventListener('drop', e => { const s = e.target.closest('.sem'); if (!s) return; e.preventDefault(); s.classList.remove('over'); const id = e.dataTransfer.getData('text/plain'); if (byId[id]) addTo(id, Number(s.dataset.sem)); });
+  $('sems').addEventListener('click', e => {
+    const rm = e.target.closest('.rm'); if (rm) { remove(rm.closest('.course').dataset.id); return; }
+    const s = e.target.closest('.sem'); if (s) { active = Number(s.dataset.sem); renderSems(); }
+  });
+  document.addEventListener('click', e => { const a = e.target.closest('.add'); if (a) addTo(a.closest('.course').dataset.id, active); });
+  $('q').addEventListener('input', renderVault); $('fu').addEventListener('change', renderVault);
+  $('addSem').addEventListener('click', () => { if (sems.length < 10) { sems.push([]); active = sems.length - 1; renderSems(); } });
+  $('clear').addEventListener('click', () => { sems = [[], [], [], []]; active = 0; $('results').hidden = true; renderSems(); });
+  $('target').addEventListener('change', renderSems);
+
+  fetch('/api/vault').then(r => r.json()).then(d => {
+    if (!d.programs) throw new Error(d.error || 'Vault unavailable');
+    vault = d.programs;
+    [...new Set(vault.map(p => p.university))].forEach((u, i) => { uniColor[u] = COLORS[i % COLORS.length]; });
+    vault.forEach(p => p.courses.forEach(c => { byId[c.id] = { ...c, university: p.university, program: p.name, system: p.system, programId: p.id }; }));
+    $('fu').innerHTML += [...new Set(vault.map(p => p.university))].map(u => `<option>${esc(u)}</option>`).join('');
+    $('target').innerHTML += vault.map(p => `<option value="${esc(p.id)}">${esc(p.university)} · ${esc(p.name)}</option>`).join('');
+    renderSems();
+  }).catch(err => { $('vmsg').textContent = err.message + ' Refresh in a moment.'; });
+
+  $('check').addEventListener('click', async () => {
+    const tp = vault.find(p => p.id === $('target').value); if (!tp) return;
+    const mine = sems.flat().map(id => byId[id]).filter(c => !c.isNew);
+    $('check').disabled = true; $('check').textContent = 'Checking…';
+    try {
+      const a = { name: $('pname').value, university: 'Hybrid program', level: tp.level, system: 'us', courses: mine.map(c => ({ code: c.code, title: c.title, credits: conv(c) })) };
+      const b = { name: tp.name, university: tp.university, level: tp.level, system: tp.system, courses: tp.courses.map(c => ({ code: c.code, title: c.title, credits: c.credits, term: c.term })) };
+      const r = await fetch('/api/align/compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a, b }) });
+      const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Check failed');
+      const gaps = d.rows.filter(x => x.band === 'gap').map(x => ({ title: x.b.title, credits: x.b.credits }));
+      const s = await (await fetch('/api/vault/suggest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ gaps, targetId: tp.id, exclude: sems.flat() }) })).json();
+      last = { d, tp, suggestions: s.suggestions || [] }; show();
+    } catch (err) { $('results').hidden = false; $('results').innerHTML = `<p class="status err">${esc(err.message)}</p>`; }
+    finally { $('check').textContent = 'Check against target'; renderSems(); }
+  });
+
+  function show() {
+    const { d, tp, suggestions } = last, s = d.summary, c = s.coverage, tot = s.strong + s.partial + s.gaps || 1, a1 = s.strong / tot * 360, a2 = a1 + s.partial / tot * 360;
+    const rc = c >= 60 ? 'var(--ok)' : c >= 30 ? 'var(--mid)' : 'var(--gap)';
+    suggestions.forEach(g => g.options.forEach(o => { if (!byId[o.id]) byId[o.id] = o; }));
+    $('results').hidden = false;
+    $('results').innerHTML = `<h2>${esc($('pname').value)} <span class="hint">vs</span> ${esc(tp.university)} · ${esc(tp.name)}</h2>
+      <div class="summary"><div style="display:grid;justify-items:center;gap:8px">
+        <div class="ring" style="background:conic-gradient(var(--ok) 0 ${a1}deg, var(--mid) ${a1}deg ${a2}deg, var(--gap) ${a2}deg 360deg)"><div style="background:#0e1628;width:92px;height:92px;border-radius:50%;display:grid;place-items:center">${c}%<span>of target</span></div></div>
+        <span class="chip" style="border:1px solid ${rc};color:${rc}">${esc(s.rating)}</span>
+        <div class="legend"><span><i style="background:var(--ok)"></i>Strong ${s.strong}</span><span><i style="background:var(--mid)"></i>Partial ${s.partial}</span><span><i style="background:var(--gap)"></i>Gap ${s.gaps}</span></div></div>
+        <div><p style="margin:0 0 6px"><b>${s.gaps} gap${s.gaps === 1 ? '' : 's'} to fill.</b> Options from other departments and universities are below. Where nothing exists yet, flag it as a new course opportunity and we will help develop or source it.</p>
+        <p class="hint" style="margin:0">${s.credits.strong} of your ${s.credits.aTotal} credits sit on strong matches with the target.</p></div></div>
+      <div class="sug">${suggestions.map((g, gi) => `<div class="g"><h4>Gap: ${esc(g.gap)}${g.credits != null ? ` <span class="hint">(${g.credits} cr)</span>` : ''}</h4>
+        ${g.options.length ? `<div class="opts">${g.options.map(o => card(byId[o.id], false)).join('')}</div>` : `<div class="opts"><div class="course new"><div>No course in the vault yet<small>A new course opportunity: approve and qualify a new course, or let us source one from a partner.</small></div><button class="btn ghost" type="button" data-new="${gi}" style="width:auto;height:auto;padding:6px 10px">Flag as new</button></div></div>`}</div>`).join('') || '<p class="hint">No gaps: every target course is covered.</p>'}</div>`;
+    $('results').querySelectorAll('[data-new]').forEach(b => b.addEventListener('click', () => {
+      const g = suggestions[Number(b.dataset.new)], id = 'new:' + (++newSeq);
+      byId[id] = { id, code: '', title: g.gap, credits: g.credits, system: tp.system, university: 'New course', isNew: true };
+      addTo(id, active); b.textContent = 'Added'; b.disabled = true;
+    }));
+    $('send').hidden = false;
+  }
+
+  $('sendForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target), st = $('status');
+    const name = fd.get('name'), email = fd.get('email'), org = fd.get('organisation');
+    if (!name || !org || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email || '')) { st.textContent = 'Please add your name, organisation and a valid email.'; st.className = 'status err'; return; }
+    const lines = sems.map((ids, i) => ids.length ? `Semester ${i + 1}: ` + ids.map(id => { const c = byId[id]; return c.isNew ? `NEW: ${c.title}` : `${c.title} (${c.university})`; }).join('; ') : '').filter(Boolean);
+    const msg = [`Program builder request: ${$('pname').value}${last ? ` · target ${last.tp.university} ${last.tp.name} · ${last.d.summary.coverage}% covered` : ''}`, ...lines, fd.get('message') ? `Note: ${fd.get('message')}` : ''].filter(Boolean).join('\n');
+    const body = { name, email, organisation: org, partnerType: fd.get('partnerType'), interests: ['Curriculum alignment', 'Program mapping', 'Joint or dual degree'], message: msg.slice(0, 3000), website: fd.get('website'), source: 'Program builder' };
+    const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = 'Sending…'; st.className = 'status';
+    try { const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'failed'); e.target.reset(); st.textContent = 'Thank you. Our partnerships team will be in touch.'; st.className = 'status ok'; }
+    catch (err) { st.textContent = 'Could not send right now. Please try again.'; st.className = 'status err'; }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>

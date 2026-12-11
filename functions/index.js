@@ -621,6 +621,17 @@ app.post("/api/advisor/match", (req, res) => {
 const aligner = require("./align");
 const extractor = require("./extract");
 // Course extraction from an uploaded brochure, a link or pasted text. The file is read in memory and never stored.
+const vault = require("./vault");
+// Course vault (prototype) and gap suggestions for the program builder.
+vault.load().catch(() => {}); // warm the cache on cold start
+app.get("/api/vault", async (req, res) => {
+  try { res.set("Cache-Control", "public, max-age=600"); res.json({ programs: await vault.load() }); }
+  catch (e) { res.status(500).json({ error: "The course vault is loading. Please try again shortly." }); }
+});
+app.post("/api/vault/suggest", async (req, res) => {
+  try { res.set("Cache-Control", "no-store"); res.json({ suggestions: await vault.suggest((req.body || {}).gaps, { targetId: (req.body || {}).targetId, exclude: (req.body || {}).exclude }) }); }
+  catch (e) { res.status(500).json({ error: "Could not search the vault right now." }); }
+});
 app.post("/api/align/compare", (req, res) => {
   const out = aligner.compareLists((req.body || {}).a, (req.body || {}).b, (req.body || {}).extras);
   res.set("Cache-Control", "no-store");

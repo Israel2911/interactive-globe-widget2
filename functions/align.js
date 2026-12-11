@@ -266,4 +266,4 @@ function programList() {
   return programs().map(p => ({ id: p.id, name: p.name, university: p.university, country: p.country, level: p.level, source: p.source, checked: p.checked, modules: p.modules.filter(m => !m.national).map(m => ({ title: m.title, semester: m.semester })) }));
 }
 
-module.exports = { align, programList, compareLists, termOrder };
+module.exports = { align, programList, compareLists, termOrder, normalise, similarity };
