@@ -13,7 +13,7 @@ BASE = SITE + '/insights/'
 ORG = 'https://rajaratnams.wixsite.com/global-educare-allia#org'
 TODAY = datetime.date.today().isoformat()
 # Set to True when the insights pages should be indexed by search engines.
-PUBLIC = False
+PUBLIC = True
 YEAR = TODAY[:4]
 e = lambda s: html.escape(str(s if s is not None else ''), quote=True)
 

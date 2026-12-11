@@ -4,19 +4,17 @@
 
 ## Insights
 - [REAL Engine: Global Education Insights dashboard](https://interactive-globe-widget.web.app/insights/): international students by destination, Canada caps, UK visas, US enrolment, Europe, Asia regions, economic outlook
-- [Study to work by country](https://interactive-globe-widget.web.app/insights/#study-work): work rights during and after study for Malaysia, Thailand, Singapore, Vietnam, Indonesia, the Philippines and Canada
-- [World and policy watch](https://interactive-globe-widget.web.app/insights/#policy): recent government decisions with source and analysis
-- [Case studies](https://interactive-globe-widget.web.app/insights/#cases): one real story and labelled example scenarios
-- [Sources](https://interactive-globe-widget.web.app/insights/#sources): the official, research and news sources we draw on
-
-## Country guides (study, work rights and what to plan for)
-- [Malaysia](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/malaysia)
-- [Canada](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/canada)
-- [Singapore](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/singapore)
-- [Thailand](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/thailand)
-- [Vietnam](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/vietnam)
-- [Indonesia](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/indonesia)
-- [Philippines](https://rajaratnams.wixsite.com/global-educare-allia/country-insights/philippines)
+- [Study to work by country](https://interactive-globe-widget.web.app/insights/study-work/): work rights during and after study for Malaysia, Thailand, Singapore, Vietnam, Indonesia, the Philippines and Canada
+- [Study in Canada](https://interactive-globe-widget.web.app/insights/study-in-canada/): work rights during and after study, hiring industries and what to plan for
+- [Study in Malaysia](https://interactive-globe-widget.web.app/insights/study-in-malaysia/): work rights during and after study, hiring industries and what to plan for
+- [Study in Singapore](https://interactive-globe-widget.web.app/insights/study-in-singapore/): work rights during and after study, hiring industries and what to plan for
+- [Study in Thailand](https://interactive-globe-widget.web.app/insights/study-in-thailand/): work rights during and after study, hiring industries and what to plan for
+- [Study in Vietnam](https://interactive-globe-widget.web.app/insights/study-in-vietnam/): work rights during and after study, hiring industries and what to plan for
+- [Study in Indonesia](https://interactive-globe-widget.web.app/insights/study-in-indonesia/): work rights during and after study, hiring industries and what to plan for
+- [Study in the Philippines](https://interactive-globe-widget.web.app/insights/study-in-philippines/): work rights during and after study, hiring industries and what to plan for
+- [World and policy watch](https://interactive-globe-widget.web.app/insights/policy/): recent government decisions with source and analysis
+- [Case studies](https://interactive-globe-widget.web.app/insights/cases/): one real story and labelled example scenarios
+- [Sources](https://interactive-globe-widget.web.app/insights/sources/): the official, research and news sources we draw on
 
 ## Data (JSON)
 - [Visa living-cost amounts and UK, Germany, US work rules](https://interactive-globe-widget.web.app/insights/data/guided.json)
