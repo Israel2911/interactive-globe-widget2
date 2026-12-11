@@ -5,7 +5,7 @@
 const { programs } = require("./curricula");
 
 // Words that carry no subject meaning in course titles.
-const STOP = new Set("a an and the of to in for with on at by intro introduction introductory fundamental fundamentals principles principle basic basics foundation foundations essentials theory theories practice practices skills skill course module unit subject i ii iii iv 1 2 3 4 5 6 hons part level advanced applied general".split(" "));
+const STOP = new Set("a an and the of to in for with on at by intro introduction introductory fundamental fundamentals principles principle basic basics foundation foundations essentials theory theories practice practices skills skill course module unit subject i ii iii iv 1 2 3 4 5 6 hons part level advanced applied general business".split(" "));
 
 // Synonym groups: every word in a group maps to the group's key.
 const GROUPS = {
@@ -120,7 +120,7 @@ function align(programId, coursesInput) {
   const rows = mods.map((m, mi) => {
     const p = best[mi];
     const band = !p ? "gap" : p.s >= 0.6 ? "strong" : "partial";
-    return { module: m.title, semester: m.semester, band, score: p ? Math.round(p.s * 100) : 0, matchedCourse: p ? courses[p.ci].raw : null };
+    return { module: m.title, semester: m.semester, band, score: p ? Math.round(p.s * 100) : 0, matchedCourse: p ? courses[p.ci].raw : null, matchedCredits: p ? courses[p.ci].credits : null };
   });
   const strong = rows.filter(r => r.band === "strong").length;
   const partial = rows.filter(r => r.band === "partial").length;
@@ -133,7 +133,17 @@ function align(programId, coursesInput) {
 
   return {
     program: { id: prog.id, name: prog.name, university: prog.university, country: prog.country, source: prog.source, checked: prog.checked, modulesCompared: mods.length },
-    summary: { coverage, strong, partial, gaps: rows.length - strong - partial, possibleAdvancedStandingSemesters: advancedSemesters },
+    summary: { coverage, strong, partial, gaps: rows.length - strong - partial, possibleAdvancedStandingSemesters: advancedSemesters,
+      credits: (() => {
+        const sum = (list) => list.reduce((s, x) => s + (x || 0), 0);
+        const known = courses.filter(c => c.credits != null);
+        return {
+          submitted: sum(known.map(c => c.credits)),
+          coursesWithCredits: known.length,
+          strong: sum(rows.filter(r => r.band === "strong").map(r => r.matchedCredits)),
+          partial: sum(rows.filter(r => r.band === "partial").map(r => r.matchedCredits)),
+        };
+      })() },
     rows,
     unmatchedCourses: courses.filter((c, ci) => !usedC.has(ci)).map(c => c.raw),
     note: "Indicative only. The receiving university assesses credit transfer from full syllabi, learning outcomes and grades. Malaysian national compulsory subjects (MPU) are excluded from the comparison.",

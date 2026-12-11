@@ -61,7 +61,7 @@ app.use((req, res, next) => {
 });
 
 // === MIDDLEWARE SETUP ===
-app.use(express.json());
+app.use(express.json({ limit: "16mb" }));
 app.use(cookieParser());
 
 // === SESSION SETUP ===
@@ -619,6 +619,17 @@ app.post("/api/advisor/match", (req, res) => {
 
 // Curriculum alignment tool (matching runs here, server-side). Nothing submitted is stored.
 const aligner = require("./align");
+const extractor = require("./extract");
+// Course extraction from an uploaded brochure, a link or pasted text. The file is read in memory and never stored.
+app.post("/api/align/extract", async (req, res) => {
+  try {
+    const out = await extractor.extract(req.body || {});
+    res.set("Cache-Control", "no-store");
+    res.json(out);
+  } catch (e) {
+    res.status(400).json({ error: e && e.message ? String(e.message).slice(0, 200) : "Couldn't read that file." });
+  }
+});
 app.get("/api/align/programs", (req, res) => { res.set("Cache-Control", "public, max-age=600"); res.json({ programs: aligner.programList() }); });
 app.post("/api/align", (req, res) => {
   res.set("Cache-Control", "no-store");
