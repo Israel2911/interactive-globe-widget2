@@ -31,6 +31,8 @@ jobs:
 
       - name: Prerender Insights text summary and structured data
         run: python3 tools/prerender_insights.py
+      - name: Build research articles
+        run: python3 tools/build_research.py
       - name: Build per-tab and per-country insight pages
         run: python3 tools/build_insight_pages.py
 

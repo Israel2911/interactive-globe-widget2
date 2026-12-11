@@ -49,6 +49,8 @@ TABS = {
                 'Sector outlooks and hiring signals to guide course choices for international students.'),
     'insights': ('Insights and analysis on global education',
                  'Analysis from the Global Educare Alliance REAL Engine on student mobility, partnerships and skills.'),
+    'research': ('Research articles on global education models',
+                 'Global Educare Alliance research on micro-campuses, multidisciplinary Super Labs and cross-border curriculum.'),
     'sources': ('Sources behind the REAL Engine insights',
                 'Every official and published source used across the REAL Engine insights, with links.'),
 }
@@ -123,6 +125,12 @@ def main():
         art = {"@type": "Article", "headline": title, "description": desc, "dateModified": TODAY,
                "author": {"@id": ORG}, "publisher": {"@id": ORG}, "mainEntityOfPage": BASE + s + '/'}
         urls.append(page(template, s, 'study-work', title, desc, [faq, art], top))
+
+    try:
+        for a in json.load(open(os.path.join(ROOT, 'research', 'articles.json'))):
+            urls.append(BASE + 'research/' + a['slug'] + '/')
+    except FileNotFoundError:
+        pass
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
           f'  <url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq></url>']

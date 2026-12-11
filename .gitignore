@@ -1,3 +1,4 @@
 functions/.env
 functions/knowledge/
 public/insights/*/index.html
+public/insights/research/
