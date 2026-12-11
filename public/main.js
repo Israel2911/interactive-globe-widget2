@@ -1726,7 +1726,8 @@ function showNotification(message, isSuccess = true) {
 window.addEventListener('message', (event) => {
 if (event.data && event.data.type === 'SSO_TOKEN' && event.data.token) {
   window.ssoToken = event.data.token;
-  { const pb = document.getElementById('plannerButton'); if (pb) pb.textContent = '🔓 Student Planner'; }
+  window.plannerAccess = event.data.planner === true;
+  { const pb = document.getElementById('plannerButton'); if (pb) pb.textContent = window.plannerAccess ? '🔓 Student Planner' : '🔒 Student Planner'; }
   fetchAuthStatus(); // <-- This updates authStatus, triggers unlock and updates UI!
   return;
 }
@@ -2369,9 +2370,10 @@ setTimeout(async () => {
   const WIX_PLANNER = 'https://rajaratnams.wixsite.com/global-educare-allia/global-student-enrollment-portal?planner=1';
   btn.addEventListener('click', () => {
     if (window.parent === window) { window.open(WIX_PLANNER, '_blank', 'noopener'); return; }
-    const label = window.ssoToken ? '🔓 Student Planner' : '🔒 Student Planner';
-    btn.textContent = window.ssoToken ? '⏳ Opening planner…' : '🔒 Sign in to unlock';
+    const label = window.plannerAccess ? '🔓 Student Planner' : '🔒 Student Planner';
+    btn.textContent = window.plannerAccess ? '⏳ Opening planner…' : window.ssoToken ? '🔒 Testers only for now' : '🔒 Sign in to unlock';
     clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = label; }, 4000);
+    if (window.ssoToken && !window.plannerAccess) return; // signed in but not a tester: stay put
     // The Wix embed only relays NAVIGATE; the page code turns this path into the planner hand-off.
     try { window.parent.postMessage({ type: 'NAVIGATE', path: '/global-student-enrollment-portal?planner=1' }, '*'); } catch (e) {}
   });
