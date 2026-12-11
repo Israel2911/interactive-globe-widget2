@@ -65,6 +65,10 @@
   .drop .row { margin:0; }
   .found { font-size:13px; color:var(--muted, #9aa7bd); }
   .found b { color:var(--text); }
+  .by { display:inline-block; min-width:20px; text-align:center; border-radius:6px; padding:0 6px; font-size:12px; font-weight:700; }
+  .by.A { background:rgba(124,92,255,.25); color:#c7b8ff; } .by.C { background:rgba(94,231,255,.18); color:var(--cyan); } .by.D { background:rgba(255,184,77,.18); color:var(--mid); }
+  .contrib { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; font-size:13px; }
+  .contrib span { background:#0e1628; border:1px solid var(--line); border-radius:10px; padding:6px 10px; }
   .cr { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:12px 0 0; }
   .cr div { background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:13px; }
   .cr b { display:block; font-size:20px; }
@@ -114,6 +118,11 @@
     </section>
   </div>
 
+  <div class="sides" id="extraSides" style="margin-top:0"></div>
+  <div class="row" style="margin:0 0 16px">
+    <button class="btn ghost" id="addSide" type="button">+ Add another university or department</button>
+    <span class="hint">Add a third partner, or another department's brochure from the same university, to fill A's gaps together.</span>
+  </div>
   <div class="row" style="margin:0 0 16px"><button class="btn" id="go" disabled>Compare A with B</button><span class="hint" id="goHint">Choose a program on both sides.</span></div>
 
   <section class="card" id="results" hidden></section>
@@ -145,6 +154,7 @@
   const SYSTEMS = [['us', 'Semester credits (Canada, US, Thailand, Philippines)'], ['mqa', 'Malaysian credits (MQA)'], ['ects', 'ECTS (Europe)'], ['cats', 'UK credits (CATS)']];
   const LEVELS = ['Undergraduate', 'Postgraduate', 'Diploma / certificate'];
   const state = { A: { programs: [], sel: null, university: '' }, B: { programs: [], sel: null, university: '' } };
+  const extras = [];
   let tess = null;
   const loadTess = () => tess || (tess = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; sc.onload = () => res(window.Tesseract); sc.onerror = rej; document.head.appendChild(sc); }));
   const toB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
@@ -218,6 +228,15 @@
     $('ta' + K).addEventListener('input', ready);
   }
   build('A'); build('B');
+  $('addSide').addEventListener('click', () => {
+    if (extras.length >= 2) return;
+    const K = extras.length ? 'D' : 'C'; extras.push(K);
+    state[K] = { programs: [], sel: null, university: '' };
+    $('extraSides').insertAdjacentHTML('beforeend', `<section class="card side" id="side${K}"><h2><span class="step" style="background:${K === 'C' ? '#0e7490' : '#b45309'}">${K}</span>Partner ${K}<small>Another university, or another department at A or B, that could fill gaps</small></h2></section>`);
+    build(K);
+    if (extras.length >= 2) $('addSide').hidden = true;
+    $('side' + K).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
   function ready() { const ok = ['A', 'B'].every(K => $('ed' + K) && !$('ed' + K).hidden && fromLines($('ta' + K).value).filter(c => c.title).length >= 2); $('go').disabled = !ok; $('goHint').textContent = ok ? '' : 'Choose a program on both sides.'; }
 
   let last = null;
@@ -225,7 +244,8 @@
   $('go').addEventListener('click', async () => {
     $('go').disabled = true; $('go').textContent = 'Comparing…';
     try {
-      const r = await fetch('/api/align/compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: side('A'), b: side('B') }) });
+      const ex = extras.filter(K => state[K].sel != null).map(side).filter(x => x.courses.some(c => c.title));
+      const r = await fetch('/api/align/compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: side('A'), b: side('B'), extras: ex }) });
       const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Comparison failed.');
       last = d; show(d);
     } catch (err) { $('results').hidden = false; $('results').innerHTML = `<p class="status err">${esc(err.message)}</p>`; }
@@ -248,16 +268,17 @@
         <div>
           <div class="verdict"><b>Suggested pathway</b><br>${esc(s.pathway)}${s.termsCovered ? ` <span class="hint">(${s.termsCovered} of B's opening semester${s.termsCovered > 1 ? 's' : ''} covered)</span>` : ''}</div>
           ${cr.aTotal ? `<div class="crbar"><span style="width:${w(cr.strong)}%;background:var(--ok)"></span><span style="width:${w(cr.partial)}%;background:var(--mid)"></span><span style="width:${Math.max(0, 100 - w(cr.strong) - w(cr.partial))}%;background:rgba(255,255,255,.18)"></span></div>
-          <div class="legend" style="justify-content:flex-start;margin-top:6px"><span><i style="background:var(--ok)"></i>${cr.strong} of A's ${cr.aTotal} credits on strong matches</span><span><i style="background:var(--mid)"></i>${cr.partial} to review</span></div>
+          <div class="legend" style="justify-content:flex-start;margin-top:6px"><span><i style="background:var(--ok)"></i>${cr.strong} of ${d.partners && d.partners.length ? 'the partners\u2019' : 'A\u2019s'} ${cr.aTotal} credits on strong matches</span><span><i style="background:var(--mid)"></i>${cr.partial} to review</span></div>
           ${cr.converted ? '<p class="hint" style="margin:4px 0 0">Credits converted to semester-credit equivalents (approximate).</p>' : ''}` : ''}
         </div>
       </div>
-      <table class="twocol" style="margin-top:14px"><thead><tr><th>B: receiving course</th><th>Cr</th><th>A: matching course</th><th>Cr</th><th>Match</th></tr></thead><tbody>
+      ${d.partners && d.partners.length ? `<div class="contrib"><span><span class="by A">A</span> alone: ${d.aOnly.coverage}% of B</span>${d.partners.map(pt => `<span><span class="by ${pt.key}">${pt.key}</span> ${esc(pt.crossDepartment ? 'Another department · ' : '')}${esc(pt.university || pt.name || '')}: fills ${pt.strong} strong${pt.partial ? ` + ${pt.partial} partial` : ''}</span>`).join('')}<span>Together: <b>${c}%</b></span></div>` : ''}
+      <table class="twocol" style="margin-top:14px"><thead><tr><th>B: receiving course</th><th>Cr</th><th>Matching course</th><th>Cr</th><th>From</th><th>Match</th></tr></thead><tbody>
       ${d.rows.map(r => `<tr><td>${esc(r.b.code)} ${esc(r.b.title)}${r.b.term ? `<span class="term">${esc(r.b.term)}</span>` : ''}</td><td>${r.b.credits ?? ''}</td>
-        <td>${r.a ? `${esc(r.a.code)} ${esc(r.a.title)}` : '<span class="hint">—</span>'}</td><td>${r.a && r.a.credits != null ? r.a.credits : ''}</td>
+        <td>${r.a ? `${esc(r.a.code)} ${esc(r.a.title)}` : '<span class="hint">—</span>'}</td><td>${r.a && r.a.credits != null ? r.a.credits : ''}</td><td>${r.by ? `<span class="by ${r.by}">${r.by}</span>` : ''}</td>
         <td><span class="chip ${r.band}">${r.band === 'gap' ? 'Gap' : (r.band === 'strong' ? 'Strong' : 'Partial') + ' · ' + r.score}</span></td></tr>`).join('')}
       </tbody></table>
-      ${d.unmatched.length ? `<p class="note"><b>A's courses with no equivalent at B:</b> ${d.unmatched.map(u => esc(`${u.code} ${u.title}`)).join(' · ')}</p>` : ''}
+      ${d.unmatched.length ? `<p class="note"><b>A's courses with no equivalent at B (also available to offer B):</b> ${d.unmatched.map(u => esc(`${u.code} ${u.title}`)).join(' · ')}</p>` : ''}
       <p class="note">${esc(d.note)}</p>`;
     $('send').hidden = false;
     $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -270,7 +291,7 @@
     if (!name || !org || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email || '')) { st.textContent = 'Please add your name, organisation and a valid email.'; st.className = 'status err'; return; }
     if (!last) return;
     const s = last.summary, nm = x => [x.university, x.name].filter(Boolean).join(' · ');
-    const msg = [`Facilitation request · fit finder: ${nm(last.a)} → ${nm(last.b)}`, `${s.rating}: ${s.coverage}% of B covered · ${s.strong} strong · ${s.partial} partial · ${s.gaps} gaps`, `Pathway: ${s.pathway}`, fd.get('message') ? `Note: ${fd.get('message')}` : ''].filter(Boolean).join('\n');
+    const msg = [`Facilitation request · fit finder: ${nm(last.a)} → ${nm(last.b)}${last.partners && last.partners.length ? ` with ${last.partners.map(p => `${p.key}: ${[p.university, p.name].filter(Boolean).join(' · ')}`).join('; ')}` : ''}`, `${s.rating}: ${s.coverage}% of B covered · ${s.strong} strong · ${s.partial} partial · ${s.gaps} gaps`, `Pathway: ${s.pathway}`, fd.get('message') ? `Note: ${fd.get('message')}` : ''].filter(Boolean).join('\n');
     const body = { name, email, organisation: org, partnerType: fd.get('partnerType'), interests: ['Curriculum alignment', 'Articulation agreement', 'Credit transfer / pathways'], message: msg.slice(0, 3000), website: fd.get('website'), source: 'Curriculum fit finder' };
     const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = 'Sending…'; st.className = 'status';
     try {

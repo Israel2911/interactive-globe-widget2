@@ -167,7 +167,7 @@ function termOrder(term) {
   return se || null;
 }
 
-function compareLists(a, b) {
+function compareLists(a, b, extras) {
   const clean = (side) => ({
     name: String(side.name || "").slice(0, 120), university: String(side.university || "").slice(0, 120),
     level: side.level || null, system: CREDIT_FACTOR[side.system] != null ? side.system : "us",
@@ -177,6 +177,7 @@ function compareLists(a, b) {
     })).filter(c => c.title.length > 2),
   });
   const A = clean(a || {}), B = clean(b || {});
+  const X = (Array.isArray(extras) ? extras : []).slice(0, 4).map(clean).filter(x => x.courses.length);
   if (A.courses.length < 2 || B.courses.length < 2) return { error: "Each side needs at least two courses with names." };
   const conv = (cr, sys) => (cr == null || isNaN(cr) ? null : Math.round(cr * CREDIT_FACTOR[sys] * 10) / 10);
   const as = A.courses.map(c => ({ ...c, us: conv(c.credits, A.system), set: normalise(c.title) }));
@@ -191,14 +192,33 @@ function compareLists(a, b) {
   const rows = bs.map((m, mi) => {
     const p = best[mi], c = p ? as[p.ci] : null;
     return { b: { code: m.code, title: m.title, credits: m.credits, us: m.us, term: m.term, order: m.order },
-      a: c ? { code: c.code, title: c.title, credits: c.credits, us: c.us } : null,
+      a: c ? { code: c.code, title: c.title, credits: c.credits, us: c.us } : null, by: c ? "A" : null,
       band: !p ? "gap" : p.s >= 0.6 ? "strong" : "partial", score: p ? Math.round(p.s * 100) : 0 };
   });
+  const aOnly = { strong: rows.filter(r => r.band === "strong").length, partial: rows.filter(r => r.band === "partial").length };
+  aOnly.coverage = Math.round(((aOnly.strong + 0.5 * aOnly.partial) / rows.length) * 100);
+
+  // Additional partners (another university, or another department of the same university) fill what A leaves open.
+  // A gap, or a partial match that a partner matches more strongly, goes to that partner.
+  const partners = X.map((x, xi) => ({ key: String.fromCharCode(67 + xi), x, list: x.courses.map(c => ({ ...c, us: conv(c.credits, x.system), set: normalise(c.title) })), used: new Set() }));
+  if (partners.length) {
+    const cand = [];
+    rows.forEach((r, mi) => { if (r.band === "strong") return; partners.forEach(pt => pt.list.forEach((c, ci) => { const sc = similarity(bs[mi].set, c.set); if (sc >= 0.3 && sc > (r.score / 100) + 0.05) cand.push({ mi, pt, ci, sc }); })); });
+    cand.sort((x, y) => y.sc - x.sc);
+    const done = new Set();
+    for (const k of cand) {
+      if (done.has(k.mi) || k.pt.used.has(k.ci)) continue;
+      done.add(k.mi); k.pt.used.add(k.ci);
+      const c = k.pt.list[k.ci], r = rows[k.mi];
+      r.a = { code: c.code, title: c.title, credits: c.credits, us: c.us }; r.by = k.pt.key;
+      r.band = k.sc >= 0.6 ? "strong" : "partial"; r.score = Math.round(k.sc * 100);
+    }
+  }
   const strong = rows.filter(r => r.band === "strong").length, partial = rows.filter(r => r.band === "partial").length;
   const coverage = Math.round(((strong + 0.5 * partial) / rows.length) * 100);
   const sum = (l) => Math.round(l.reduce((t, x) => t + (x || 0), 0) * 10) / 10;
   const credits = {
-    aTotal: sum(as.map(c => c.us)), bTotal: sum(bs.map(c => c.us)),
+    aTotal: sum(as.map(c => c.us).concat(...partners.map(pt => pt.list.map(c => c.us)))), bTotal: sum(bs.map(c => c.us)),
     strong: sum(rows.filter(r => r.band === "strong").map(r => r.a.us)),
     partial: sum(rows.filter(r => r.band === "partial").map(r => r.a.us)),
     bCoveredStrong: sum(rows.filter(r => r.band === "strong").map(r => r.b.us)),
@@ -213,13 +233,25 @@ function compareLists(a, b) {
 
   const la = LEVEL_RANK[A.level] || null, lb = LEVEL_RANK[B.level] || null;
   let pathway;
-  if (la === 1 && lb === 2) pathway = termsCovered >= 2 ? `Diploma to degree: advanced standing of about ${Math.floor(termsCovered / 2)} year${termsCovered >= 4 ? "s" : ""} looks possible.` : coverage >= 25 ? "Diploma to degree: some credit transfer is likely; full-year advanced standing needs more first-year coverage." : "Diploma to degree: limited overlap; a bridging or foundation route may suit better.";
-  else if (la === 2 && lb === 3) pathway = coverage >= 40 ? "Degree to postgraduate: strong foundation for entry; check specific prerequisites." : "Degree to postgraduate: entry may need bridging courses in the gap areas.";
-  else if (la && lb && la === lb) pathway = termsCovered >= 4 ? "Same level: a 2+2 articulation looks viable." : coverage >= 50 ? "Same level: strong overlap; a dual degree, 2+2 or semester exchange is worth exploring." : coverage >= 25 ? "Same level: partial overlap; a semester exchange or credit-bearing short program fits best." : "Same level: limited overlap; consider short programs or curriculum co-design.";
+  const cv = partners.length ? aOnly.coverage : coverage; // the A-to-B verdict describes A alone
+  if (la === 1 && lb === 2) pathway = termsCovered >= 2 ? `Diploma to degree: advanced standing of about ${Math.floor(termsCovered / 2)} year${termsCovered >= 4 ? "s" : ""} looks possible.` : cv >= 25 ? "Diploma to degree: some credit transfer is likely; full-year advanced standing needs more first-year coverage." : "Diploma to degree: limited overlap; a bridging or foundation route may suit better.";
+  else if (la === 2 && lb === 3) pathway = cv >= 40 ? "Degree to postgraduate: strong foundation for entry; check specific prerequisites." : "Degree to postgraduate: entry may need bridging courses in the gap areas.";
+  else if (la && lb && la === lb) pathway = termsCovered >= 4 ? "Same level: a 2+2 articulation looks viable." : cv >= 50 ? "Same level: strong overlap; a dual degree, 2+2 or semester exchange is worth exploring." : cv >= 25 ? "Same level: partial overlap; a semester exchange or credit-bearing short program fits best." : "Same level: limited overlap; consider short programs or curriculum co-design.";
   else if (la && lb && la > lb) pathway = "A is at a higher level than B: not a progression route. Useful for co-teaching, shared modules or staff exchange.";
-  else pathway = coverage >= 50 ? "Strong overlap between the two programs." : coverage >= 25 ? "Partial overlap between the two programs." : "Limited overlap between the two programs.";
+  else pathway = cv >= 50 ? "Strong overlap between the two programs." : cv >= 25 ? "Partial overlap between the two programs." : "Limited overlap between the two programs.";
 
+  const contributions = partners.map(pt => {
+    const mine = rows.filter(r => r.by === pt.key);
+    const sameUni = pt.x.university && [A.university, B.university].some(u => u && u.toLowerCase() === pt.x.university.toLowerCase());
+    return { key: pt.key, name: pt.x.name, university: pt.x.university, level: pt.x.level, strong: mine.filter(r => r.band === "strong").length, partial: mine.filter(r => r.band === "partial").length, crossDepartment: !!sameUni };
+  });
+  const added = contributions.reduce((t, c) => t + c.strong + c.partial, 0);
+  if (added) {
+    const names = contributions.filter(c => c.strong + c.partial).map(c => c.crossDepartment ? `another department at ${c.university}` : (c.university || "the added partner")).join(" and ");
+    pathway += ` Together with ${names}, coverage rises from ${aOnly.coverage}% to ${coverage}%: ${contributions.some(c => c.crossDepartment && c.strong + c.partial) && contributions.some(c => !c.crossDepartment && c.strong + c.partial) ? "a cross-department and tripartite arrangement" : contributions.some(c => c.crossDepartment && c.strong + c.partial) ? "a cross-department arrangement" : "a tripartite agreement"} could close ${added} gap${added > 1 ? "s" : ""}.`;
+  }
   return {
+    partners: contributions, aOnly,
     a: { name: A.name, university: A.university, level: A.level, system: A.system, courses: A.courses.length },
     b: { name: B.name, university: B.university, level: B.level, system: B.system, courses: B.courses.length },
     summary: { coverage, strong, partial, gaps: rows.length - strong - partial, termsCovered, credits,
