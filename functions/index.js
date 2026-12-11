@@ -227,8 +227,6 @@ const ukContent = [
 ];
 
 const usaContent = [
-  { university: "John Cabot University", logo: "https://static.wixstatic.com/media/d77f36_4711ccd9b626480b929186e41e64ee28~mv2.png", programName: "Degree\nPrograms", programLink: "https://www.jcu.edu/program-finder", applyLink: "https://www.globaleducarealliance.com/6?partner=JohnCabotUniversity" },
-  { university: "John Cabot University", logo: "https://static.wixstatic.com/media/d77f36_4711ccd9b626480b929186e41e64ee28~mv2.png", programName: "Study Abroad", programLink: "https://www.jcu.edu/academics/global-experiences", applyLink: "https://www.globaleducarealliance.com/6?partner=JohnCabotUniversity" },
   { university: "St. Mary's University", logo: "https://static.wixstatic.com/media/d77f36_8fda624fd9634997a589119b22051ac8~mv2.png", programName: "STEM\nPrograms", programLink: "https://www.stmarytx.edu/academics/programs/computer-science/", applyLink: "https://www.globaleducarealliance.com/6?partner=StMarysUniversity" },
   { university: "St. Mary's University", logo: "https://static.wixstatic.com/media/d77f36_8fda624fd9634997a589119b22051ac8~mv2.png", programName: "Int'l Services", programLink: "https://www.stmarytx.edu/campuslife/international/", applyLink: "https://www.globaleducarealliance.com/6?partner=StMarysUniversity" },
   { university: "California Baptist University", logo: "https://static.wixstatic.com/shapes/d77f36_efa51305eeef47e2b02a13e35d17e251.svg", programName: "STEM\nDegrees", programLink: "https://calbaptist.edu/admissions-aid/international/stem", applyLink: "https://www.globaleducarealliance.com/6?partner=CaliforniaBaptistUniversity" },
@@ -237,7 +235,7 @@ const usaContent = [
   { university: "LeTourneau University", logo: "https://static.wixstatic.com/media/d77f36_2f89b58cab8349eabfafae4ee16e68a2~mv2.png", programName: "Engineering", programLink: "https://www.letu.edu/academics/engineering/index.html", applyLink: "https://www.globaleducarealliance.com/6?partner=LeTourneauUniversity" },
   { university: "Trinity International University (TIU Global)", logo: "https://static.wixstatic.com/media/d77f36_877a03b93d3a4789bfefa6868dd2af60~mv2.png", programName: "Online\nDegrees", programLink: "https://catalog.tiu.edu/university/programs/", applyLink: "https://www.globaleducarealliance.com/6?partner=TIUGlobal" },
   { university: "Trinity International University (TIU Global)", logo: "https://static.wixstatic.com/media/d77f36_877a03b93d3a4789bfefa6868dd2af60~mv2.png", programName: "MA in\nLeadership", programLink: "https://catalog.tiu.edu/university/programs/", applyLink: "https://www.globaleducarealliance.com/6?partner=TIUGlobal" },
-  null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
+  null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
 ];
 
 const indiaContent = [
