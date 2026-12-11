@@ -633,12 +633,22 @@ app.post("/api/vault/suggest", async (req, res) => {
   catch (e) { res.status(500).json({ error: "Could not search the vault right now." }); }
 });
 const planner = require("./student");
+// Planner endpoints need a Wix-issued token with scope "planner" (admins only while in testing).
+function requirePlanner(req, res, next) {
+  const h = req.headers.authorization || "";
+  if (!h.startsWith("Bearer ")) return res.status(401).json({ error: "Please sign in to use the planner." });
+  try {
+    const d = jwt.verify(h.slice(7), JWT_SECRET);
+    if (d.scope !== "planner") return res.status(403).json({ error: "The planner is not open to this account yet." });
+    return next();
+  } catch (e) { return res.status(401).json({ error: "Your sign-in has expired. Please open the planner again from the site." }); }
+}
 // Student planner (test only): program rules and fee data for one program.
-app.get("/api/planner/plan/:id", async (req, res) => {
+app.get("/api/planner/plan/:id", requirePlanner, async (req, res) => {
   try { res.set("Cache-Control", "no-store"); res.set("X-Robots-Tag", "noindex"); const p = await planner.plan(String(req.params.id)); if (!p) return res.status(404).json({ error: "Program not available in the planner yet." }); res.json(p); }
   catch (e) { res.status(500).json({ error: "The planner is loading. Please try again shortly." }); }
 });
-app.post("/api/planner/quote/:id", (req, res) => {
+app.post("/api/planner/quote/:id", requirePlanner, (req, res) => {
   res.set("Cache-Control", "no-store"); res.set("X-Robots-Tag", "noindex");
   const q = planner.quote(String(req.params.id), req.body || {});
   if (!q) return res.status(404).json({ error: "Program not available in the planner yet." });

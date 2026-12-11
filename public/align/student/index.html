@@ -203,6 +203,11 @@
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
   const money = n => (P ? P.currency + ' ' : '') + Math.round(n).toLocaleString('en-CA');
   let P = null, byId = {}, sems = [], elSeq = 0, partnerList = [];
+  const SIGNIN = 'https://rajaratnams.wixsite.com/global-educare-allia/global-student-enrollment-portal?planner=1';
+  let TOKEN = '';
+  { const m = location.hash.match(/[#&]t=([\w.-]+)/); if (m) { TOKEN = m[1]; try { sessionStorage.setItem('gea-planner-t', TOKEN); } catch (e) {} history.replaceState(null, '', location.pathname + location.search); } else { try { TOKEN = sessionStorage.getItem('gea-planner-t') || ''; } catch (e) {} } }
+  const AUTH = () => ({ 'Authorization': 'Bearer ' + TOKEN });
+  function locked(msg) { document.querySelector('.bgrid').hidden = true; $('tally').innerHTML = ''; const c = $('money'); document.querySelector('.wrap').insertAdjacentHTML('beforeend', `<section class="card"><h2>Sign in to plan your degree</h2><p>${esc(msg)}</p><a class="btn" href="${SIGNIN}" style="display:inline-block;text-decoration:none;width:auto">Sign in</a></section>`); }
 
   function lvl(c) { const m = String(c.code).match(/(\d)\d\d/); return m ? Number(m[1]) : 1; }
   function initialPlan() {
@@ -223,7 +228,7 @@
     qTimer = setTimeout(async () => {
       const seq = ++qSeq;
       try {
-        const r = await fetch('/api/planner/quote/' + P.id, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ studentType: $('stype').value, scholarship: Number($('schol').value) || 0, sems: sems.map(ids => ids.map(credits)) }) });
+        const r = await fetch('/api/planner/quote/' + P.id, { method: 'POST', headers: { 'Content-Type': 'application/json', ...AUTH() }, body: JSON.stringify({ studentType: $('stype').value, scholarship: Number($('schol').value) || 0, sems: sems.map(ids => ids.map(credits)) }) });
         const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Could not price the plan');
         if (seq === qSeq) { Q = d; drawSems(); renderMoney(); }
       } catch (e) { $('money').innerHTML = `<p class="status err">${esc(e.message)}</p>`; }
@@ -287,7 +292,8 @@
   $('addSem').addEventListener('click', () => { if (sems.length < 16) { sems.push([]); render(); } });
   $('reset').addEventListener('click', () => { Object.keys(byId).filter(k => k.startsWith('el:') && k !== 'el:tpl').forEach(k => delete byId[k]); initialPlan(); render(); });
 
-  fetch('/api/planner/plan/' + $('prog').value).then(r => r.json()).then(d => {
+  if (!TOKEN) { locked('The planner opens for signed-in members of Global Educare Alliance.'); return; }
+  fetch('/api/planner/plan/' + $('prog').value, { headers: AUTH() }).then(async r => { const d = await r.json(); if (r.status === 401 || r.status === 403) { try { sessionStorage.removeItem('gea-planner-t'); } catch (e) {} locked(d.error); throw null; } return d; }).then(d => {
     if (!d.required) throw new Error(d.error || 'Planner unavailable');
     P = d;
     document.querySelectorAll('.cur').forEach(n => n.textContent = P.currency);
@@ -299,7 +305,7 @@
     else initialPlan();
     $('src').innerHTML = `Fees: ${esc(P.university)}, effective ${esc(P.effective)} (<a href="${esc(P.source)}" style="color:#9fb4ff" target="_blank" rel="noopener">source</a>). Degree total of ${P.degreeCredits} credits is a test assumption. The university confirms final fees, payment terms and credit transfer.`;
     render();
-  }).catch(err => { $('money').innerHTML = `<p class="status err">${esc(err.message)} Refresh in a moment.</p>`; });
+  }).catch(err => { if (err) $('money').innerHTML = `<p class="status err">${esc(err.message)} Refresh in a moment.</p>`; });
 
   $('sendForm').addEventListener('submit', async e => {
     e.preventDefault();
