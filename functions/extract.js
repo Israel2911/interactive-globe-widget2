@@ -77,6 +77,11 @@ function parseLine(line) {
   }
   const tail = rest.match(TAIL_CREDITS);
   if (tail && tail.index > 2) { if (credits == null) credits = Number(tail[1]); rest = rest.slice(0, tail.index); }
+  else if (credits == null) {
+    // "Introduction to New Ventures 3 of the prerequisites (if any)": credits, then unrelated text.
+    const mid = rest.match(/^(.*?[A-Za-z)])\s+(\d(?:\.\d)?)(?:\s*\(\s*\d+\s*-\s*\d+\s*-\s*\d+\s*\))?(?=\s+(?:[a-z(]|\d|-)|\s*$)/);
+    if (mid) { credits = Number(mid[2]); rest = mid[1]; }
+  }
   const title = clean(rest.replace(/\([A-Z .&]{3,}\)\s*$/, "").replace(/[\s,;:.-]+$/, "")); // drop "(INTER BUS LAW)" abbreviations
   if (!titleOk(title)) return null;
   if (credits != null && (credits <= 0 || credits > 12)) credits = null;
@@ -84,7 +89,12 @@ function parseLine(line) {
 }
 
 function parseCourseText(text) {
-  const raw = clean(String(text || "").slice(0, 400000).replace(/\r/g, ""));
+  const raw = clean(String(text || "").slice(0, 400000).replace(/\r/g, "")
+    .replace(/-{4,}|_{6,}|={4,}/g, "\n") // ruled lines in printed study plans
+    // A course code glued to the previous word or number ("completionMGT 3922", "3FIN 2700") starts a new line.
+    .replace(/(?<=[a-z0-9)])(?=[A-Z]{2,5} ?\d{3,4}[A-Z]? [A-Z][a-z])/g, "\n")
+    // So does a code in mid-line that is followed by a title.
+    .replace(/ (?=[A-Z]{2,5} ?\d{3,4}[A-Z]? (?:[A-Z][a-z]|&))/g, "\n"));
   const lines = raw.split(/\n+/).map(clean).filter(Boolean);
   const courses = [];
   const seen = new Set();
