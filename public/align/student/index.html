@@ -207,7 +207,7 @@
   let TOKEN = '';
   { const m = location.hash.match(/[#&]t=([\w.-]+)/); if (m) { TOKEN = m[1]; try { sessionStorage.setItem('gea-planner-t', TOKEN); } catch (e) {} history.replaceState(null, '', location.pathname + location.search); } else { try { TOKEN = sessionStorage.getItem('gea-planner-t') || ''; } catch (e) {} } }
   const AUTH = () => ({ 'Authorization': 'Bearer ' + TOKEN });
-  function locked(msg) { document.querySelector('.bgrid').hidden = true; $('tally').innerHTML = ''; const c = $('money'); document.querySelector('.wrap').insertAdjacentHTML('beforeend', `<section class="card"><h2>Sign in to plan your degree</h2><p>${esc(msg)}</p><a class="btn" href="${SIGNIN}" style="display:inline-block;text-decoration:none;width:auto">Sign in</a></section>`); }
+  function locked(msg) { document.querySelector('.bgrid').style.display = 'none'; const top = document.querySelector('.wrap > section.card'); top.style.display = 'none'; top.insertAdjacentHTML('afterend', `<section class="card"><h2>Sign in to plan your degree</h2><p>${esc(msg)}</p><a class="btn" href="${SIGNIN}" style="display:inline-block;text-decoration:none;width:auto">Sign in</a></section>`); }
 
   function lvl(c) { const m = String(c.code).match(/(\d)\d\d/); return m ? Number(m[1]) : 1; }
   function initialPlan() {
