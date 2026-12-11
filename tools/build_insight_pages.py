@@ -12,6 +12,8 @@ SITE = 'https://interactive-globe-widget.web.app'
 BASE = SITE + '/insights/'
 ORG = 'https://rajaratnams.wixsite.com/global-educare-allia#org'
 TODAY = datetime.date.today().isoformat()
+# Set to True when the insights pages should be indexed by search engines.
+PUBLIC = False
 YEAR = TODAY[:4]
 e = lambda s: html.escape(str(s if s is not None else ''), quote=True)
 
@@ -63,6 +65,8 @@ def page(template, slug_, tab, title, desc, extra_ld, top_html=''):
           f'<meta property="og:description" content="{e(desc)}">\n<meta property="og:url" content="{url}">\n'
           f'<meta name="twitter:card" content="summary">\n'
           f'<script>window.GEI_TAB={json.dumps(tab)};window.GEI_PATH={json.dumps("/insights/" + slug_ + "/")};</script>')
+    if not PUBLIC:
+        og = '<meta name="robots" content="noindex, nofollow">\n' + og
     h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + og, 1)
     graph = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "dateModified": TODAY,
@@ -82,6 +86,9 @@ def page(template, slug_, tab, title, desc, extra_ld, top_html=''):
 
 def main():
     template = open(os.path.join(ROOT, 'index.html')).read()
+    if not PUBLIC:
+        main_page = template.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
+        open(os.path.join(ROOT, 'index.html'), 'w').write(main_page)
     urls = [BASE]
     for tab, (title, desc) in TABS.items():
         urls.append(page(template, tab, tab, title, desc, []))
@@ -119,7 +126,7 @@ def main():
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
           f'  <url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq></url>']
-    for u in urls:
+    for u in (urls if PUBLIC else []):
         sm.append(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq></url>')
     sm.append('</urlset>')
     open('public/sitemap.xml', 'w').write('\n'.join(sm) + '\n')

@@ -64,6 +64,15 @@
             "value": "no-cache"
           }
         ]
+      },
+      {
+        "source": "/insights/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
       }
     ]
   },
