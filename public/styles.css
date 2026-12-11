@@ -562,7 +562,7 @@ body {
   padding: 15px;
   border-radius: 8px;
   border: 1px solid #a46bfd;
-  pointer-events: none; /* This is the line to change */
+  pointer-events: auto; /* buttons on the card are clickable */
   transition: opacity 0.2s ease-in-out;
   z-index: 1000;
   max-width: 250px;
@@ -765,3 +765,5 @@ body:has(#flow-ticker:not([hidden])) .footer-ui-bar { display:none; }
 .insight-rail .ifull:hover { filter:brightness(1.1); }
 .insight-rail .imore { display:inline-block; margin-top:8px; font:600 12.5px system-ui,sans-serif; color:#5ee7ff; text-decoration:none; }
 .insight-rail .imore:hover { text-decoration:underline; }
+
+.lock-toast{position:fixed;z-index:2000;background:rgba(17,25,40,.95);color:#ffd89a;border:1px solid #ffb84d;border-radius:8px;padding:7px 11px;font:600 13px Arial,sans-serif;pointer-events:none;transition:opacity .4s ease;max-width:220px}

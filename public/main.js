@@ -90,18 +90,25 @@ function onLoginUnlocked() {
   if (alreadyActivated) return;
   alreadyActivated = true;
   if (typeof activateAllCubes === 'function' && Array.isArray(cubes) && cubes.length > 0) activateAllCubes();
-  if (!suppressLoginSuccessMsg) showNotification('🔓 Application forms unlocked. Click a cube to apply.', true);
+  if (!suppressLoginSuccessMsg) showNotification(window.plannerAccess ? '🔓 Signed in: the cubes and the Student Planner are unlocked.' : '🔓 Signed in: the cubes are unlocked. Click a cube to explore and apply.', true);
 }
 
-// Locked cube → ask the Wix page to open login (works on any domain)
-const WIX_HOME_FALLBACK = 'https://rajaratnams.wixsite.com/global-educare-allia/home?promptLogin=1';
+// Locked cube → ask the Wix page to open its sign-in on this page (the embed relays NAVIGATE)
+const WIX_LOGIN_FALLBACK = 'https://rajaratnams.wixsite.com/global-educare-allia/global-student-enrollment-portal?login=1';
 function goToLogin() {
-  try { window.parent.postMessage({ type: 'NAVIGATE', path: '/home?promptLogin=1' }, '*'); } catch (e) {}
-  setTimeout(() => {
-    if (document.visibilityState === 'visible') {
-      try { window.top.location.href = WIX_HOME_FALLBACK; } catch (e) { window.open(WIX_HOME_FALLBACK, '_blank'); }
-    }
-  }, 1200);
+  if (window.parent === window) { window.open(WIX_LOGIN_FALLBACK, '_blank', 'noopener'); return; }
+  try { window.parent.postMessage({ type: 'NAVIGATE', path: '/global-student-enrollment-portal?login=1' }, '*'); } catch (e) {}
+}
+// Short message next to where the visitor clicked
+function showToastAt(x, y, text) {
+  const t = document.createElement('div');
+  t.className = 'lock-toast';
+  t.textContent = text;
+  t.style.left = Math.min(Math.max(8, x + 12), window.innerWidth - 230) + 'px';
+  t.style.top = Math.max(8, y - 10) + 'px';
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; }, 2200);
+  setTimeout(() => t.remove(), 2700);
 }
 
 
@@ -461,6 +468,7 @@ let carouselData = [];
 let isInteracting = false, hoverTimeout;
 let clickedSubCube = null;
 let currentlyHovered = null; 
+let hoverCardHeld = false, hoverHideTimer = null, hoverCardData = null;
 let hoverCard;
 
 // Add this new line right after
@@ -1305,7 +1313,8 @@ function onCanvasMouseUp(event) {
       if (authStatus.isAuthenticated) {
         showInfoPanel(clickedSubCubeLocal.userData);
       } else {
-        goToLogin();
+        showToastAt(mouseDownPos.x, mouseDownPos.y, '🔒 Sign in to unlock the cubes');
+        setTimeout(goToLogin, 900);
       }
     } else {
       const anyExploded = Object.values(explosionStateMap).some(state => state);
@@ -1571,6 +1580,8 @@ function animate() {
     // Logged out: no program preview on hover
     if (currentlyHovered) { currentlyHovered = null; }
     hoverCard.classList.add('hover-card-hidden');
+  } else if (hoverCard && hoverCardHeld) {
+    // pointer is on the card: keep it open and still
   } else if (hoverCard) {
     raycaster.setFromCamera(mouse, camera);
     const intersects = raycaster.intersectObjects(neuronGroup.children, true);
@@ -1579,8 +1590,10 @@ function animate() {
       const firstIntersect = intersects[0].object;
       if (firstIntersect.userData.isSubCube && firstIntersect.userData.university !== "Unassigned") {
         foundValidSubCube = true;
+        clearTimeout(hoverHideTimer); hoverHideTimer = null;
         if (currentlyHovered !== firstIntersect) {
           currentlyHovered = firstIntersect;
+          hoverCardData = firstIntersect.userData;
           const data = firstIntersect.userData;
           document.getElementById('hover-card-title').textContent = data.university;
           document.getElementById('hover-card-program').textContent = data.programName.replace(/\n/g, ' ');
@@ -1602,9 +1615,14 @@ function animate() {
         }
       }
     }
-    if (!foundValidSubCube && currentlyHovered) {
-      currentlyHovered = null;
-      hoverCard.classList.add('hover-card-hidden');
+    if (!foundValidSubCube && currentlyHovered && !hoverHideTimer) {
+      // short grace period so the pointer can travel from the cube onto the card
+      hoverHideTimer = setTimeout(() => {
+        hoverHideTimer = null;
+        if (hoverCardHeld) return;
+        currentlyHovered = null;
+        hoverCard.classList.add('hover-card-hidden');
+      }, 700);
     }
   }
   // --- END: HOVER CARD LOGIC ---
@@ -1774,6 +1792,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   hoverCard = document.getElementById('hover-card');
+  if (hoverCard) {
+    hoverCard.addEventListener('mouseenter', () => { hoverCardHeld = true; clearTimeout(hoverHideTimer); hoverHideTimer = null; });
+    hoverCard.addEventListener('mouseleave', () => {
+      hoverCardHeld = false;
+      hoverHideTimer = setTimeout(() => { hoverHideTimer = null; currentlyHovered = null; hoverCard.classList.add('hover-card-hidden'); }, 400);
+    });
+    const openLink = key => { const l = hoverCardData && hoverCardData[key]; if (l && l !== '#') window.open(buildLinkWithToken(l), '_blank'); };
+    document.getElementById('hover-card-info-btn').addEventListener('click', () => openLink('programLink'));
+    document.getElementById('hover-card-apply-btn').addEventListener('click', () => openLink('applyLink'));
+  }
   try {
     // 1. Check auth status
     await fetchAuthStatus();
