@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Give every Insights tab and every study-to-work country its own crawlable URL.
+
+Runs in CI after prerender_insights.py. For each page it copies public/insights/index.html
+into public/insights/<slug>/index.html with its own <title>, meta description, canonical,
+Open Graph tags and JSON-LD, opens the right tab on load, and (for country pages) adds a
+visible, server-rendered summary of that country. Then it rewrites public/sitemap.xml."""
+import json, html, os, re, datetime
+
+ROOT = 'public/insights'
+SITE = 'https://interactive-globe-widget.web.app'
+BASE = SITE + '/insights/'
+ORG = 'https://rajaratnams.wixsite.com/global-educare-allia#org'
+TODAY = datetime.date.today().isoformat()
+YEAR = TODAY[:4]
+e = lambda s: html.escape(str(s if s is not None else ''), quote=True)
+
+
+def slug(s):
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+
+
+TABS = {
+    'canada': ('Study in Canada: permits, caps and pathways',
+               'Canada study permit caps, provincial attestation letters and the routes that stay open for international students, with official sources.'),
+    'study-work': ('Study to work: work rights and jobs by country',
+                   'Can you work while studying and after graduating? Work rights, hiring industries and what to plan for in Canada and Southeast Asia, with sources.'),
+    'policy': ('World and policy watch for international students',
+               'Government decisions and global events that affect international students, each with the source, our analysis and what to look out for.'),
+    'cases': ('Case studies: how students route around policy changes',
+              'Real and example student decisions showing how to plan study abroad around new caps, visa rules and costs.'),
+    'luct': ('Limkokwing University Malaysia: programs and entry routes',
+             'Creative, technology and business programs at Limkokwing University in Cyberjaya, Malaysia, with entry routes and intakes.'),
+    'usa': ('International students in the USA: latest numbers',
+            'Latest official international student numbers for the United States, new enrolments and what is driving the change.'),
+    'uk': ('International students in the UK: visas and enrolments',
+           'UK sponsored study visas, international enrolments and transnational education, from official data.'),
+    'europe': ('Study in Europe: Germany, France and Erasmus+',
+               'International student growth in Germany and France, and Erasmus+ mobility, from official data.'),
+    'south-asia': ('South Asia student mobility: India, Nepal, Bangladesh',
+                   'Where students from India, Nepal, Bangladesh and the rest of South Asia go to study, from official data.'),
+    'southeast-asia': ('Southeast Asia: study destinations and student flows',
+                       'International students in Malaysia, Singapore, Thailand, Vietnam, Indonesia and the Philippines, with official sources.'),
+    'east-asia': ('East Asia: Japan and South Korea student records',
+                  'International student numbers in Japan and South Korea, which keep growing, from official data.'),
+    'outlook': ('Economic outlook by sector for study choices',
+                'Sector outlooks and hiring signals to guide course choices for international students.'),
+    'insights': ('Insights and analysis on global education',
+                 'Analysis from the Global Educare Alliance REAL Engine on student mobility, partnerships and skills.'),
+    'sources': ('Sources behind the REAL Engine insights',
+                'Every official and published source used across the REAL Engine insights, with links.'),
+}
+
+
+def page(template, slug_, tab, title, desc, extra_ld, top_html=''):
+    url = BASE + slug_ + '/'
+    h = template
+    h = re.sub(r'<title>.*?</title>', f'<title>{e(title)} | Global Educare Alliance</title>', h, count=1, flags=re.S)
+    h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{e(desc)}">', h, count=1)
+    h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', h, count=1)
+    og = (f'<base href="/insights/">\n'
+          f'<meta property="og:type" content="article">\n<meta property="og:title" content="{e(title)}">\n'
+          f'<meta property="og:description" content="{e(desc)}">\n<meta property="og:url" content="{url}">\n'
+          f'<meta name="twitter:card" content="summary">\n'
+          f'<script>window.GEI_TAB={json.dumps(tab)};window.GEI_PATH={json.dumps("/insights/" + slug_ + "/")};</script>')
+    h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + og, 1)
+    graph = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "dateModified": TODAY,
+         "inLanguage": "en", "publisher": {"@id": ORG}, "isPartOf": {"@id": BASE}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "REAL Engine Insights", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": title, "item": url}]}] + extra_ld}
+    tag = '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+    h = h.replace('<!--/JSONLD-->', tag + '\n<!--/JSONLD-->', 1)
+    h = h.replace('<h1 class="gei-title">REAL Engine: Global Education Insights</h1>', f'<h1 class="gei-title">{e(title)}</h1>', 1)
+    if top_html:
+        h = h.replace('  <nav class="gei-tabs"', top_html + '\n  <nav class="gei-tabs"', 1)
+    os.makedirs(os.path.join(ROOT, slug_), exist_ok=True)
+    open(os.path.join(ROOT, slug_, 'index.html'), 'w').write(h)
+    return url
+
+
+def main():
+    template = open(os.path.join(ROOT, 'index.html')).read()
+    urls = [BASE]
+    for tab, (title, desc) in TABS.items():
+        urls.append(page(template, tab, tab, title, desc, []))
+
+    sw = json.load(open(os.path.join(ROOT, 'data', 'study_work.json')))
+    for r in sorted(sw, key=lambda r: r.get('order', 0)):
+        c = r['country']
+        s = 'study-in-' + slug(c)
+        title = f'Study in {c} {YEAR}: work rights, jobs and what to plan for'
+        desc = f"Can international students work in {c}? {r['during']} After graduating: {r['after']}"[:300]
+        plan = ''.join(f'<li>{e(p)}</li>' for p in r.get('plan', []))
+        srcs = ''.join(f'<li><a href="{e(u)}" rel="noopener">{e(n)}</a></li>' for n, u in r.get('sources', []))
+        top = (f'  <article class="gei-hub" id="country-summary" style="margin-bottom:var(--cds-gap-lg)">\n'
+               f'    <p class="gei-kicker">{e(r.get("role", ""))}</p>\n'
+               f'    <h2>{e(c)} at a glance</h2>\n'
+               f'    <p class="gei-sec-intro">{e(r["opportunity"])}</p>\n'
+               f'    <p><strong>Work while studying:</strong> {e(r["during"])}</p>\n'
+               f'    <p><strong>After you graduate:</strong> {e(r["after"])}</p>\n'
+               f'    <p><strong>Industries hiring:</strong> {e(r["industries"])}. <strong>Hiring signal:</strong> {e(r["demand"])}.</p>\n'
+               f'    <p><strong>What to plan for:</strong></p><ul>{plan}</ul>\n'
+               f'    <p><strong>Our suggested route now:</strong> {e(r["route"])}</p>\n'
+               f'    <p class="gei-note">Sources:</p><ul class="gei-note">{srcs}</ul>\n'
+               f'    <p class="gei-note">Updated {TODAY}. General information, not immigration advice: confirm with the official source before applying.</p>\n'
+               f'  </article>')
+        faq = {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": f"Can international students work while studying in {c}?",
+             "acceptedAnswer": {"@type": "Answer", "text": r['during']}},
+            {"@type": "Question", "name": f"Can international students work in {c} after graduating?",
+             "acceptedAnswer": {"@type": "Answer", "text": r['after']}},
+            {"@type": "Question", "name": f"Which industries are hiring in {c}?",
+             "acceptedAnswer": {"@type": "Answer", "text": f"{r['industries']}. {r['demand']}."}}]}
+        art = {"@type": "Article", "headline": title, "description": desc, "dateModified": TODAY,
+               "author": {"@id": ORG}, "publisher": {"@id": ORG}, "mainEntityOfPage": BASE + s + '/'}
+        urls.append(page(template, s, 'study-work', title, desc, [faq, art], top))
+
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+          f'  <url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq></url>']
+    for u in urls:
+        sm.append(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq></url>')
+    sm.append('</urlset>')
+    open('public/sitemap.xml', 'w').write('\n'.join(sm) + '\n')
+    print(f'{len(urls)} insight URLs written')
+
+
+if __name__ == '__main__':
+    main()

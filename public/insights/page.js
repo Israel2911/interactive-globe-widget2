@@ -385,14 +385,14 @@ dash.draw('source-list', (el) => {
 (function () {
   const tabs = Array.from(document.querySelectorAll('.gei-tab'));
   const secs = Array.from(document.querySelectorAll('.gei-sec'));
-  function open(id) {
+  function open(id, initial) {
     if (!secs.some((s) => s.id === id)) id = 'overview';
     secs.forEach((s) => { s.hidden = s.id !== id; });
     tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
-    dash.setLink(id);
+    if (!(initial && window.GEI_PATH)) dash.setLink(id);
     dash.redraw();
   }
   tabs.forEach((t) => t.addEventListener('click', () => open(t.dataset.tab)));
-  const h = (location.hash || '').replace('#', '');
-  if (h) open(h);
+  const h = (location.hash || '').replace('#', '') || window.GEI_TAB || '';
+  if (h) open(h, true);
 })();

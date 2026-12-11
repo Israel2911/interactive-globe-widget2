@@ -22,7 +22,7 @@
     calc(id, def) { calcs[id] = def; },
     draw(name, fn) { if (fn) { draws[name] = fn; } run(name); },
     redraw() { Object.keys(draws).forEach(run); },
-    setLink(id) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
+    setLink(id) { try { history.replaceState(null, '', '/insights/' + (id === 'overview' ? '' : id + '/')); } catch (e) {} }
   };
   Promise.all(SOURCES.map(s => fetch('data/' + s + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j !== null) store[s] = j; }).catch(() => {})))
     .then(() => { ready = true; window.dash.redraw(); });
