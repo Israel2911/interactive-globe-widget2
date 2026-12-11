@@ -74,6 +74,11 @@
   .previews img { width:100%; border-radius:6px; display:block; }
   .previews figcaption { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; font-size:13px; }
   .previews a { color:#9fb4ff; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted, #9aa7bd); justify-content:center; }
+  .legend span { display:flex; align-items:center; gap:5px; }
+  .legend i { width:10px; height:10px; border-radius:2px; display:inline-block; }
+  .crbar { display:flex; gap:2px; height:12px; border-radius:6px; overflow:hidden; margin:14px 0 0; }
+  .crbar span { display:block; height:100%; }
 </style>
 </head>
 <body>
@@ -258,12 +263,19 @@
 
   function show(d) {
     const s = d.summary, c = s.coverage;
-    const color = c >= 60 ? 'var(--ok)' : c >= 30 ? 'var(--mid)' : 'var(--gap)';
+    const tot = s.strong + s.partial + s.gaps || 1, a1 = s.strong / tot * 360, a2 = a1 + s.partial / tot * 360;
+    const donut = `conic-gradient(var(--ok) 0 ${a1}deg, var(--mid) ${a1}deg ${a2}deg, var(--gap) ${a2}deg 360deg)`;
+    const rating = c >= 60 ? ['Strong fit', 'var(--ok)'] : c >= 30 ? ['Moderate fit', 'var(--mid)'] : ['Limited fit', 'var(--gap)'];
+    const cr = s.credits || {}, crTot = cr.submitted || 0, w = v => crTot ? Math.round(v / crTot * 100) : 0;
     $('results').hidden = false;
     $('results').innerHTML = `
       <h2>Alignment with ${esc(d.program.name)} · ${esc(d.program.university)}</h2>
       <div class="summary">
-        <div class="ring" style="background:conic-gradient(${color} ${c * 3.6}deg, rgba(255,255,255,.08) 0)"><div style="background:#0e1628;width:92px;height:92px;border-radius:50%;display:grid;place-items:center">${c}%<span>coverage</span></div></div>
+        <div style="display:grid;justify-items:center;gap:8px">
+          <div class="ring" role="img" aria-label="${s.strong} strong, ${s.partial} partial, ${s.gaps} gaps; ${c}% coverage" style="background:${donut}"><div style="background:#0e1628;width:92px;height:92px;border-radius:50%;display:grid;place-items:center">${c}%<span>coverage</span></div></div>
+          <span class="chip" style="background:transparent;border:1px solid ${rating[1]};color:${rating[1]}">${rating[0]}</span>
+          <div class="legend"><span><i style="background:var(--ok)"></i>Strong ${s.strong}</span><span><i style="background:var(--mid)"></i>Partial ${s.partial}</span><span><i style="background:var(--gap)"></i>Gap ${s.gaps}</span></div>
+        </div>
         <div>
           <div class="stats">
             <div class="stat"><b style="color:var(--ok)">${s.strong}</b>strong matches</div>
@@ -271,6 +283,8 @@
             <div class="stat"><b style="color:var(--gap)">${s.gaps}</b>gaps</div>
             <div class="stat"><b>${s.possibleAdvancedStandingSemesters}</b>semester${s.possibleAdvancedStandingSemesters === 1 ? '' : 's'} of possible advanced standing</div>
           </div>
+          ${crTot ? `<div class="crbar" role="img" aria-label="${cr.strong} of ${crTot} credits on strong matches"><span style="width:${w(cr.strong)}%;background:var(--ok)"></span><span style="width:${w(cr.partial)}%;background:var(--mid)"></span><span style="width:${100 - w(cr.strong) - w(cr.partial)}%;background:rgba(255,255,255,.18)"></span></div>
+          <div class="legend" style="margin:6px 0 0"><span><i style="background:var(--ok)"></i>Credits on strong matches</span><span><i style="background:var(--mid)"></i>To review</span><span><i style="background:rgba(255,255,255,.3)"></i>Not matched</span></div>` : ''}
           ${s.credits && s.credits.coursesWithCredits ? `<div class="cr"><div><b>${s.credits.submitted}</b>credits in your list</div><div><b style="color:var(--ok)">${s.credits.strong}</b>credits on strong matches</div><div><b style="color:var(--mid)">${s.credits.partial}</b>credits to review</div><div><b>${s.credits.submitted ? Math.round((s.credits.strong / s.credits.submitted) * 100) : 0}%</b>of your credits likely to map</div></div>` : ''}
           <p class="note">${esc(d.note)}</p>
         </div>
