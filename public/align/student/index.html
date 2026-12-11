@@ -254,7 +254,7 @@
     const label = i => `Year ${Math.floor(i / 2) + 1} · ${i % 2 ? 'Winter' : 'Fall'}`;
     $('money').innerHTML = `<h2>What it costs</h2>
       <div class="plans">
-        <div class="plan"><span class="hint">Standard terms</span><b class="big">${money(Math.max(dep, 0))}</b><span class="hint">deposit due before you start (credited to tuition), then the balance of ${money(Math.max(first - dep, 0))} for your first semester.</span></div>
+        <div class="plan"><span class="hint">Standard terms</span><b class="big">${money(Math.max(dep, 0))}</b><span class="hint">deposit due before you start, credited to tuition. ${dep >= first ? `That is ${money(dep - first)} more than your first semester costs; the rest is credited to later semesters.` : `Then ${money(first - dep)} for the rest of your first semester.`}</span></div>
         <div class="plan good"><span class="hint">Semester by semester</span><b class="big">${money(first)}</b><span class="hint">for your first semester, then each semester as it begins. Average ${money(rows.length ? tot.due / rows.length : 0)} per semester.</span></div>
       </div>
       <table class="fees"><thead><tr><th>Semester</th><th>Credits</th><th>Tuition &amp; fees</th><th>Other fees</th><th>Scholarship</th><th>Amount due</th></tr></thead>
