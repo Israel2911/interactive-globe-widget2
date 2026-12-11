@@ -216,27 +216,34 @@
     });
   }
   const credits = id => byId[id].credits || 0;
-  function semFee(i) {
-    const ids = sems[i], cr = ids.reduce((t, id) => t + credits(id), 0), f = P.fees, st = $('stype').value;
-    if (!cr) return { cr: 0, tuition: 0, other: 0, schol: 0, due: 0 };
-    const tuition = cr / 3 * f.perCourse3cr + cr * (f.perCreditByStudent[st] || 0);
-    let other = 0;
-    if (i === 0 && cr >= 4) other += f.firstYearFee;
-    if (i % 2 === 0 && ids.length >= 2) other += f.healthPerYear + (st === 'international' ? f.intlEmergencyMedicalPerYear : 0);
-    const schol = Math.min(tuition, (Number($('schol').value) || 0) / 2);
-    return { cr, tuition, other, schol, due: tuition + other - schol };
+  let Q = null, qTimer = null, qSeq = 0;
+  const semFee = i => (Q && Q.rows[i]) || { cr: sems[i].reduce((t, id) => t + credits(id), 0), due: null };
+  function requestQuote() {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(async () => {
+      const seq = ++qSeq;
+      try {
+        const r = await fetch('/api/planner/quote/' + P.id, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ studentType: $('stype').value, scholarship: Number($('schol').value) || 0, sems: sems.map(ids => ids.map(credits)) }) });
+        const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Could not price the plan');
+        if (seq === qSeq) { Q = d; drawSems(); renderMoney(); }
+      } catch (e) { $('money').innerHTML = `<p class="status err">${esc(e.message)}</p>`; }
+    }, 150);
   }
   function card(id, where) {
     const c = byId[id];
     const tag = c.kind === 'req' ? 'Required' : c.kind === 'el' ? 'Open elective' : esc(c.university) + ' · partner course';
     return `<div class="course ${c.kind}" draggable="true" data-id="${esc(id)}"><div>${esc(c.code ? c.code + ' ' : '')}${esc(c.title)}<small>${tag} · ${c.credits} cr</small></div>${where === 'sem' && c.kind !== 'req' ? '<button class="rm" type="button" aria-label="Remove">×</button>' : where === 'tray' ? '<button class="add" type="button" aria-label="Add">+</button>' : ''}</div>`;
   }
+  function drawSems() {
+    const max = Number($('maxc').value) || 5;
+    $('sems').innerHTML = sems.map((ids, i) => { const f = semFee(i); return `<div class="sem${ids.length > max ? ' full' : ''}" data-sem="${i}"><h3><span>Year ${Math.floor(i / 2) + 1} · ${i % 2 ? 'Winter' : 'Fall'}</span><span>${f.cr} cr</span></h3>${ids.map(id => card(id, 'sem')).join('')}${ids.length > max ? `<span class="status err" style="font-size:12px">Over ${max} courses</span>` : ''}${f.cr && f.due != null ? `<div class="fee">${money(f.due)} this semester</div>` : ''}</div>`; }).join('');
+  }
   function render() {
     const max = Number($('maxc').value) || 5, placed = sems.flat();
     const reqCr = P.required.reduce((t, c) => t + c.credits, 0);
     const elNeeded = Math.max(0, Math.round((P.degreeCredits - reqCr) / 3));
     const elPlaced = placed.filter(id => byId[id].kind !== 'req').length;
-    $('sems').innerHTML = sems.map((ids, i) => { const f = semFee(i); return `<div class="sem${ids.length > max ? ' full' : ''}" data-sem="${i}"><h3><span>Year ${Math.floor(i / 2) + 1} · ${i % 2 ? 'Winter' : 'Fall'}</span><span>${f.cr} cr</span></h3>${ids.map(id => card(id, 'sem')).join('')}${ids.length > max ? `<span class="status err" style="font-size:12px">Over ${max} courses</span>` : ''}${f.cr ? `<div class="fee">${money(f.due)} this semester</div>` : ''}</div>`; }).join('');
+    Q = null; drawSems();
     const left = elNeeded - elPlaced;
     $('elmsg').textContent = left > 0 ? `Choose ${left} more elective${left > 1 ? 's' : ''} (3 credits each) to reach ${P.degreeCredits} credits.` : 'All elective credits are planned.';
     $('eltray').innerHTML = left > 0 ? card('el:tpl', 'tray') : '';
@@ -244,22 +251,21 @@
     $('plist').innerHTML = partnerList.filter(c => !placed.includes(c.id) && (!q || (c.title + ' ' + c.code + ' ' + c.university).toLowerCase().includes(q))).slice(0, 120).map(c => card(c.id, 'tray')).join('');
     const total = placed.reduce((t, id) => t + credits(id), 0), active = sems.filter(s => s.length).length;
     $('tally').innerHTML = `<div class="stat"><b>${total} / ${P.degreeCredits}</b>credits planned</div><div class="stat"><b>${active}</b>semesters (${Math.ceil(active / 2)} years)</div><div class="stat"><b>${placed.length - elPlaced}</b>required courses</div><div class="stat"><b>${elPlaced} / ${elNeeded}</b>electives</div>`;
-    renderMoney();
+    requestQuote();
     try { localStorage.setItem('gea-plan-' + P.id, JSON.stringify({ sems, byId: Object.fromEntries(Object.entries(byId).filter(([k]) => k.startsWith('el:') && k !== 'el:tpl')), elSeq })); } catch (e) {}
   }
   function renderMoney() {
-    const st = $('stype').value, rows = sems.map((s, i) => ({ i, ...semFee(i) })).filter(r => r.cr);
-    const tot = rows.reduce((a, r) => ({ tuition: a.tuition + r.tuition, other: a.other + r.other, schol: a.schol + r.schol, due: a.due + r.due }), { tuition: 0, other: 0, schol: 0, due: 0 });
-    const dep = P.fees.depositByStudent[st] || 0, first = rows[0] ? rows[0].due : 0;
+    if (!Q) return;
+    const st = Q.studentType, rows = Q.rows.filter(r => r.cr), tot = Q.total, dep = Q.deposit, first = Q.firstSemester;
     const label = i => `Year ${Math.floor(i / 2) + 1} · ${i % 2 ? 'Winter' : 'Fall'}`;
     $('money').innerHTML = `<h2>What it costs</h2>
       <div class="plans">
-        <div class="plan"><span class="hint">Standard terms</span><b class="big">${money(Math.max(dep, 0))}</b><span class="hint">deposit due before you start, credited to tuition. ${dep >= first ? `That is ${money(dep - first)} more than your first semester costs; the rest is credited to later semesters.` : `Then ${money(first - dep)} for the rest of your first semester.`}</span></div>
-        <div class="plan good"><span class="hint">Semester by semester</span><b class="big">${money(first)}</b><span class="hint">for your first semester, then each semester as it begins. Average ${money(rows.length ? tot.due / rows.length : 0)} per semester.</span></div>
+        <div class="plan"><span class="hint">Standard terms</span><b class="big">${money(dep)}</b><span class="hint">deposit due before you start, credited to tuition. ${dep >= first ? `That is ${money(dep - first)} more than your first semester costs; the rest is credited to later semesters.` : `Then ${money(first - dep)} for the rest of your first semester.`}</span></div>
+        <div class="plan good"><span class="hint">Semester by semester</span><b class="big">${money(first)}</b><span class="hint">for your first semester, then each semester as it begins. Average ${money(Q.averagePerSemester)} per semester.</span></div>
       </div>
       <table class="fees"><thead><tr><th>Semester</th><th>Credits</th><th>Tuition &amp; fees</th><th>Other fees</th><th>Scholarship</th><th>Amount due</th></tr></thead>
       <tbody>${rows.map(r => `<tr><td>${label(r.i)}</td><td>${r.cr}</td><td>${money(r.tuition)}</td><td>${money(r.other)}</td><td>${r.schol ? '−' + money(r.schol) : '—'}</td><td>${money(r.due)}</td></tr>`).join('')}</tbody>
-      <tfoot><tr><td>Total</td><td>${rows.reduce((t, r) => t + r.cr, 0)}</td><td>${money(tot.tuition)}</td><td>${money(tot.other)}</td><td>${tot.schol ? '−' + money(tot.schol) : '—'}</td><td>${money(tot.due)}</td></tr></tfoot></table>
+      <tfoot><tr><td>Total</td><td>${tot.cr}</td><td>${money(tot.tuition)}</td><td>${money(tot.other)}</td><td>${tot.schol ? '−' + money(tot.schol) : '—'}</td><td>${money(tot.due)}</td></tr></tfoot></table>
       <p class="hint">Other fees: first-year fee, health plan${st === 'international' ? ' and emergency medical plan' : ''} each Fall. Not included: books, housing, living costs. Partner courses are estimated at the home university's rate.</p>`;
   }
   function moveTo(id, sem) {
@@ -299,7 +305,7 @@
     e.preventDefault();
     const fd = new FormData(e.target), st = $('status'), name = fd.get('name'), email = fd.get('email');
     if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email || '')) { st.textContent = 'Please add your name and a valid email.'; st.className = 'status err'; return; }
-    const lines = sems.map((ids, i) => ids.length ? `Y${Math.floor(i / 2) + 1} ${i % 2 ? 'Winter' : 'Fall'} (${money(semFee(i).due)}): ` + ids.map(id => byId[id].title + (byId[id].kind === 'partner' ? ` [${byId[id].university}]` : '')).join('; ') : '').filter(Boolean);
+    const lines = sems.map((ids, i) => ids.length ? `Y${Math.floor(i / 2) + 1} ${i % 2 ? 'Winter' : 'Fall'} (${semFee(i).due != null ? money(semFee(i).due) : '-'}): ` + ids.map(id => byId[id].title + (byId[id].kind === 'partner' ? ` [${byId[id].university}]` : '')).join('; ') : '').filter(Boolean);
     const msg = [`Student plan (TEST): ${P.university} ${P.name}`, `Student type: ${$('stype').value} · Country: ${fd.get('country') || '-'} · Needs semester payments: ${fd.get('semPay') ? 'yes' : 'no'} · Scholarship/yr: ${$('schol').value || 0}`, ...lines].join('\n');
     const body = { name, email, organisation: 'Student', partnerType: 'Other', interests: ['Curriculum alignment'], message: msg.slice(0, 3000), website: fd.get('website'), source: 'Student planner (test)' };
     const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = 'Sending…'; st.className = 'status';

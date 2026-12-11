@@ -638,6 +638,12 @@ app.get("/api/planner/plan/:id", async (req, res) => {
   try { res.set("Cache-Control", "no-store"); res.set("X-Robots-Tag", "noindex"); const p = await planner.plan(String(req.params.id)); if (!p) return res.status(404).json({ error: "Program not available in the planner yet." }); res.json(p); }
   catch (e) { res.status(500).json({ error: "The planner is loading. Please try again shortly." }); }
 });
+app.post("/api/planner/quote/:id", (req, res) => {
+  res.set("Cache-Control", "no-store"); res.set("X-Robots-Tag", "noindex");
+  const q = planner.quote(String(req.params.id), req.body || {});
+  if (!q) return res.status(404).json({ error: "Program not available in the planner yet." });
+  res.json(q);
+});
 app.post("/api/align/compare", (req, res) => {
   const out = aligner.compareLists((req.body || {}).a, (req.body || {}).b, (req.body || {}).extras);
   res.set("Cache-Control", "no-store");
