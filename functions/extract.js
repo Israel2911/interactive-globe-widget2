@@ -9,7 +9,8 @@ const path = require("path");
 let pdfjsP = null; // Mozilla pdf.js, loaded on first use
 const FONTS = path.join(path.dirname(require.resolve("pdfjs-dist/package.json")), "standard_fonts") + path.sep;
 
-const MAX_BYTES = 12 * 1024 * 1024;
+const MAX_BYTES = 12 * 1024 * 1024;      // uploads
+const MAX_LINK_BYTES = 40 * 1024 * 1024; // linked PDFs (image-heavy brochures)
 
 // Course codes seen in partner documents: BUSI 285, BG 2001, CEN101, BBA1101, 221-411, 3405251, MKT-201.
 const CODE = "(?:[A-Z]{2,5}[ -]?\\d{3,4}[A-Z]?|\\d{3}-\\d{3}|\\d{7})";
@@ -211,7 +212,7 @@ async function assertPublicUrl(u) {
 
 async function fetchUrl(u) {
   const url = await assertPublicUrl(u);
-  const res = await axios.get(url, { responseType: "arraybuffer", maxContentLength: MAX_BYTES, timeout: 20000, maxRedirects: 4,
+  const res = await axios.get(url, { responseType: "arraybuffer", maxContentLength: MAX_LINK_BYTES, timeout: 20000, maxRedirects: 4,
     headers: { "User-Agent": "Mozilla/5.0 (compatible; REAL-Engine/1.0; +https://interactive-globe-widget.web.app/align/)" } });
   return textFromBuffer(Buffer.from(res.data), res.headers["content-type"]);
 }
@@ -223,7 +224,7 @@ async function extract(body) {
     const b64 = String(body.file).replace(/^data:[^,]*,/, "");
     const buf = Buffer.from(b64, "base64");
     if (!buf.length) throw new Error("The file was empty.");
-    if (buf.length > MAX_BYTES) throw new Error("Files up to 12 MB, please.");
+    if (buf.length > MAX_BYTES) throw new Error("Files up to 12 MB, please. For bigger brochures, paste a link instead.");
     src = await textFromBuffer(buf, body.mime || body.filename);
   } else if (body.text) src = { text: String(body.text).slice(0, 400000), kind: body.ocr ? "image" : "text" };
   else throw new Error("Upload a file, paste a link or paste text.");

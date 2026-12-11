@@ -661,4 +661,4 @@ app.get("/health", (req, res) => {
 });
 
 // Wrap Express app in Firebase HTTPS function
-exports.globeApi = onRequest(app);
+exports.globeApi = onRequest({ memory: "1GiB", timeoutSeconds: 120 }, app);
