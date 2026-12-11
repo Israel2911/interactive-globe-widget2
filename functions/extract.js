@@ -241,9 +241,12 @@ function parseCourseText(text) {
   const lines = String(text || "").replace(/\r/g, "").split(/\n/);
   const blocks = [];
   let cur = { head: null, lines: [] };
+  // Running page headers ("BBA(Bilingual)_V.69.2" on every page) are not program headings.
+  const counts = {};
+  for (const l of lines) { const t = clean(l); if (t) counts[t] = (counts[t] || 0) + 1; }
   for (const l of lines) {
     const t = clean(l);
-    if (t.length < 130 && PROGRAM_HEAD.test(t) && !CODE_RE.test(t)) {
+    if (t.length < 130 && PROGRAM_HEAD.test(t) && !CODE_RE.test(t) && counts[t] < 3 && !/_v\.?\d|\bpage\b/i.test(t)) {
       if (cur.lines.some(x => CODE_RE.test(clean(x)))) blocks.push(cur);
       cur = { head: t, lines: [l] };
       continue;
