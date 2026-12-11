@@ -1726,6 +1726,7 @@ function showNotification(message, isSuccess = true) {
 window.addEventListener('message', (event) => {
 if (event.data && event.data.type === 'SSO_TOKEN' && event.data.token) {
   window.ssoToken = event.data.token;
+  { const pb = document.getElementById('plannerButton'); if (pb) pb.textContent = '🔓 Student Planner'; }
   fetchAuthStatus(); // <-- This updates authStatus, triggers unlock and updates UI!
   return;
 }
@@ -2359,3 +2360,16 @@ setTimeout(async () => {
     renderMovers(d.items);
   } catch (e) { /* the Wix page will send the data when embedded */ }
 }, 4000);
+
+
+// ===== Student Planner button (test): Wix opens the planner for approved testers =====
+(function () {
+  const btn = document.getElementById('plannerButton');
+  if (!btn) return;
+  const WIX_PLANNER = 'https://rajaratnams.wixsite.com/global-educare-allia/global-student-enrollment-portal?planner=1';
+  btn.addEventListener('click', () => {
+    if (window.parent === window) { window.open(WIX_PLANNER, '_blank', 'noopener'); return; }
+    showNotification(window.ssoToken ? 'Opening the Student Planner…' : 'Sign in to unlock the Student Planner', !!window.ssoToken);
+    try { window.parent.postMessage({ type: 'OPEN_PLANNER' }, '*'); } catch (e) {}
+  });
+})();
