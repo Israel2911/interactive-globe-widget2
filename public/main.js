@@ -2369,7 +2369,9 @@ setTimeout(async () => {
   const WIX_PLANNER = 'https://rajaratnams.wixsite.com/global-educare-allia/global-student-enrollment-portal?planner=1';
   btn.addEventListener('click', () => {
     if (window.parent === window) { window.open(WIX_PLANNER, '_blank', 'noopener'); return; }
-    showNotification(window.ssoToken ? 'Opening the Student Planner…' : 'Sign in to unlock the Student Planner', !!window.ssoToken);
+    const label = window.ssoToken ? '🔓 Student Planner' : '🔒 Student Planner';
+    btn.textContent = window.ssoToken ? '⏳ Opening planner…' : '🔒 Sign in to unlock';
+    clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = label; }, 4000);
     try { window.parent.postMessage({ type: 'OPEN_PLANNER' }, '*'); } catch (e) {}
   });
 })();
