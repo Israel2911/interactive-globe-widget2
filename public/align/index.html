@@ -208,13 +208,17 @@
     return d;
   }
   function useExtract(d) {
-    if (!d.courses.length) { say('No course list found in that file. Try the programme structure or study plan pages, or paste the list below.', true); return; }
+    if (d.quality === 'reject' || !d.courses.length) {
+      say(`We couldn't find a course list in that file${d.stats && d.stats.withoutTitles ? ` (it lists ${d.stats.withoutTitles} course codes but no course names)` : ''}. Please upload a file with <b>course names, credit weightage and level</b>, such as a programme structure, study plan or course catalogue, to get an accurate reading.`, true);
+      return;
+    }
     extracted = d;
     $('courses').value = d.courses.map(c => `${c.code}${c.title ? ' ' + c.title : ''}${c.credits != null ? ` (${c.credits} credits)` : ''}`).join('\n');
     delete $('courses').dataset.edited;
     const st = d.stats, from = d.university || d.source_site;
     const noTitles = st.withoutTitles || 0;
-    say(`Found <b>${st.courses} courses</b>${st.withCredits ? `, <b>${st.totalCredits} credits</b>` : ''}${from ? ` from <b>${esc(from)}</b>` : ''}${d.program ? ` · ${esc(d.program)}` : ''}${st.terms.length ? ` · ${st.terms.length} terms` : ''}.` +
+    say(`Found <b>${st.courses} courses</b>${st.withCredits ? `, <b>${st.totalCredits} credits</b>` : ''}${from ? ` from <b>${esc(from)}</b>` : ''}${d.program ? ` · ${esc(d.program)}` : ''}${d.level ? ` · ${esc(d.level)}` : ''}${st.terms.length ? ` · ${st.terms.length} terms` : ''}.` +
+      (d.quality === 'partial' && d.missing.length ? ` For a more accurate reading, upload a file that also shows <b>${d.missing.map(esc).join(' and ')}</b>.` : '') +
       (noTitles ? ` <b>${noTitles}</b> ${noTitles === 1 ? 'is' : 'are'} listed by code only: add the course name after each code below so ${noTitles === 1 ? 'it' : 'they'} can be matched.` : ' Check the list below, then compare.'));
     if (d.university) $('cUni').value = d.university;
     else if (d.source_site) $('cWeb').value = d.source_site;

@@ -123,7 +123,23 @@ function parseCourseText(text) {
   const titledCodes = new Set(courses.filter(c => c.title).map(c => c.code));
   for (let i = courses.length - 1; i >= 0; i--) if (!courses[i].title && titledCodes.has(courses[i].code)) courses.splice(i, 1);
   const withCredits = courses.filter(c => c.credits != null);
+  const named = courses.filter(c => c.title);
+  // Level: from the program title first, then from course numbering (100-400 undergraduate, 500+ postgraduate).
+  const progText = (raw.match(/\b(Bachelor|Master|Doctor|PhD|MBA|Diploma|Certificate|Associate|Foundation)\b/i) || [])[1] || "";
+  const nums = courses.map(c => Number((c.code.match(/(\d{3,4})/) || [])[1])).filter(Boolean).map(n => (n >= 1000 ? Math.floor(n / 1000) * 100 : Math.floor(n / 100) * 100));
+  const pgShare = nums.length ? nums.filter(n => n >= 500).length / nums.length : 0;
+  const level = /master|doctor|phd|mba/i.test(progText) ? "Postgraduate" : /diploma|certificate|associate|foundation/i.test(progText) ? "Diploma / certificate" :
+    /bachelor/i.test(progText) ? "Undergraduate" : nums.length >= 3 ? (pgShare > 0.5 ? "Postgraduate" : "Undergraduate") : null;
+  // Is this a usable course list? Marketing brochures and code-only checklists are not.
+  const missing = [];
+  if (named.length < 3) missing.push("course names");
+  if (named.length && withCredits.length / courses.length < 0.5) missing.push("credit weightage");
+  if (!level) missing.push("level (undergraduate, postgraduate or diploma)");
+  const quality = named.length < 3 ? "reject" : missing.length ? "partial" : "good";
   return {
+    level,
+    quality,
+    missing,
     university: uni ? clean(uni) : null,
     program: program ? clean(program).replace(/\s*\(.*$/, "").slice(0, 100) : null,
     courses: courses.slice(0, 200),
