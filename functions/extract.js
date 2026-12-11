@@ -183,7 +183,7 @@ async function extract(body) {
   } else if (body.text) src = { text: String(body.text).slice(0, 400000), kind: body.ocr ? "image" : "text" };
   else throw new Error("Upload a file, paste a link or paste text.");
   const parsed = parseCourseText(src.text);
-  return { source: { kind: src.kind, pages: src.pages || null, characters: (src.text || "").length }, ...parsed };
+  return { source: { kind: src.kind, pages: src.pages || null, characters: (src.text || "").length }, ...parsed, ...(body.debug === "raw-text" && body.url ? { rawText: String(src.text).slice(0, 12000) } : {}) };
 }
 
 module.exports = { extract, parseCourseText };
