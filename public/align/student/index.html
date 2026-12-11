@@ -292,6 +292,8 @@
   $('addSem').addEventListener('click', () => { if (sems.length < 16) { sems.push([]); render(); } });
   $('reset').addEventListener('click', () => { Object.keys(byId).filter(k => k.startsWith('el:') && k !== 'el:tpl').forEach(k => delete byId[k]); initialPlan(); render(); });
 
+  const ERR = (location.hash.match(/[#&]err=([^&]*)/) || [])[1];
+  if (ERR) { history.replaceState(null, '', location.pathname + location.search); locked('The planner could not open for this account. Details: ' + decodeURIComponent(ERR).slice(0, 200)); return; }
   if (!TOKEN) { locked('The planner opens for signed-in members of Global Educare Alliance.'); return; }
   fetch('/api/planner/plan/' + $('prog').value, { headers: AUTH() }).then(async r => { const d = await r.json(); if (r.status === 401 || r.status === 403) { try { sessionStorage.removeItem('gea-planner-t'); } catch (e) {} locked(d.error); throw null; } return d; }).then(d => {
     if (!d.required) throw new Error(d.error || 'Planner unavailable');
