@@ -2372,6 +2372,7 @@ setTimeout(async () => {
     const label = window.ssoToken ? '🔓 Student Planner' : '🔒 Student Planner';
     btn.textContent = window.ssoToken ? '⏳ Opening planner…' : '🔒 Sign in to unlock';
     clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = label; }, 4000);
-    try { window.parent.postMessage({ type: 'OPEN_PLANNER' }, '*'); } catch (e) {}
+    // The Wix embed only relays NAVIGATE; the page code turns this path into the planner hand-off.
+    try { window.parent.postMessage({ type: 'NAVIGATE', path: '/global-student-enrollment-portal?planner=1' }, '*'); } catch (e) {}
   });
 })();
