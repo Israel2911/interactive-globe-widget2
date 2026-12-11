@@ -150,8 +150,88 @@ function align(programId, coursesInput) {
   };
 }
 
+// ---- Two-university comparison: A = sending side, B = receiving side.
+// Credit systems are converted to US-style semester credits (approximate) before counting.
+const CREDIT_FACTOR = { us: 1, ects: 0.5, cats: 0.25, mqa: 1 };
+const LEVEL_RANK = { "Diploma / certificate": 1, Undergraduate: 2, Postgraduate: 3 };
+
+function termOrder(term) {
+  if (!term) return null;
+  const words = { one: 1, two: 2, three: 3, four: 4, five: 5, first: 1, second: 2, third: 3, fourth: 4, fifth: 5, i: 1, ii: 2, iii: 3, iv: 4, v: 5 };
+  const num = (x) => (x == null ? null : /^\d/.test(x) ? parseInt(x, 10) : words[String(x).toLowerCase()] || null);
+  const y = term.match(/year\s*(\d|one|two|three|four|five)|(first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th)\s+year/i);
+  const sm = term.match(/(?:semester|term|trimester)\s*(\d|one|two|three|i{1,3})|(first|second|third|1st|2nd|3rd)\s+(?:semester|term|trimester)/i);
+  const yr = y ? num(y[1] || y[2]) : null, se = sm ? num(sm[1] || sm[2]) : null;
+  if (yr && se) return (yr - 1) * 2 + se;
+  if (yr) return (yr - 1) * 2 + 1;
+  return se || null;
+}
+
+function compareLists(a, b) {
+  const clean = (side) => ({
+    name: String(side.name || "").slice(0, 120), university: String(side.university || "").slice(0, 120),
+    level: side.level || null, system: CREDIT_FACTOR[side.system] != null ? side.system : "us",
+    courses: (Array.isArray(side.courses) ? side.courses : []).slice(0, 200).map(c => ({
+      code: String(c.code || "").slice(0, 20), title: String(c.title || "").slice(0, 140),
+      credits: c.credits == null || c.credits === "" ? null : Number(c.credits), term: c.term ? String(c.term).slice(0, 40) : null,
+    })).filter(c => c.title.length > 2),
+  });
+  const A = clean(a || {}), B = clean(b || {});
+  if (A.courses.length < 2 || B.courses.length < 2) return { error: "Each side needs at least two courses with names." };
+  const conv = (cr, sys) => (cr == null || isNaN(cr) ? null : Math.round(cr * CREDIT_FACTOR[sys] * 10) / 10);
+  const as = A.courses.map(c => ({ ...c, us: conv(c.credits, A.system), set: normalise(c.title) }));
+  const bs = B.courses.map(c => ({ ...c, us: conv(c.credits, B.system), set: normalise(c.title), order: termOrder(c.term) }));
+
+  const pairs = [];
+  bs.forEach((m, mi) => as.forEach((c, ci) => { const s = similarity(m.set, c.set); if (s > 0) pairs.push({ mi, ci, s }); }));
+  pairs.sort((x, y) => y.s - x.s);
+  const usedM = new Set(), usedC = new Set(), best = {};
+  for (const p of pairs) { if (usedM.has(p.mi) || usedC.has(p.ci)) continue; if (p.s < 0.3) break; usedM.add(p.mi); usedC.add(p.ci); best[p.mi] = p; }
+
+  const rows = bs.map((m, mi) => {
+    const p = best[mi], c = p ? as[p.ci] : null;
+    return { b: { code: m.code, title: m.title, credits: m.credits, us: m.us, term: m.term, order: m.order },
+      a: c ? { code: c.code, title: c.title, credits: c.credits, us: c.us } : null,
+      band: !p ? "gap" : p.s >= 0.6 ? "strong" : "partial", score: p ? Math.round(p.s * 100) : 0 };
+  });
+  const strong = rows.filter(r => r.band === "strong").length, partial = rows.filter(r => r.band === "partial").length;
+  const coverage = Math.round(((strong + 0.5 * partial) / rows.length) * 100);
+  const sum = (l) => Math.round(l.reduce((t, x) => t + (x || 0), 0) * 10) / 10;
+  const credits = {
+    aTotal: sum(as.map(c => c.us)), bTotal: sum(bs.map(c => c.us)),
+    strong: sum(rows.filter(r => r.band === "strong").map(r => r.a.us)),
+    partial: sum(rows.filter(r => r.band === "partial").map(r => r.a.us)),
+    bCoveredStrong: sum(rows.filter(r => r.band === "strong").map(r => r.b.us)),
+    converted: A.system !== "us" || B.system !== "us",
+  };
+
+  // Which of B's terms are covered (75%+ strong): basis for advanced-standing advice.
+  const perTerm = {};
+  rows.forEach(r => { if (r.b.order == null) return; const t = perTerm[r.b.order] || (perTerm[r.b.order] = { total: 0, covered: 0 }); t.total++; if (r.band === "strong") t.covered++; });
+  let termsCovered = 0;
+  for (const t of Object.keys(perTerm).map(Number).sort((x, y) => x - y)) { if (perTerm[t].covered / perTerm[t].total >= 0.75) termsCovered++; else break; }
+
+  const la = LEVEL_RANK[A.level] || null, lb = LEVEL_RANK[B.level] || null;
+  let pathway;
+  if (la === 1 && lb === 2) pathway = termsCovered >= 2 ? `Diploma to degree: advanced standing of about ${Math.floor(termsCovered / 2)} year${termsCovered >= 4 ? "s" : ""} looks possible.` : coverage >= 25 ? "Diploma to degree: some credit transfer is likely; full-year advanced standing needs more first-year coverage." : "Diploma to degree: limited overlap; a bridging or foundation route may suit better.";
+  else if (la === 2 && lb === 3) pathway = coverage >= 40 ? "Degree to postgraduate: strong foundation for entry; check specific prerequisites." : "Degree to postgraduate: entry may need bridging courses in the gap areas.";
+  else if (la && lb && la === lb) pathway = termsCovered >= 4 ? "Same level: a 2+2 articulation looks viable." : coverage >= 50 ? "Same level: strong overlap; a dual degree, 2+2 or semester exchange is worth exploring." : coverage >= 25 ? "Same level: partial overlap; a semester exchange or credit-bearing short program fits best." : "Same level: limited overlap; consider short programs or curriculum co-design.";
+  else if (la && lb && la > lb) pathway = "A is at a higher level than B: not a progression route. Useful for co-teaching, shared modules or staff exchange.";
+  else pathway = coverage >= 50 ? "Strong overlap between the two programs." : coverage >= 25 ? "Partial overlap between the two programs." : "Limited overlap between the two programs.";
+
+  return {
+    a: { name: A.name, university: A.university, level: A.level, system: A.system, courses: A.courses.length },
+    b: { name: B.name, university: B.university, level: B.level, system: B.system, courses: B.courses.length },
+    summary: { coverage, strong, partial, gaps: rows.length - strong - partial, termsCovered, credits,
+      rating: coverage >= 60 ? "Strong fit" : coverage >= 30 ? "Moderate fit" : "Limited fit", pathway },
+    rows,
+    unmatched: as.filter((c, ci) => !usedC.has(ci)).map(c => ({ code: c.code, title: c.title, credits: c.credits })),
+    note: "Indicative only. Credit conversion between systems is approximate. The receiving university decides credit transfer from full syllabi, learning outcomes and grades.",
+  };
+}
+
 function programList() {
   return programs().map(p => ({ id: p.id, name: p.name, university: p.university, country: p.country, level: p.level, source: p.source, checked: p.checked, modules: p.modules.filter(m => !m.national).map(m => ({ title: m.title, semester: m.semester })) }));
 }
 
-module.exports = { align, programList };
+module.exports = { align, programList, compareLists, termOrder };

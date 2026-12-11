@@ -88,7 +88,7 @@ function parseLine(line) {
   return { code, title, credits };
 }
 
-function parseCourseText(text) {
+function parseBlock(text) {
   const raw = clean(String(text || "").slice(0, 400000).replace(/\r/g, "")
     .replace(/-{4,}|_{6,}|={4,}/g, "\n") // ruled lines in printed study plans
     // A course code glued to the previous word or number ("completionMGT 3922", "3FIN 2700") starts a new line.
@@ -98,10 +98,17 @@ function parseCourseText(text) {
   const lines = raw.split(/\n+/).map(clean).filter(Boolean);
   const courses = [];
   const seen = new Set();
-  let term = null, section = null;
+  let term = null, section = null, year = null, sem = null;
+  const ORD = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, "1st": 1, "2nd": 2, "3rd": 3, "4th": 4, "5th": 5, one: 1, two: 2, three: 3, four: 4, five: 5, i: 1, ii: 2, iii: 3, iv: 4, v: 5 };
+  const ordNum = (x) => (/^\d$/.test(x) ? Number(x) : ORD[String(x).toLowerCase()] || null);
   for (const line0 of lines) {
-    const t = termKey(line0);
-    if (t && line0.length < 60) term = t;
+    if (line0.length < 70 && !CODE_RE.test(line0)) {
+      const y = line0.match(/\b(first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th)\s+year\b|\byear\s+(\d|one|two|three|four|five|i{1,3}|iv|v)\b/i);
+      const se = line0.match(/\b(first|second|third|1st|2nd|3rd)\s+(?:semester|term|trimester)\b|\b(?:semester|term|trimester)\s+(\d|one|two|three|i{1,3})\b/i);
+      if (y) { year = ordNum(y[1] || y[2]); sem = null; }
+      if (se) sem = ordNum(se[1] || se[2]);
+      if (y || se) term = [year && `Year ${year}`, sem && `Semester ${sem}`].filter(Boolean).join(" · ") || termKey(line0);
+    }
     if (!CODE_RE.test(line0) && SECTION_RE.test(line0) && line0.length < 70) section = line0.replace(/\(?\d+\s*credits?\)?/i, "").trim();
     if (SKIP_RE.test(line0) && !CODE_RE.test(line0)) continue;
     if (/^(choose|select|any|or)\b/i.test(line0) || /\d{3}\s*,\s*\d{3}/.test(line0)) continue; // option lists, not the student's courses
@@ -223,6 +230,33 @@ async function extract(body) {
   const parsed = parseCourseText(src.text);
   if (!parsed.university && body.url) { try { parsed.source_site = new URL(body.url).hostname.replace(/^www\./, ""); } catch (e) {} }
   return { source: { kind: src.kind, pages: src.pages || null, characters: (src.text || "").length }, ...parsed, ...(body.debug === "raw-text" && body.url ? { rawText: String(src.text).slice(0, 12000) } : {}) };
+}
+
+// A document can hold several programs (a catalogue or faculty brochure): split on program headings
+// and read each one on its own, with its own level.
+const PROGRAM_HEAD = /^(?:(?:the\s+)?(?:bachelor|master|doctor|graduate diploma|postgraduate diploma|advanced diploma|diploma|graduate certificate|certificate|associate)\s+(?:of|in)\s+[A-Z][^\n]{2,110}|(?:MBA|BBA|BSc|BA|MSc|MA|BEng|BBus)\b[^\n]{0,90}|(?:bachelor|master)'?s?\s+(?:degree\s+)?(?:program(?:me)?)?\s+in\s+[A-Z][^\n]{2,90})$/i;
+function parseCourseText(text) {
+  const all = parseBlock(text);
+  const lines = String(text || "").replace(/\r/g, "").split(/\n/);
+  const blocks = [];
+  let cur = { head: null, lines: [] };
+  for (const l of lines) {
+    const t = clean(l);
+    if (t.length < 130 && PROGRAM_HEAD.test(t) && !CODE_RE.test(t)) {
+      if (cur.lines.some(x => CODE_RE.test(clean(x)))) blocks.push(cur);
+      cur = { head: t, lines: [l] };
+      continue;
+    }
+    cur.lines.push(l);
+  }
+  blocks.push(cur);
+  let programs = blocks.map(b => {
+    const r = parseBlock(b.lines.join("\n"));
+    return { name: b.head ? clean(b.head).replace(/\s*\(.*$/, "").slice(0, 110) : (r.program || all.program || "Program"), level: r.level || all.level,
+      quality: r.quality, missing: r.missing, courses: r.courses, stats: r.stats };
+  }).filter(p => p.courses.filter(c => c.title).length >= 2);
+  if (!programs.length) programs = [{ name: all.program || "Program", level: all.level, quality: all.quality, missing: all.missing, courses: all.courses, stats: all.stats }];
+  return { ...all, programs: programs.slice(0, 40) };
 }
 
 module.exports = { extract, parseCourseText };

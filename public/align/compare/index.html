@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Two Universities | Curriculum Fit Finder | Global Educare Alliance</title>
+<meta name="description" content="Upload two universities' programme structures and compare their courses side by side: module fit, credits and the pathway that suits, from diploma to degree, 2+2 and degree to postgraduate.">
+<link rel="canonical" href="https://interactive-globe-widget.web.app/align/compare/">
+<style>
+
+  :root { --bg:#0b0f1a; --panel:rgba(18,26,44,.85); --line:#24304d; --text:#e8ecf5; --muted:#93a0bd; --accent:#7c5cff; --cyan:#5ee7ff; --ok:#39d98a; --mid:#ffb84d; --gap:#ff6b6b; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:radial-gradient(1200px 600px at 70% -10%, #1a2550 0%, var(--bg) 55%); color:var(--text); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; min-height:100%; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  .lead { color:var(--muted); margin:0 0 22px; max-width:720px; }
+  .card { background:var(--panel); border:1px solid rgba(94,231,255,.25); border-radius:16px; padding:18px 20px; margin-bottom:16px; backdrop-filter:blur(10px); }
+  .card h2 { margin:0 0 10px; font-size:16px; letter-spacing:.2px; }
+  .step { display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12.5px; text-align:center; line-height:22px; margin-right:8px; }
+  .progs { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+  .prog { text-align:left; background:#0e1628; border:1px solid var(--line); border-radius:12px; padding:12px 14px; color:var(--text); cursor:pointer; font:inherit; }
+  .prog small { display:block; color:var(--muted); }
+  .prog[aria-pressed="true"] { border-color:var(--cyan); box-shadow:0 0 0 1px var(--cyan), 0 0 18px rgba(94,231,255,.25); }
+  details { margin-top:10px; color:var(--muted); font-size:13px; }
+  details ul { columns:2; margin:6px 0 0; padding-left:18px; }
+  textarea, input, select { width:100%; background:#0b1222; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:14px/1.45 system-ui,sans-serif; }
+  textarea { min-height:180px; resize:vertical; }
+  textarea:focus, input:focus, select:focus { outline:none; border-color:var(--cyan); }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  .btn { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 16px; font:600 14px system-ui,sans-serif; cursor:pointer; }
+  .btn:disabled { opacity:.55; cursor:default; }
+  .btn.ghost { background:transparent; border:1px solid var(--line); color:var(--text); }
+  .hint { color:var(--muted); font-size:12.5px; }
+  .summary { display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; }
+  .ring { width:120px; height:120px; border-radius:50%; display:grid; place-items:center; font:700 26px system-ui; }
+  .ring span { display:block; font:500 11px system-ui; color:var(--muted); text-align:center; }
+  .stats { display:flex; gap:10px; flex-wrap:wrap; }
+  .stat { background:#0e1628; border:1px solid var(--line); border-radius:12px; padding:10px 14px; min-width:110px; }
+  .stat b { display:block; font-size:20px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:8px 6px; border-top:1px solid rgba(255,255,255,.07); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+  .chip { display:inline-block; border-radius:999px; padding:1px 9px; font-size:12px; font-weight:600; }
+  .chip.strong { background:rgba(57,217,138,.15); color:var(--ok); }
+  .chip.partial { background:rgba(255,184,77,.15); color:var(--mid); }
+  .chip.gap { background:rgba(255,107,107,.13); color:var(--gap); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; }
+  label { display:flex; flex-direction:column; gap:4px; font-size:12.5px; color:#b9c4dd; }
+  .note { color:var(--muted); font-size:12.5px; margin-top:10px; }
+  .status.ok { color:var(--ok); } .status.err { color:var(--gap); }
+  .hp { position:absolute; left:-9999px; }
+  .flow { list-style:none; counter-reset:f; margin:0 0 16px; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .flow li { counter-increment:f; background:#0e1628; border:1px solid var(--line); border-radius:12px; padding:12px; font-size:13px; }
+  .flow li::before { content:counter(f); display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:rgba(94,231,255,.15); color:var(--cyan); font-weight:700; font-size:12px; margin-bottom:6px; }
+  .flow b { display:block; margin-bottom:2px; }
+  .flow span { color:var(--muted); }
+  .wants { border:0; padding:0; margin:0 0 12px; display:grid; grid-template-columns:repeat(3,1fr); gap:6px 12px; }
+  .wants legend { font-size:12.5px; color:#b9c4dd; margin-bottom:6px; }
+  .wants label { flex-direction:row; align-items:center; gap:8px; color:var(--text); font-size:13.5px; }
+  .wants input { width:auto; }
+  @media (max-width:760px) { .flow { grid-template-columns:1fr 1fr; } .wants { grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px) { .summary { grid-template-columns:1fr; } .grid2 { grid-template-columns:1fr; } details ul { columns:1; } }
+  .drop { border:1.5px dashed var(--line); border-radius:12px; padding:16px; display:grid; gap:10px; margin:0 0 12px; background:rgba(255,255,255,.02); }
+  .drop.over { border-color:var(--cyan); background:rgba(56,189,248,.06); }
+  .drop .row { margin:0; }
+  .found { font-size:13px; color:var(--muted, #9aa7bd); }
+  .found b { color:var(--text); }
+  .cr { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:12px 0 0; }
+  .cr div { background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:10px; padding:10px; font-size:13px; }
+  .cr b { display:block; font-size:20px; }
+  .formats { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .formats label { display:flex; gap:6px; align-items:center; width:auto; border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; font-size:13px; }
+  .formats input { width:auto; }
+  .previews { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:14px; }
+  .previews figure { margin:0; background:#0b1222; border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .previews img { width:100%; border-radius:6px; display:block; }
+  .previews figcaption { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; font-size:13px; }
+  .previews a { color:#9fb4ff; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted, #9aa7bd); justify-content:center; }
+  .legend span { display:flex; align-items:center; gap:5px; }
+  .legend i { width:10px; height:10px; border-radius:2px; display:inline-block; }
+  .crbar { display:flex; gap:2px; height:12px; border-radius:6px; overflow:hidden; margin:14px 0 0; }
+  .crbar span { display:block; height:100%; }
+
+  .sides { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:820px) { .sides { grid-template-columns:1fr; } }
+  .side h2 small { display:block; font-weight:400; color:var(--muted); font-size:12.5px; margin-top:2px; }
+  .plist { display:grid; gap:8px; margin:10px 0; }
+  .pcard { text-align:left; background:#0e1628; border:1px solid var(--line); border-radius:10px; padding:9px 12px; color:var(--text); cursor:pointer; font:inherit; }
+  .pcard small { display:block; color:var(--muted); font-size:12px; }
+  .pcard[aria-pressed="true"] { border-color:var(--cyan); box-shadow:0 0 0 1px var(--cyan); }
+  .q { font-size:11px; padding:1px 7px; border-radius:999px; margin-left:6px; }
+  .q.good { background:rgba(57,217,138,.15); color:var(--ok); } .q.partial { background:rgba(255,184,77,.15); color:var(--mid); }
+  .side textarea { min-height:150px; font-size:13px; }
+  .verdict { background:#0e1628; border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:0; padding:10px 14px; margin:12px 0; }
+  .twocol td:nth-child(1), .twocol td:nth-child(3) { width:36%; }
+  .term { color:var(--muted); font-size:12px; display:block; }
+  .found { font-size:13px; color:var(--muted); display:block; margin-top:6px; }
+  .found b { color:var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="hint"><a href="/align/" style="color:#9fb4ff">← Curriculum Alignment Tool</a></p>
+  <h1>Curriculum fit finder: compare two universities</h1>
+  <p class="lead">Upload each university's programme structure, study plan or course catalogue. We read the programs and courses on each side, then compare them module by module with credits, and suggest the pathway that fits: diploma to degree, 2+2, dual degree or degree to postgraduate.</p>
+
+  <div class="sides">
+    <section class="card side" id="sideA">
+      <h2><span class="step">A</span>Sending university<small>Where students study first</small></h2>
+    </section>
+    <section class="card side" id="sideB">
+      <h2><span class="step">B</span>Receiving university<small>Where students continue or transfer</small></h2>
+    </section>
+  </div>
+
+  <div class="row" style="margin:0 0 16px"><button class="btn" id="go" disabled>Compare A with B</button><span class="hint" id="goHint">Choose a program on both sides.</span></div>
+
+  <section class="card" id="results" hidden></section>
+
+  <section class="card" id="send" hidden>
+    <h2><span class="step">✦</span>Ask Global Educare Alliance to facilitate</h2>
+    <p class="hint">We review the mapping with both universities, make the introductions and support the agreement.</p>
+    <form id="sendForm" novalidate>
+      <div class="grid2">
+        <label>Name*<input name="name" required maxlength="120" autocomplete="name"></label>
+        <label>Work email*<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+        <label>Organisation*<input name="organisation" required maxlength="160" autocomplete="organization"></label>
+        <label>Partner type<select name="partnerType" id="ptype"></select></label>
+      </div>
+      <label style="margin-top:10px">Anything to add<textarea name="message" style="min-height:80px" maxlength="1500" placeholder="Intakes, cohort size, timeline, the agreement you have in mind…"></textarea></label>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row"><button class="btn" type="submit">Request facilitation</button><span class="status" id="status" role="status"></span></div>
+    </form>
+  </section>
+  <p class="note">Files are read on our server and never stored. Results are indicative: the receiving university decides credit transfer from full syllabi, learning outcomes and grades.</p>
+</div>
+<script>
+(() => {
+  const ENDPOINT = 'https://rajaratnams.wixsite.com/global-educare-allia/_functions/partnerInquiry';
+  const TYPES = ['University', 'College / pathway provider', 'School (K-12 / dual credit)', 'Industry / employer', 'Government / ministry', 'Scholarship / funding body', 'NGO / foundation', 'Business developer / recruitment agent', 'EdTech / training provider', 'Research institute', 'Other'];
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  $('ptype').innerHTML = TYPES.map(t => `<option>${esc(t)}</option>`).join('');
+  const SYSTEMS = [['us', 'Semester credits (Canada, US, Thailand, Philippines)'], ['mqa', 'Malaysian credits (MQA)'], ['ects', 'ECTS (Europe)'], ['cats', 'UK credits (CATS)']];
+  const LEVELS = ['Undergraduate', 'Postgraduate', 'Diploma / certificate'];
+  const state = { A: { programs: [], sel: null, university: '' }, B: { programs: [], sel: null, university: '' } };
+  let tess = null;
+  const loadTess = () => tess || (tess = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; sc.onload = () => res(window.Tesseract); sc.onerror = rej; document.head.appendChild(sc); }));
+  const toB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
+  const toLines = cs => cs.map(c => [c.code || '', c.title || '', c.credits == null ? '' : c.credits, c.term || ''].join(' | ')).join('\n');
+  const fromLines = t => t.split(/\n+/).map(l => l.split('|').map(x => x.trim())).filter(p => p[1] || p[0]).map(([code, title, credits, term]) => ({ code, title: title || '', credits: credits === '' || credits == null ? null : Number(credits), term: term || null }));
+
+  function build(K) {
+    const el = $('side' + K);
+    el.insertAdjacentHTML('beforeend', `
+      <div class="drop" style="border:1.5px dashed var(--line);border-radius:12px;padding:12px;display:grid;gap:8px">
+        <div class="row" style="margin:0">
+          <label class="btn" style="flex-direction:row;cursor:pointer;color:#fff">Upload files<input type="file" id="f${K}" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.csv,.html,.htm" hidden></label>
+          <input id="u${K}" type="url" placeholder="…or paste a link" style="flex:1;min-width:160px">
+          <button class="btn ghost" id="ub${K}" type="button">Read</button>
+        </div>
+        <span class="hint">Programme structures, study plans or catalogues with course names, credits and level. Add several files if needed.</span>
+        <span class="found" id="msg${K}" role="status"></span>
+      </div>
+      <div class="plist" id="pl${K}"></div>
+      <div id="ed${K}" hidden>
+        <div class="grid2">
+          <label>University<input id="uni${K}" maxlength="120"></label>
+          <label>Level<select id="lvl${K}">${LEVELS.map(l => `<option>${l}</option>`).join('')}</select></label>
+        </div>
+        <label style="margin-top:8px">Credit system<select id="sys${K}">${SYSTEMS.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
+        <label style="margin-top:8px">Courses (code | name | credits | year/semester), edit if needed<textarea id="ta${K}"></textarea></label>
+      </div>`);
+    const say = (t, err) => { $('msg' + K).innerHTML = t; $('msg' + K).style.color = err ? 'var(--gap)' : ''; };
+    async function send(body) {
+      const r = await fetch('/api/align/extract', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Could not read that file.'); return d;
+    }
+    function add(d, label) {
+      if (d.quality === 'reject' || !d.programs || !d.programs.some(p => p.courses.some(c => c.title))) {
+        say(`<b>${esc(label)}</b>: no course list found${d.stats && d.stats.withoutTitles ? ` (${d.stats.withoutTitles} course codes but no names)` : ''}. Please upload a file with <b>course names, credit weightage and level</b> for an accurate reading.`, true); return;
+      }
+      if (d.university) state[K].university = d.university;
+      d.programs.forEach(p => state[K].programs.push({ ...p, courses: p.courses.filter(c => c.title), university: d.university || d.source_site || '' }));
+      say(`Read <b>${esc(label)}</b>: ${d.programs.length} program${d.programs.length > 1 ? 's' : ''} found.`);
+      list();
+    }
+    function list() {
+      $('pl' + K).innerHTML = state[K].programs.map((p, i) => `<button class="pcard" type="button" data-i="${i}" aria-pressed="${state[K].sel === i}">
+        ${esc(p.name)}<span class="q ${p.quality}">${p.quality === 'good' ? 'complete' : 'needs ' + esc((p.missing || []).join(', ') || 'review')}</span>
+        <small>${esc(p.university || '')}${p.level ? ' · ' + esc(p.level) : ''} · ${p.courses.length} courses${p.stats && p.stats.withCredits ? ' · ' + p.stats.totalCredits + ' credits' : ''}</small></button>`).join('');
+      $('pl' + K).querySelectorAll('.pcard').forEach(b => b.addEventListener('click', () => pick(Number(b.dataset.i))));
+      if (state[K].programs.length && state[K].sel == null) pick(0);
+    }
+    function pick(i) {
+      state[K].sel = i; const p = state[K].programs[i];
+      $('pl' + K).querySelectorAll('.pcard').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.i) === i)));
+      $('ed' + K).hidden = false; $('uni' + K).value = p.university || state[K].university || '';
+      if (p.level) $('lvl' + K).value = p.level;
+      $('ta' + K).value = toLines(p.courses); ready();
+    }
+    $('f' + K).addEventListener('change', async e => {
+      for (const f of [...e.target.files]) {
+        if (f.size > 12 * 1024 * 1024) { say(`${esc(f.name)} is over 12 MB.`, true); continue; }
+        try {
+          say(`Reading ${esc(f.name)}…`);
+          if (/^image\//.test(f.type)) { const T = await loadTess(); const o = await T.recognize(f, 'eng'); add(await send({ text: o.data.text, ocr: true }), f.name); }
+          else add(await send({ file: await toB64(f), filename: f.name, mime: f.type }), f.name);
+        } catch (err) { say(esc(err.message), true); }
+      }
+      e.target.value = '';
+    });
+    $('ub' + K).addEventListener('click', async () => {
+      const u = $('u' + K).value.trim(); if (!u) return; say('Reading the link…');
+      try { add(await send({ url: u }), new URL(u).hostname); } catch (err) { say(esc(err.message), true); }
+    });
+    $('ta' + K).addEventListener('input', ready);
+  }
+  build('A'); build('B');
+  function ready() { const ok = ['A', 'B'].every(K => $('ed' + K) && !$('ed' + K).hidden && fromLines($('ta' + K).value).filter(c => c.title).length >= 2); $('go').disabled = !ok; $('goHint').textContent = ok ? '' : 'Choose a program on both sides.'; }
+
+  let last = null;
+  const side = K => { const p = state[K].programs[state[K].sel] || {}; return { name: p.name, university: $('uni' + K).value, level: $('lvl' + K).value, system: $('sys' + K).value, courses: fromLines($('ta' + K).value) }; };
+  $('go').addEventListener('click', async () => {
+    $('go').disabled = true; $('go').textContent = 'Comparing…';
+    try {
+      const r = await fetch('/api/align/compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: side('A'), b: side('B') }) });
+      const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Comparison failed.');
+      last = d; show(d);
+    } catch (err) { $('results').hidden = false; $('results').innerHTML = `<p class="status err">${esc(err.message)}</p>`; }
+    finally { $('go').disabled = false; $('go').textContent = 'Compare A with B'; }
+  });
+
+  function show(d) {
+    const s = d.summary, c = s.coverage, tot = s.strong + s.partial + s.gaps || 1, a1 = s.strong / tot * 360, a2 = a1 + s.partial / tot * 360;
+    const rc = c >= 60 ? 'var(--ok)' : c >= 30 ? 'var(--mid)' : 'var(--gap)', cr = s.credits, w = v => cr.aTotal ? Math.round(v / cr.aTotal * 100) : 0;
+    const name = x => `${esc(x.university || '')}${x.university && x.name ? ' · ' : ''}${esc(x.name || '')}`;
+    $('results').hidden = false;
+    $('results').innerHTML = `
+      <h2>${name(d.a)} <span class="hint">→</span> ${name(d.b)}</h2>
+      <div class="summary">
+        <div style="display:grid;justify-items:center;gap:8px">
+          <div class="ring" role="img" aria-label="${s.strong} strong, ${s.partial} partial, ${s.gaps} gaps; ${c}% coverage" style="background:conic-gradient(var(--ok) 0 ${a1}deg, var(--mid) ${a1}deg ${a2}deg, var(--gap) ${a2}deg 360deg)"><div style="background:#0e1628;width:92px;height:92px;border-radius:50%;display:grid;place-items:center">${c}%<span>of B covered</span></div></div>
+          <span class="chip" style="border:1px solid ${rc};color:${rc}">${esc(s.rating)}</span>
+          <div class="legend"><span><i style="background:var(--ok)"></i>Strong ${s.strong}</span><span><i style="background:var(--mid)"></i>Partial ${s.partial}</span><span><i style="background:var(--gap)"></i>Gap ${s.gaps}</span></div>
+        </div>
+        <div>
+          <div class="verdict"><b>Suggested pathway</b><br>${esc(s.pathway)}${s.termsCovered ? ` <span class="hint">(${s.termsCovered} of B's opening semester${s.termsCovered > 1 ? 's' : ''} covered)</span>` : ''}</div>
+          ${cr.aTotal ? `<div class="crbar"><span style="width:${w(cr.strong)}%;background:var(--ok)"></span><span style="width:${w(cr.partial)}%;background:var(--mid)"></span><span style="width:${Math.max(0, 100 - w(cr.strong) - w(cr.partial))}%;background:rgba(255,255,255,.18)"></span></div>
+          <div class="legend" style="justify-content:flex-start;margin-top:6px"><span><i style="background:var(--ok)"></i>${cr.strong} of A's ${cr.aTotal} credits on strong matches</span><span><i style="background:var(--mid)"></i>${cr.partial} to review</span></div>
+          ${cr.converted ? '<p class="hint" style="margin:4px 0 0">Credits converted to semester-credit equivalents (approximate).</p>' : ''}` : ''}
+        </div>
+      </div>
+      <table class="twocol" style="margin-top:14px"><thead><tr><th>B: receiving course</th><th>Cr</th><th>A: matching course</th><th>Cr</th><th>Match</th></tr></thead><tbody>
+      ${d.rows.map(r => `<tr><td>${esc(r.b.code)} ${esc(r.b.title)}${r.b.term ? `<span class="term">${esc(r.b.term)}</span>` : ''}</td><td>${r.b.credits ?? ''}</td>
+        <td>${r.a ? `${esc(r.a.code)} ${esc(r.a.title)}` : '<span class="hint">—</span>'}</td><td>${r.a && r.a.credits != null ? r.a.credits : ''}</td>
+        <td><span class="chip ${r.band}">${r.band === 'gap' ? 'Gap' : (r.band === 'strong' ? 'Strong' : 'Partial') + ' · ' + r.score}</span></td></tr>`).join('')}
+      </tbody></table>
+      ${d.unmatched.length ? `<p class="note"><b>A's courses with no equivalent at B:</b> ${d.unmatched.map(u => esc(`${u.code} ${u.title}`)).join(' · ')}</p>` : ''}
+      <p class="note">${esc(d.note)}</p>`;
+    $('send').hidden = false;
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  $('sendForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target), st = $('status');
+    const name = fd.get('name'), email = fd.get('email'), org = fd.get('organisation');
+    if (!name || !org || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email || '')) { st.textContent = 'Please add your name, organisation and a valid email.'; st.className = 'status err'; return; }
+    if (!last) return;
+    const s = last.summary, nm = x => [x.university, x.name].filter(Boolean).join(' · ');
+    const msg = [`Facilitation request · fit finder: ${nm(last.a)} → ${nm(last.b)}`, `${s.rating}: ${s.coverage}% of B covered · ${s.strong} strong · ${s.partial} partial · ${s.gaps} gaps`, `Pathway: ${s.pathway}`, fd.get('message') ? `Note: ${fd.get('message')}` : ''].filter(Boolean).join('\n');
+    const body = { name, email, organisation: org, partnerType: fd.get('partnerType'), interests: ['Curriculum alignment', 'Articulation agreement', 'Credit transfer / pathways'], message: msg.slice(0, 3000), website: fd.get('website'), source: 'Curriculum fit finder' };
+    const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = 'Sending…'; st.className = 'status';
+    try {
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'failed');
+      e.target.reset(); st.textContent = 'Thank you. Our partnerships team will be in touch.'; st.className = 'status ok';
+    } catch (err) { st.textContent = 'Could not send right now. Please try again.'; st.className = 'status err'; }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -621,6 +621,12 @@ app.post("/api/advisor/match", (req, res) => {
 const aligner = require("./align");
 const extractor = require("./extract");
 // Course extraction from an uploaded brochure, a link or pasted text. The file is read in memory and never stored.
+app.post("/api/align/compare", (req, res) => {
+  const out = aligner.compareLists((req.body || {}).a, (req.body || {}).b);
+  res.set("Cache-Control", "no-store");
+  if (out.error) return res.status(400).json(out);
+  res.json(out);
+});
 app.post("/api/align/extract", async (req, res) => {
   try {
     const out = await extractor.extract(req.body || {});
