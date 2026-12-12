@@ -477,6 +477,383 @@
     }
    ]
   },
+  "Europe": {
+   "title": "🌍 Study in Europe – Complete Student Guide",
+   "page": "https://interactive-globe-widget.web.app/insights/study-in-europe/",
+   "sections": [
+    {
+     "title": "1 Governance & Higher-Education Landscape",
+     "items": [
+      {
+       "text": "Europe counts 40+ countries in the European Higher Education Area (EHEA), all using the compatible Bologna three-cycle structure (Bachelor-Master-PhD). Mobility is encouraged through Erasmus+ and the Lisbon Recognition Convention.",
+       "links": [
+        "https://ehea.info/",
+        "https://erasmus-plus.ec.europa.eu/",
+        "https://europa.eu/youreurope/citizens/education/recognition-of-diplomas/index_en.htm"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "2 Flagship Universities (by region)",
+     "items": [
+      {
+       "text": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 University of Oxford | UK (research, humanities)"
+      },
+      {
+       "text": "🇩🇪 TU München | Germany (engineering, AI)"
+      },
+      {
+       "text": "🇳🇱 Delft University of Technology | Netherlands (aero-space, architecture)"
+      },
+      {
+       "text": "🇫🇷 Sorbonne University | France (sciences, arts)"
+      },
+      {
+       "text": "🇸🇪 KTH Royal Institute | Sweden (sustainable tech)"
+      },
+      {
+       "text": "🇮🇹 University of Bologna | Italy (Europe’s oldest university)"
+      }
+     ]
+    },
+    {
+     "title": "3 Typical Cost of Living (EUR / month)",
+     "items": [
+      {
+       "text": "Accommodation: €300 – 900 (dorm & shared flats cheaper in Central/Eastern Europe)"
+      },
+      {
+       "text": "Food & groceries: €200 – 400"
+      },
+      {
+       "text": "Local transport (student pass): €30 – 80"
+      },
+      {
+       "text": "Personal / leisure: €150 – 300"
+      },
+      {
+       "text": "Benchmarks from Study.eu cost survey 2024.",
+       "links": [
+        "https://study.eu/article/cost-of-living-for-students-in-europe"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "4 Work Rights & Minimum Wages",
+     "items": [
+      {
+       "text": "Most Schengen/EU countries let non-EU students work up to 20 hrs/week during term and full-time in vacations. Hourly student wages range €9 – 15 (higher in Nordic & Western Europe). Check national limits (example: France 964 hrs/year; Germany 140 full days). Your Europe – Working while studying",
+       "links": [
+        "https://europa.eu/youreurope/citizens/work/work-abroad/index_en.htm"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "4a Visas, Residence & Post-Study Stay",
+     "items": [
+      {
+       "text": "Long-Stay Student Visa (type D) ➜ converted to a residence permit after arrival."
+      },
+      {
+       "text": "Post-study job-seeker permits 12–24 months (e.g., Germany 18 months, France 12+12, Netherlands 12)."
+      },
+      {
+       "text": "Highly-skilled graduates may apply for an EU Blue Card.",
+       "links": [
+        "https://europa.eu/youreurope/citizens/work/work-abroad/eu-blue-card/index_en.htm"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "5 Indicative Flight Costs (return)",
+     "items": [
+      {
+       "text": "India → Europe: USD 600 – 1,000"
+      },
+      {
+       "text": "North America → Europe: USD 500 – 800"
+      },
+      {
+       "text": "Bangkok → Frankfurt: USD 750 – 1,100 (peak-season higher)"
+      }
+     ]
+    },
+    {
+     "title": "6 Accommodation Options",
+     "items": [
+      {
+       "text": "University/CROUS/Studentenwerk dorms: €250 – 550"
+      },
+      {
+       "text": "Private flat share (WG / colocation): €400 – 900"
+      },
+      {
+       "text": "Booking platforms: HousingAnywhere, Spotahome, ErasmusU"
+      }
+     ]
+    },
+    {
+     "title": "7 Lifestyle & Food",
+     "items": [
+      {
+       "text": "Campus refectories (“Mensa”, CROUS restos U, etc.): hot meals €3 – 5"
+      },
+      {
+       "text": "Popular delivery apps: Wolt, Glovo, Uber Eats, Deliveroo"
+      },
+      {
+       "text": "Cultural card / ISIC often yields €5–10 cinema tickets & museum discounts"
+      }
+     ]
+    },
+    {
+     "title": "8 Transport & Mobility",
+     "items": [
+      {
+       "text": "Integrated metro-tram-bus systems (student monthly €30 – 60)"
+      },
+      {
+       "text": "National rail passes – Interrail / Jugendticket / Carte Avantage, etc."
+      },
+      {
+       "text": "Budget airlines for intra-Europe travel: Ryanair, easyJet, WizzAir"
+      }
+     ]
+    },
+    {
+     "title": "9 Healthcare & Insurance",
+     "items": [
+      {
+       "text": "EU/EEA students: bring the EHIC card. Non-EU students: must buy private or state student insurance (≈ €40 – 80 / month) as part of visa requirements.",
+       "links": [
+        "https://ec.europa.eu/social/main.jsp?catId=559"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "10 Taxes",
+     "items": [
+      {
+       "text": "Part-time earnings usually taxable, but most countries grant a basic tax-free allowance (e.g., Germany €12,348 in 2026, France €5,963 in 2024). File an annual declaration if your income exceeds the threshold."
+      }
+     ]
+    },
+    {
+     "title": "11 Sport & Recreation",
+     "items": [
+      {
+       "text": "University leagues: football, basketball, handball, swimming, rowing"
+      },
+      {
+       "text": "Outdoor life: Alps skiing, Mediterranean sailing, cycling routes (EuroVelo)"
+      },
+      {
+       "text": "Discounted memberships to campus gyms (often €25 – 40/semester)"
+      }
+     ]
+    },
+    {
+     "title": "12 Banking for International Students",
+     "items": [
+      {
+       "text": "N26 / Revolut – pan-European digital accounts with free SEPA transfers"
+      },
+      {
+       "text": "Traditional: Deutsche Bank (DE), BNP Paribas (FR), Santander (ES), ING (NL)"
+      },
+      {
+       "text": "Most banks offer “Student” packages: zero-fee account + debit card"
+      }
+     ]
+    },
+    {
+     "title": "13 Entrepreneurship & Start-up Visas",
+     "items": [
+      {
+       "text": "Vibrant hubs: Berlin, Paris Station F, Amsterdam Science Park, Barcelona 22@, Lisbon Hub."
+      },
+      {
+       "text": "National Start-Up visas in 🇫🇷 France, 🇳🇱 Netherlands, 🇵🇹 Portugal, 🇪🇪 Estonia."
+      },
+      {
+       "text": "EU funding: EIC Accelerator, Horizon Europe.",
+       "links": [
+        "https://eic.ec.europa.eu/eic-funding-opportunities",
+        "https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "14 Scholarships & Erasmus+",
+     "items": [
+      {
+       "text": "Erasmus+ Credit Mobility (semester exchange & traineeships)",
+       "links": [
+        "https://erasmus-plus.ec.europa.eu/opportunities/staff-and-learners"
+       ]
+      },
+      {
+       "text": "Erasmus Mundus Joint Master Degrees",
+       "links": [
+        "https://www.eacea.ec.europa.eu/scholarships/emjmd-catalogue_en"
+       ]
+      },
+      {
+       "text": "National scholarship portals: DAAD (DE), Campus France, Study in Holland, Study in Sweden"
+      },
+      {
+       "text": "Toggle Erasmus+ Mobility Details"
+      },
+      {
+       "text": "Erasmus+ International Credit Mobility (ICM) funds two-way exchanges:"
+      },
+      {
+       "text": "EU → Partner countries (e.g., Canada, Thailand)"
+      },
+      {
+       "text": "Partner countries → EU (requires an active ICM agreement)"
+      },
+      {
+       "text": "Erasmus Mundus master’s consortia are open worldwide—full scholarships covering tuition, travel and stipend. Source: Erasmus+ Programme Guide 2024.",
+       "links": [
+        "https://erasmus-plus.ec.europa.eu/programme-guide/part-b/key-action-1"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "15 Worship Communities (English-speaking)",
+     "items": [
+      {
+       "text": "Hillsong Church (London, Paris, Barcelona, Stockholm)"
+      },
+      {
+       "text": "International Baptist Church of Paris"
+      },
+      {
+       "text": "St George’s Anglican Church (Berlin)"
+      },
+      {
+       "text": "International Church of Vienna"
+      }
+     ]
+    },
+    {
+     "title": "16 Helpful Apps",
+     "items": [
+      {
+       "text": "Citymapper / Google Maps (transit)"
+      },
+      {
+       "text": "FreeNow / Bolt (ride-hailing)"
+      },
+      {
+       "text": "Glovo / Wolt / Deliveroo (food delivery)"
+      },
+      {
+       "text": "Wise / Revolut (multi-currency payments)"
+      }
+     ]
+    },
+    {
+     "title": "17 Live Weather",
+     "items": [
+      {
+       "text": "Meteoalarm – Pan-European Weather & Alerts",
+       "links": [
+        "https://www.meteoalarm.org/en"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "18 Seasonal Weather Snapshot (continental average)",
+     "items": [],
+     "table": [
+      [
+       "Season",
+       "Months",
+       "Avg Temp (°C)",
+       "Highlights"
+      ],
+      [
+       "Winter",
+       "Dec-Feb",
+       "-5 – 5",
+       "Ski season (Alps, Nordics); short daylight"
+      ],
+      [
+       "Spring",
+       "Mar-May",
+       "5 – 15",
+       "Cherry blossom (Germany); Easter markets"
+      ],
+      [
+       "Summer",
+       "Jun-Aug",
+       "15 – 30",
+       "Festivals, beach escapes (Med), long days"
+      ],
+      [
+       "Autumn",
+       "Sep-Nov",
+       "5 – 20",
+       "Oktoberfest, wine harvests, colourful foliage"
+      ]
+     ]
+    },
+    {
+     "title": "19 Key Official Links",
+     "items": [
+      {
+       "text": "EU “Study in Europe” portal",
+       "links": [
+        "https://europa.eu/youreurope/citizens/education/index_en.htm"
+       ]
+      },
+      {
+       "text": "Erasmus+ (European Commission)",
+       "links": [
+        "https://erasmus-plus.ec.europa.eu/"
+       ]
+      },
+      {
+       "text": "European Higher Education Area (EHEA)",
+       "links": [
+        "https://ehea.info/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "20 Europe on the Map",
+     "items": [],
+     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d18320210.681517307!2d-14.134334198249684!3d54.5260083027108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c849175556e631%3A0x400fef68b7ddad0!2sEurope!5e0!3m2!1sen!2sth!4v1717777777777"
+    }
+   ],
+   "updates": [
+    {
+     "what": "Germany work days (example)",
+     "was": "120 full days",
+     "now": "140 full days",
+     "source": "Make it in Germany",
+     "url": "https://www.make-it-in-germany.com/en/"
+    },
+    {
+     "what": "Germany tax-free allowance (example)",
+     "was": "€10,908 (2024)",
+     "now": "€12,348 (2026)",
+     "source": "Hanseatic Bank: changes 2026",
+     "url": "https://www.hanseaticbank.de/klarmacher/wissen/steuern-und-finanzen-was-aendert-sich-im-neuen-jahr"
+    }
+   ]
+  },
   "France": {
    "title": "Study in France – Complete Student Guide",
    "page": "https://interactive-globe-widget.web.app/insights/study-in-france/",
@@ -1129,6 +1506,354 @@
      "now": "€12 348 (2026)",
      "source": "Hanseatic Bank: changes 2026",
      "url": "https://www.hanseaticbank.de/klarmacher/wissen/steuern-und-finanzen-was-aendert-sich-im-neuen-jahr"
+    }
+   ]
+  },
+  "India": {
+   "title": "Study in India – Complete Student Guide",
+   "page": "https://interactive-globe-widget.web.app/insights/study-in-india/",
+   "sections": [
+    {
+     "title": "1 Governance & Higher-Education Landscape",
+     "items": [
+      {
+       "text": "India is the world’s largest parliamentary democracy. Higher education is overseen by the University Grants Commission (UGC); degrees follow the National Education Policy (NEP 2020) three- or four-year Bachelor, two-year Master and PhD cycle. 1 200+ universities and 43 000 colleges span public, private and prestigious Institutes of National Importance (IITs, IIMs, NITs, IISc)."
+      }
+     ]
+    },
+    {
+     "title": "2 Flagship Universities",
+     "items": [
+      {
+       "text": "IIT Bombay – Engineering, AI"
+      },
+      {
+       "text": "IISc Bangalore – Pure & Applied Sciences"
+      },
+      {
+       "text": "IIT Delhi – Technology, Entrepreneurship"
+      },
+      {
+       "text": "University of Delhi – Humanities & Commerce"
+      },
+      {
+       "text": "IIM Ahmedabad – Business & Analytics"
+      },
+      {
+       "text": "Manipal Academy of Higher Education – Health Sciences"
+      }
+     ]
+    },
+    {
+     "title": "3 Typical Cost of Living (INR / month)",
+     "items": [
+      {
+       "text": "Accommodation: ₹8 000 – 18 000 (dorm/PG to studio)"
+      },
+      {
+       "text": "Food & groceries: ₹4 000 – 6 000"
+      },
+      {
+       "text": "Local transport (metro/bus pass): ₹1 000 – 2 000"
+      },
+      {
+       "text": "Personal / leisure: ₹3 000 – 5 000"
+      },
+      {
+       "text": "Benchmarks from RBI CPI basket & Study in India survey 2024 (Delhi / Bengaluru / Pune averages)."
+      }
+     ]
+    },
+    {
+     "title": "4 Work Rights & Earnings",
+     "items": [
+      {
+       "text": "The Student (S) Visa does not allow regular paid employment. Curricular internships or practical training are permitted when integral to the study programme—requires FRRO endorsement and university NOC. Typical paid internship stipend: ₹10 000 – 20 000 per month (tech), ₹5 000 – 12 000 (non-tech)."
+      }
+     ]
+    },
+    {
+     "title": "4a Visas, Residence & Post-Study Options",
+     "items": [
+      {
+       "text": "S-Visa (Student) – apply online then visit the Indian Mission; register with FRRO within 14 days if stay > 180 days."
+      },
+      {
+       "text": "Employment Visa (E-Visa) – possible after graduation with a salary above ₹16.25 lakh/year (≈ US$25 000) and company sponsorship."
+      },
+      {
+       "text": "Business / Start-up Visa – for entrepreneurs establishing a private-limited company under Startup India.",
+       "links": [
+        "https://www.startupindia.gov.in/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "5 Indicative Flight Costs (return)",
+     "items": [
+      {
+       "text": "Bangkok → Delhi: USD 250 – 400"
+      },
+      {
+       "text": "London → Mumbai: USD 600 – 850"
+      },
+      {
+       "text": "Toronto → New Delhi: USD 800 – 1 200"
+      }
+     ]
+    },
+    {
+     "title": "6 Accommodation Options",
+     "items": [
+      {
+       "text": "University hostel: ₹5 000 – 10 000"
+      },
+      {
+       "text": "PG (paying guest) shared room: ₹8 000 – 15 000"
+      },
+      {
+       "text": "1-BHK apartment (city fringe): ₹15 000 – 30 000"
+      },
+      {
+       "text": "Platforms: Housing.com, NoBroker, NestAway"
+      }
+     ]
+    },
+    {
+     "title": "7 Lifestyle & Food",
+     "items": [
+      {
+       "text": "Campus mess meal: ₹50 – 80"
+      },
+      {
+       "text": "Street food (Vada Pav / Dosa): ₹30 – 60"
+      },
+      {
+       "text": "Delivery apps: Swiggy, Zomato, Blinkit (10-min groceries)"
+      }
+     ]
+    },
+    {
+     "title": "8 Transport & Mobility",
+     "items": [
+      {
+       "text": "Delhi & Bengaluru Metro student pass: ₹800 ±/month"
+      },
+      {
+       "text": "App taxis / bikes: Uber, Ola, Rapido"
+      },
+      {
+       "text": "Rail travel: IRCTC student concession for some categories"
+      },
+      {
+       "text": "Low-cost airlines: IndiGo, Akasa, SpiceJet"
+      }
+     ]
+    },
+    {
+     "title": "9 Healthcare & Insurance",
+     "items": [
+      {
+       "text": "Foreign students must hold private health insurance. Some universities bundle group policies (~₹6 000 / year). Public hospitals are low-cost but crowded; private hospitals charge ₹1 000 + for OPD consultation."
+      }
+     ]
+    },
+    {
+     "title": "10 Taxes",
+     "items": [
+      {
+       "text": "Income ≤ ₹4 lakh / year is tax-exempt under the default new tax regime (₹2.5 lakh under the old regime). Obtain PAN card for internships; file ITR-1 if earning salary or stipend."
+      }
+     ]
+    },
+    {
+     "title": "11 Sport & Recreation",
+     "items": [
+      {
+       "text": "Campus facilities: cricket, badminton, basketball, gyms (IIT – “sports pass” ₹750/sem)"
+      },
+      {
+       "text": "Trekking in Himalayas, surfing in Goa, heritage walks"
+      }
+     ]
+    },
+    {
+     "title": "12 Banking for International Students",
+     "items": [
+      {
+       "text": "State Bank of India (SBI) – GlobalNRI / student savings"
+      },
+      {
+       "text": "ICICI & HDFC – zero-fee campus accounts"
+      },
+      {
+       "text": "Niyo Global prepaid card (forex + UPI)"
+      }
+     ]
+    },
+    {
+     "title": "13 Entrepreneurship & Start-up India",
+     "items": [
+      {
+       "text": "Startup India Seed Fund & DPIIT recognition"
+      },
+      {
+       "text": "Technological Incubation centres at IITs, IIIT-Hyderabad, IIMs"
+      },
+      {
+       "text": "Foreigners can incorporate a Pvt Ltd with an Indian director & SPICe+ digital filing."
+      }
+     ]
+    },
+    {
+     "title": "14 Scholarships & Mobility",
+     "items": [
+      {
+       "text": "ICCR Scholarship (Govt. of India) – full tuition + stipend"
+      },
+      {
+       "text": "“Study in India” Scholarships (90+ partner universities)"
+      },
+      {
+       "text": "Erasmus+ Credit Mobility (EU ↔ India) and EMJMD"
+      },
+      {
+       "text": "Toggle Erasmus+ Mobility Details"
+      },
+      {
+       "text": "Erasmus+ ICM funds exchanges both ways if your Indian university has an active MoU with an EU institution. Erasmus Mundus Masters are open worldwide—Indians make up one of the largest awardee groups each year."
+      },
+      {
+       "text": "Source: Erasmus+ Programme Guide 2024; EACEA statistics."
+      }
+     ]
+    },
+    {
+     "title": "15 Worship Communities",
+     "items": [
+      {
+       "text": "Sacred Heart Cathedral, New Delhi"
+      },
+      {
+       "text": "St Patrick’s Church, Bengaluru"
+      },
+      {
+       "text": "C3 Mumbai (English service)"
+      }
+     ]
+    },
+    {
+     "title": "16 Helpful Apps",
+     "items": [
+      {
+       "text": "Paytm / PhonePe (UPI payments)"
+      },
+      {
+       "text": "IRCTC Rail Connect"
+      },
+      {
+       "text": "Ola / Uber / Rapido"
+      },
+      {
+       "text": "Swiggy / Zomato / Blinkit"
+      }
+     ]
+    },
+    {
+     "title": "17 Live Weather",
+     "items": [
+      {
+       "text": "IMD – India Meteorological Department",
+       "links": [
+        "https://mausam.imd.gov.in/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "18 Seasonal Weather Snapshot",
+     "items": [
+      {
+       "text": "*Metro city averages; mountains / deserts vary."
+      }
+     ],
+     "table": [
+      [
+       "Season",
+       "Months",
+       "Avg °C*",
+       "Notes"
+      ],
+      [
+       "Winter",
+       "Dec–Feb",
+       "5–20",
+       "North cool / South mild"
+      ],
+      [
+       "Summer",
+       "Mar–May",
+       "25–42",
+       "Dry heat; hill-station escapes"
+      ],
+      [
+       "Monsoon",
+       "Jun–Sep",
+       "24–32",
+       "Heavy rain, lush landscapes"
+      ],
+      [
+       "Post-Monsoon",
+       "Oct–Nov",
+       "20–30",
+       "Festivals (Diwali, Durga Puja)"
+      ]
+     ]
+    },
+    {
+     "title": "19 Key Official Links",
+     "items": [
+      {
+       "text": "Indian Visa Online",
+       "links": [
+        "https://indianvisaonline.gov.in/"
+       ]
+      },
+      {
+       "text": "FRRO – Foreign Regional Registration",
+       "links": [
+        "https://www.frrovisa.gov.in/"
+       ]
+      },
+      {
+       "text": "Study in India",
+       "links": [
+        "https://www.studyinindia.gov.in/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "20 India on the Map",
+     "items": [],
+     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d34362771.74842092!2d68.17664526952737!3d20.59368419213806!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30635b58887a8967%3A0x54c23b77b25f1bf0!2sIndia!5e0!3m2!1sen!2sus!4v1717777777777"
+    }
+   ],
+   "updates": [
+    {
+     "what": "Employment visa salary",
+     "was": "≥ ₹25 000/month",
+     "now": "above ₹16.25 lakh/year (≈ US$25 000)",
+     "source": "Trade Commissioner Service (Canada): employment visa in India",
+     "url": "https://www.tradecommissioner.gc.ca/en/market-industry-info/search-country-region/country/canada-india-export/employment-visa-foreign-employees.html"
+    },
+    {
+     "what": "Tax-free income",
+     "was": "₹2.5 lakh/year",
+     "now": "₹4 lakh/year under the default new regime (₹2.5 lakh under the old regime)",
+     "source": "ClearTax: income tax slabs FY 2025-26 and 2026-27",
+     "url": "https://cleartax.in/guide/taxes/"
     }
    ]
   },
@@ -2297,6 +3022,369 @@
      "url": "https://www.skatteverket.se/download/18.1522bf3f19aea8075ba4a0/1765193942058/tabell-skiktgranser-2020-2026.pdf"
     }
    ]
+  },
+  "Thailand": {
+   "title": "Study in Bangkok – Complete Student Guide",
+   "page": "https://interactive-globe-widget.web.app/insights/study-in-thailand/",
+   "sections": [
+    {
+     "title": "1️⃣ Governance & Education System",
+     "items": [
+      {
+       "text": "Thailand is a constitutional monarchy with a parliamentary democracy. Bangkok is the country’s academic hub, hosting the highest concentration of public “flagship” universities and accredited private institutions, many of which run English-medium programmes approved by the Ministry of Higher Education, Science, Research and Innovation (MHESI).",
+       "links": [
+        "https://www.mhesi.go.th/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "2️⃣ Top Universities & Flagship Programmes",
+     "items": [
+      {
+       "text": "Chulalongkorn University – Engineering, Medicine, Business",
+       "links": [
+        "https://www.chula.ac.th/en/"
+       ]
+      },
+      {
+       "text": "Thammasat University – Law, Political Science, Global Studies",
+       "links": [
+        "https://www.tu.ac.th/en/"
+       ]
+      },
+      {
+       "text": "Mahidol University – Health Sciences, Music, ICT",
+       "links": [
+        "https://mahidol.ac.th/en/"
+       ]
+      },
+      {
+       "text": "Assumption University (ABAC) – International Business, Aviation, Nursing",
+       "links": [
+        "https://www.au.edu/"
+       ]
+      },
+      {
+       "text": "Bangkok University – Innovation Management, Media, Entrepreneurship",
+       "links": [
+        "https://www.bu.ac.th/en"
+       ]
+      },
+      {
+       "text": "Kasetsart University – Agriculture, Food Science, Economics",
+       "links": [
+        "https://www.ku.ac.th/en/"
+       ]
+      },
+      {
+       "text": "Srinakharinwirot University – Education, Medicine, Design",
+       "links": [
+        "https://www.swu.ac.th/en/"
+       ]
+      },
+      {
+       "text": "Siam University – Hospitality, MBA (Intl.), Engineering",
+       "links": [
+        "https://siam.edu/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "3️⃣ Cost of Living – Monthly Averages",
+     "items": [
+      {
+       "text": "Accommodation (studio/shared): THB 8 000 – 20 000"
+      },
+      {
+       "text": "Food (campus & local eateries): THB 3 000 – 6 000"
+      },
+      {
+       "text": "Transport (BTS/MRT/bus): THB 1 000 – 2 000"
+      },
+      {
+       "text": "Personal expenses: THB 2 000 – 5 000"
+      },
+      {
+       "text": "Source: live price data on Numbeo Cost-of-Living Index",
+       "links": [
+        "https://www.numbeo.com/cost-of-living/in/Bangkok"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "4️⃣ Work Rights & Typical Wages",
+     "items": [
+      {
+       "text": "Foreign students on a Non-Immigrant ED visa are not automatically allowed to work. Paid internships or practicums are possible if the university secures permission from the Immigration Bureau and the Ministry of Labour. Informal work without a permit can lead to fines or deportation. Internship stipends range THB 8 000 – 15 000/month; campus assistant roles (rare) ~THB 50–60/hr.",
+       "links": [
+        "https://www.immigration.go.th/?page_id=1760",
+        "https://www.labour.go.th/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "5️⃣ Visa Options (Students & Professionals)",
+     "items": [
+      {
+       "text": "Students – Non-Immigrant ED Visa",
+       "subheading": true
+      },
+      {
+       "text": "Issued for 90 days initially; renewable for one academic year at a time."
+      },
+      {
+       "text": "Requires an acceptance letter, proof of funds (≈THB 20 000) and, after arrival, a 90-day address report."
+      },
+      {
+       "text": "Working Adults & Entrepreneurs",
+       "subheading": true
+      },
+      {
+       "text": "Non-Immigrant B Visa for salaried employment (must be accompanied by a Work Permit)."
+      },
+      {
+       "text": "SMART Visa – up to 4 years, no re-entry permit, family can join; for high-tech employees, investors & startup founders in approved sectors.",
+       "links": [
+        "https://smart-visa.boi.go.th/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "6️⃣ Estimated Return Airfares",
+     "items": [
+      {
+       "text": "India → Bangkok: USD 150 – 400"
+      },
+      {
+       "text": "Europe → Bangkok: USD 700 – 1 100"
+      },
+      {
+       "text": "North America → Bangkok: USD 1 000 – 1 400"
+      }
+     ]
+    },
+    {
+     "title": "7️⃣ Accommodation Choices",
+     "items": [
+      {
+       "text": "University dormitories: THB 4 000 – 8 000/month"
+      },
+      {
+       "text": "Private studios / shared condos: THB 8 000 – 20 000/month (contracts typically 6–12 months)"
+      },
+      {
+       "text": "Serviced apartments & hostels for short stays"
+      }
+     ]
+    },
+    {
+     "title": "8️⃣ Food & Lifestyle Highlights",
+     "items": [
+      {
+       "text": "Must-try dishes: Pad Thai, Tom Yum Goong, Khao Man Gai, Mango Sticky Rice"
+      },
+      {
+       "text": "Notable night-markets: Yaowarat (Chinatown), Ratchada Rot Fai, Chatuchak Weekend Market"
+      }
+     ]
+    },
+    {
+     "title": "9️⃣ Major Malls & Shopping Districts",
+     "items": [
+      {
+       "text": "IconSiam • Siam Paragon • CentralWorld • MBK Center"
+      },
+      {
+       "text": "Terminal 21 & Terminal 21 Asok • Platinum Fashion Mall"
+      },
+      {
+       "text": "Asiatique The Riverfront (night bazaar & Ferris wheel)"
+      }
+     ]
+    },
+    {
+     "title": "🔟 Getting Around – BTS, MRT & More",
+     "items": [
+      {
+       "text": "BTS Skytrain route map: official PDF",
+       "links": [
+        "https://www.bts.co.th/eng/routemap.html"
+       ]
+      },
+      {
+       "text": "MRT Blue & Purple Lines: system map",
+       "links": [
+        "https://metro.bemplc.co.th/MRTSystemMap"
+       ]
+      },
+      {
+       "text": "Airport Rail Link (Suvarnabhumi ↔ Phaya Thai)"
+      },
+      {
+       "text": "Public buses, river boats & Grab motorcycle taxis for last-mile travel"
+      }
+     ]
+    },
+    {
+     "title": "1️⃣1️⃣ Health & Safety",
+     "items": [
+      {
+       "text": "Bangkok ranks as a low-crime city for violent offences, but petty theft in tourist zones exists. Leading private hospitals (e.g. Bumrungrad, Samitivej) meet JCI accreditation; comprehensive insurance is recommended because foreigners pay full rates."
+      }
+     ]
+    },
+    {
+     "title": "1️⃣2️⃣ Entrepreneurship & Startup Scene",
+     "items": [
+      {
+       "text": "Board of Investment (BOI) tax holidays for targeted industries"
+      },
+      {
+       "text": "Clusters in fintech, e-commerce, food-tech, health-tech"
+      },
+      {
+       "text": "Dozens of co-working hubs: True Digital Park, WeWork, Glowfish"
+      },
+      {
+       "text": "Expat-friendly company registration (DBD) in 3–5 days",
+       "links": [
+        "https://www.dbd.go.th/index.php/en/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "1️⃣3️⃣ Scholarships & Exchange Routes",
+     "items": [
+      {
+       "text": "Thai Government (OCSC) Scholarships",
+       "links": [
+        "https://www.ocsc.go.th/"
+       ]
+      },
+      {
+       "text": "University merit / need awards – check each international office"
+      },
+      {
+       "text": "ASEAN International Mobility for Students (AIMS)",
+       "links": [
+        "https://asean.org/our-communities/asean-socio-cultural-community/higher-education/aims-programme/"
+       ]
+      },
+      {
+       "text": "Erasmus+ International Credit Mobility – two-way exchange with EU partners"
+      },
+      {
+       "text": "Full Erasmus Mundus Joint Masters – Thai citizens eligible for 100% scholarships"
+      }
+     ]
+    },
+    {
+     "title": "1️⃣4️⃣ Student Health Insurance",
+     "items": [
+      {
+       "text": "Campus group policies: THB 3 000 – 6 000/year (covers in-patient & limited out-patient)"
+      },
+      {
+       "text": "Supplement with private cover if you plan to use Tier-1 private hospitals"
+      }
+     ]
+    },
+    {
+     "title": "1️⃣5️⃣ Taxes",
+     "items": [
+      {
+       "text": ">180 days stay → tax resident; progressive rates 5 – 35 % (Revenue Dept.)",
+       "links": [
+        "https://www.rd.go.th/english"
+       ]
+      },
+      {
+       "text": "Scholarships generally exempt; internship stipends taxable"
+      }
+     ]
+    },
+    {
+     "title": "1️⃣6️⃣ Sports & Leisure",
+     "items": [
+      {
+       "text": "University leagues: football, volleyball, badminton, swimming"
+      },
+      {
+       "text": "Community classes: Muay Thai gyms, yoga studios, futsal courts"
+      },
+      {
+       "text": "Parks: running/cycling loops in Benjakitti & Lumpini; 23 km “Green Lane” at Suvarnabhumi for cyclists"
+      },
+      {
+       "text": "Big events: Muay Thai nights at Rajadamnern, Thai League football, Bangkok Marathon"
+      }
+     ]
+    },
+    {
+     "title": "1️⃣7️⃣ Banking for Foreign Students",
+     "items": [
+      {
+       "text": "Bangkok Bank – easiest account opening (passport + ED visa + address)"
+      },
+      {
+       "text": "Kasikorn (KBank) – English mobile app & QR payments"
+      },
+      {
+       "text": "Siam Commercial Bank (SCB) – student-friendly “Digital Savings”"
+      },
+      {
+       "text": "Krungsri (Bank of Ayudhya) – MUFG network; useful for JPY/EUR transfers"
+      }
+     ]
+    },
+    {
+     "title": "1️⃣8️⃣ Helpful Links",
+     "items": [
+      {
+       "text": "Ministry of Education (MOE)",
+       "links": [
+        "https://www.moe.go.th/"
+       ]
+      },
+      {
+       "text": "Immigration Bureau – Visa & 90-Day Report",
+       "links": [
+        "https://www.immigration.go.th/"
+       ]
+      },
+      {
+       "text": "Ministry of Labour",
+       "links": [
+        "https://www.labour.go.th/"
+       ]
+      },
+      {
+       "text": "BOI – SMART Visa",
+       "links": [
+        "https://smart-visa.boi.go.th/"
+       ]
+      },
+      {
+       "text": "Thai Meteorological Department – Weather",
+       "links": [
+        "https://www.tmd.go.th/en/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "1️⃣9️⃣ Bangkok Location Map",
+     "items": [],
+     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.923536556485!2d100.51683551539396!3d13.75633090042433!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e29ecd1f9098fb%3A0xc2db02ddc15de6ab!2sBangkok!5e0!3m2!1sen!2sth!4v1717777777777"
+    }
+   ],
+   "updates": []
   },
   "United Kingdom": {
    "title": "Study in the United Kingdom – Complete Student Guide",

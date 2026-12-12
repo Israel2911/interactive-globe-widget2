@@ -183,5 +183,38 @@
    "source": "Immigration Department of Malaysia: Graduate Pass FAQ",
    "url": "https://www.imi.gov.my/index.php/en/contact-us/frequently-ask-question/faq-graduate-social-visit-pass/"
   }
+ ],
+ "India": [
+  {
+   "what": "Employment visa salary",
+   "was": "≥ ₹25 000/month",
+   "now": "above ₹16.25 lakh/year (≈ US$25 000)",
+   "source": "Trade Commissioner Service (Canada): employment visa in India",
+   "url": "https://www.tradecommissioner.gc.ca/en/market-industry-info/search-country-region/country/canada-india-export/employment-visa-foreign-employees.html"
+  },
+  {
+   "what": "Tax-free income",
+   "was": "₹2.5 lakh/year",
+   "now": "₹4 lakh/year under the default new regime (₹2.5 lakh under the old regime)",
+   "source": "ClearTax: income tax slabs FY 2025-26 and 2026-27",
+   "url": "https://cleartax.in/guide/taxes/"
+  }
+ ],
+ "Thailand": [],
+ "Europe": [
+  {
+   "what": "Germany work days (example)",
+   "was": "120 full days",
+   "now": "140 full days",
+   "source": "Make it in Germany",
+   "url": "https://www.make-it-in-germany.com/en/"
+  },
+  {
+   "what": "Germany tax-free allowance (example)",
+   "was": "€10,908 (2024)",
+   "now": "€12,348 (2026)",
+   "source": "Hanseatic Bank: changes 2026",
+   "url": "https://www.hanseaticbank.de/klarmacher/wissen/steuern-und-finanzen-was-aendert-sich-im-neuen-jahr"
+  }
  ]
 }
