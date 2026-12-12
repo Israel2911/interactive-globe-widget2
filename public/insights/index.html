@@ -114,6 +114,12 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
 .sw-route { margin-top: var(--cds-gap-md); padding-top: var(--cds-pad-sm); border-top: 1px dashed var(--color-border-line); font-size: var(--cds-font-size-caption); }
 .sw-src { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
 .sw-src a { color: inherit; }
+.gei-flags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 var(--cds-gap-lg); }
+.gei-flag { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--color-border-line); border-radius: 999px; text-decoration: none; color: inherit; font-size: 14px; background: #fff; }
+.gei-flag:hover { border-color: currentColor; }
+.gei-flag[aria-current="page"] { border-color: #1a1a2e; font-weight: 600; box-shadow: inset 0 -2px 0 #1a1a2e; }
+.gei-flag.soon { opacity: .55; cursor: default; }
+.gei-flag.soon small { font-size: 11px; }
 @media print { .gei-more { display: block; } .gei-more > *:not(summary) { display: block !important; } }
 @media print { .gei-tabs { display: none; } .gei-sec { display: block !important; break-before: page; } }
 .pw-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-lg)}
@@ -138,6 +144,7 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
     <button class="gei-tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
     <button class="gei-tab" role="tab" data-tab="canada" aria-selected="false">Canada · Hub</button>
     <button class="gei-tab" role="tab" data-tab="study-work" aria-selected="false">Study → Work</button>
+    <button class="gei-tab" role="tab" data-tab="country-info" aria-selected="false">🌍 Country info</button>
     <button class="gei-tab" role="tab" data-tab="policy" aria-selected="false">World &amp; policy watch</button>
     <button class="gei-tab" role="tab" data-tab="cases" aria-selected="false">Case studies</button>
     <button class="gei-tab" role="tab" data-tab="luct" aria-selected="false">LUCT Malaysia · Pilot</button>
@@ -338,6 +345,31 @@ body{padding:24px clamp(12px,3vw,40px) 40px}
   </section>
 
   <!-- INSIGHTS -->
+  <!-- COUNTRY INFO -->
+  <section class="gei-sec" id="country-info" hidden>
+    <div class="gei-hub"><h2>Country info</h2><p class="gei-sec-intro" style="margin:0">Costs, housing, work rights and settlement routes for each destination, checked against official sources. Pick a country.</p></div>
+    <div class="gei-flags">
+<!--FLAGS-->
+      <a class="gei-flag" href="study-in-canada/">🇨🇦 Canada</a>
+      <span class="gei-flag soon" title="Guide being updated">🇺🇸 United States <small>soon</small></span>
+      <span class="gei-flag soon" title="Guide being updated">🇬🇧 United Kingdom <small>soon</small></span>
+      <span class="gei-flag soon" title="Guide being updated">🇪🇺 Europe <small>soon</small></span>
+      <span class="gei-flag soon" title="Guide being updated">🇫🇷 France <small>soon</small></span>
+      <span class="gei-flag soon" title="Guide being updated">🇩🇪 Germany <small>soon</small></span>
+      <span class="gei-flag soon" title="Guide being updated">🇸🇪 Sweden <small>soon</small></span>
+      <a class="gei-flag" href="study-in-malaysia/">🇲🇾 Malaysia</a>
+      <a class="gei-flag" href="study-in-singapore/">🇸🇬 Singapore</a>
+      <a class="gei-flag" href="study-in-thailand/">🇹🇭 Thailand</a>
+      <span class="gei-flag soon" title="Guide being updated">🇮🇳 India <small>soon</small></span>
+      <a class="gei-flag" href="study-in-vietnam/">🇻🇳 Vietnam</a>
+      <a class="gei-flag" href="study-in-indonesia/">🇮🇩 Indonesia</a>
+      <a class="gei-flag" href="study-in-philippines/">🇵🇭 Philippines</a>
+<!--/FLAGS-->
+    </div>
+<!--COUNTRY-->
+<!--/COUNTRY-->
+  </section>
+
   <section class="gei-sec" id="research" hidden>
     <div class="gei-hub"><h2>Research articles</h2><p class="gei-sec-intro" style="margin:0">Global Educare Alliance research on new models for global education: micro-campuses, multidisciplinary labs and cross-border curriculum.</p></div>
     <div class="gei-articles">

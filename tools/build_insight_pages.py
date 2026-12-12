@@ -25,6 +25,8 @@ def slug(s):
 TABS = {
     'canada': ('Study in Canada: permits, caps and pathways',
                'Canada study permit caps, provincial attestation letters and the routes that stay open for international students, with official sources.'),
+    'country-info': ('Country info: costs, housing and work rights by country',
+                     'Student guides for Canada, the USA, the UK, Europe, Malaysia, Singapore, Thailand, India and more: costs, housing, work rights and settlement routes, with official sources.'),
     'study-work': ('Study to work: work rights and jobs by country',
                    'Can you work while studying and after graduating? Work rights, hiring industries and what to plan for in Canada and Southeast Asia, with sources.'),
     'policy': ('World and policy watch for international students',
@@ -56,6 +58,12 @@ TABS = {
 }
 
 
+# Countries listed under Country info (the nations from the Wix country pages, plus those already covered).
+FLAGS = [('Canada', '🇨🇦'), ('United States', '🇺🇸'), ('United Kingdom', '🇬🇧'), ('Europe', '🇪🇺'), ('France', '🇫🇷'),
+         ('Germany', '🇩🇪'), ('Sweden', '🇸🇪'), ('Malaysia', '🇲🇾'), ('Singapore', '🇸🇬'), ('Thailand', '🇹🇭'),
+         ('India', '🇮🇳'), ('Vietnam', '🇻🇳'), ('Indonesia', '🇮🇩'), ('Philippines', '🇵🇭')]
+
+
 def page(template, slug_, tab, title, desc, extra_ld, top_html=''):
     url = BASE + slug_ + '/'
     h = template
@@ -80,7 +88,8 @@ def page(template, slug_, tab, title, desc, extra_ld, top_html=''):
     h = h.replace('<!--/JSONLD-->', tag + '\n<!--/JSONLD-->', 1)
     h = h.replace('<h1 class="gei-title">REAL Engine: Global Education Insights</h1>', f'<h1 class="gei-title">{e(title)}</h1>', 1)
     if top_html:
-        h = h.replace('  </nav>', '  </nav>\n' + top_html, 1)  # country content sits under the tab bar
+        h = re.sub(r'<!--COUNTRY-->.*?<!--/COUNTRY-->', lambda m: '<!--COUNTRY-->\n' + top_html + '\n<!--/COUNTRY-->', h, count=1, flags=re.S)
+        h = h.replace(f'<a class="gei-flag" href="{slug_}/"', f'<a class="gei-flag" aria-current="page" href="{slug_}/"', 1)
     os.makedirs(os.path.join(ROOT, slug_), exist_ok=True)
     open(os.path.join(ROOT, slug_, 'index.html'), 'w').write(h)
     return url
@@ -88,6 +97,15 @@ def page(template, slug_, tab, title, desc, extra_ld, top_html=''):
 
 def main():
     template = open(os.path.join(ROOT, 'index.html')).read()
+    sw_names = {r['country'] for r in json.load(open(os.path.join(ROOT, 'data', 'study_work.json')))}
+    chips = []
+    for name, flag in FLAGS:
+        if name in sw_names:
+            chips.append(f'      <a class="gei-flag" href="study-in-{slug(name)}/">{flag} {e(name)}</a>')
+        else:
+            chips.append(f'      <span class="gei-flag soon" title="Guide being updated">{flag} {e(name)} <small>soon</small></span>')
+    template = re.sub(r'<!--FLAGS-->.*?<!--/FLAGS-->', lambda m: '<!--FLAGS-->\n' + '\n'.join(chips) + '\n<!--/FLAGS-->', template, count=1, flags=re.S)
+    open(os.path.join(ROOT, 'index.html'), 'w').write(template)
     if not PUBLIC:
         main_page = template.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
         open(os.path.join(ROOT, 'index.html'), 'w').write(main_page)
@@ -141,7 +159,7 @@ def main():
              "acceptedAnswer": {"@type": "Answer", "text": f"{r['industries']}. {r['demand']}."}}]}
         art = {"@type": "Article", "headline": title, "description": desc, "dateModified": TODAY,
                "author": {"@id": ORG}, "publisher": {"@id": ORG}, "mainEntityOfPage": BASE + s + '/'}
-        urls.append(page(template, s, 'study-work', title, desc, [faq, art], top))
+        urls.append(page(template, s, 'country-info', title, desc, [faq, art], top))
 
     try:
         for a in json.load(open(os.path.join(ROOT, 'research', 'articles.json'))):
