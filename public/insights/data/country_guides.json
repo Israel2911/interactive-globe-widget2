@@ -1,0 +1,81 @@
+{
+ "checked": "2026-12-11",
+ "guides": {
+  "Canada": {
+   "currency": "CAD",
+   "partnerCities": "Metro Vancouver (Langley and Vancouver)",
+   "costs": [
+    {
+     "label": "Average tuition, international undergraduate",
+     "value": "$41,746 a year",
+     "note": "2025/26 national average; graduate programs average $24,028.",
+     "source": "Statistics Canada, Tuition in Canada 2025/2026",
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/250910/dq250910d-eng.htm"
+    },
+    {
+     "label": "Living funds you must show",
+     "value": "$23,448 for the first year",
+     "note": "Single applicant outside Quebec, on top of first-year tuition and travel, for applications from 1 September 2026.",
+     "source": "IRCC: proof of financial support",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html"
+    },
+    {
+     "label": "Health cover in British Columbia",
+     "value": "$75 a month",
+     "note": "International student health fee once BC's Medical Services Plan starts. Coverage begins after the rest of your arrival month plus two months, so carry private insurance until then.",
+     "source": "Government of BC: health fee for international students",
+     "url": "https://www2.gov.bc.ca/gov/content/health/accessing-health-care/health-fee-international-students"
+    },
+    {
+     "label": "Minimum wage in British Columbia",
+     "value": "$18.25 an hour",
+     "note": "From 1 June 2026. Students can work up to 24 hours a week off campus during classes.",
+     "source": "Government of BC: minimum wage",
+     "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/wages/minimum-wage"
+    }
+   ],
+   "housing": [
+    {
+     "label": "Typical rent, Metro Vancouver",
+     "value": "$1,875 a month",
+     "note": "Median rent for purpose-built apartments and townhouses, 2025 (up 3% on 2024).",
+     "source": "Metro Vancouver housing data (CMHC survey)",
+     "url": "https://metrovancouver.org/services/regional-planning/housing-data-dashboard/rental-housing/primary-market-rents"
+    },
+    {
+     "label": "Two-bedroom apartment, Vancouver",
+     "value": "$2,363 a month",
+     "note": "Average purpose-built rent, 2025. Vacancy rose to 3.7%, the highest since 1988, so finding a place is easier than in recent years.",
+     "source": "CMHC 2025 Rental Market Report",
+     "url": "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres"
+    },
+    {
+     "label": "On campus at Trinity Western University (Langley)",
+     "value": "$1,690 – $5,820 a semester",
+     "note": "Fall 2026 / Spring 2027 rooms, from a shared dorm room to a single room. A meal plan is required for all residents and is charged separately.",
+     "source": "TWU: housing styles and cost",
+     "url": "https://www.twu.ca/housing/housing-styles-cost"
+    }
+   ],
+   "living": [
+    {
+     "title": "Getting around",
+     "text": "SkyTrain and buses in Metro Vancouver (TransLink); TTC in Toronto; GO Transit across Ontario; the Montreal Métro. Most cities run bike-share schemes."
+    },
+    {
+     "title": "Banking",
+     "text": "Major banks such as RBC, CIBC, TD and Scotiabank offer student and newcomer accounts. Building a Canadian credit history early helps with renting later."
+    },
+    {
+     "title": "Taxes",
+     "text": "If you work, file a tax return each year. Your tuition slip (T2202) can earn tax credits, and filing makes you eligible for GST/HST credits."
+    },
+    {
+     "title": "Weather",
+     "text": "Coastal BC has mild, wet winters; most of Canada has cold, snowy winters. Check Environment Canada for live forecasts."
+    }
+   ],
+   "oldPage": "https://rajaratnams.wixsite.com/global-educare-allia/countryinfo/canadainfo"
+  }
+ }
+}
