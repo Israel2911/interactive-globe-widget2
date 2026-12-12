@@ -1306,6 +1306,12 @@ function onCanvasMouseUp(event) {
     'Singapore': isSingaporeCubeExploded, 'Malaysia': isMalaysiaCubeExploded
   };
   
+  if (neuralName && !authStatus.isAuthenticated) {
+    // Signed out: cubes stay closed; ask to sign in
+    showToastAt(mouseDownPos.x, mouseDownPos.y, '🔒 Sign in to unlock the cubes');
+    setTimeout(goToLogin, 900);
+    return;
+  }
   if (neuralName) {
     const isExploded = explosionStateMap[neuralName];
     const toggleFunc = toggleFunctionMap[neuralName];
