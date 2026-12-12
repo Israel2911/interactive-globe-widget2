@@ -692,21 +692,292 @@
      "note": "2026 fee scale by programme (for example B.Tech USD 4,500 – 5,000, MBA USD 7,000 – 7,500); SAARC, Asian and African students pay the lower rate.",
      "source": "GetMyUni: Christ University fees 2026",
      "url": "https://getmyuni.com/college/christ-university-bangalore-courses-fees/btech-computer-science-and-engineering-pi"
+    },
+    {
+     "label": "Living costs in Bengaluru",
+     "value": "USD 3,000 – 4,000 a year",
+     "note": "Christ University's estimate, depending on housing and lifestyle.",
+     "source": "Christ University: international students",
+     "url": "https://m.christuniversity.in/center/C/IS/accommodation-is"
     }
    ],
    "housing": [
     {
-     "label": "Christ University hostel",
-     "value": "₹49,000 a year (triple sharing)",
-     "note": "Including maintenance and a ₹5,000 refundable deposit; twin rooms cost more.",
-     "source": "GetMyUni: Christ University fees 2026",
-     "url": "https://getmyuni.com/college/christ-university-bangalore-courses-fees/btech-computer-science-and-engineering-pi"
+     "label": "Christ University hostels",
+     "value": "USD 600 – 1,000 a year",
+     "note": "Limited places near or on the Bengaluru campuses (Jonas and Kuriakose Halls on Hosur Road); price depends on the room.",
+     "source": "Christ University Office of International Affairs: accommodation",
+     "url": "https://christuniversity.in/center/C/IS/accommodation-is"
     }
    ],
    "living": [
     {
+     "title": "Faith and community",
+     "text": "India is home to every major faith. In Bengaluru: St Mary's Basilica in Shivajinagar, the ISKCON temple, and Jamia Masjid at City Market; Christ University itself was founded by a Catholic religious order. In Chennai, San Thome Basilica is a major pilgrimage church."
+    },
+    {
      "title": "Getting around",
-     "text": "Metro systems in Delhi, Bengaluru, Chennai and Pune, plus app-based autos and cabs."
+     "text": "Metro lines in Delhi, Bengaluru, Chennai and Pune, plus app-based autos and cabs (Uber, Ola, Rapido)."
+    },
+    {
+     "title": "Phone and money",
+     "text": "Buying a SIM needs your passport and visa. Shops everywhere take UPI QR payments; cash still works for small vendors."
+    },
+    {
+     "title": "Health",
+     "text": "Large private hospitals (Manipal, Apollo, Narayana) are in every partner city; Christ University also has on-campus medical staff for students."
+    },
+    {
+     "title": "Climate",
+     "text": "Bengaluru is mild all year at about 900 m; Chennai is hot and humid. The south-west monsoon runs June to September."
+    },
+    {
+     "title": "Paperwork",
+     "text": "Your student visa must name your university. At Christ, students register on e-FRRO before classes, and the landlord or warden files your C Form.",
+     "source": "Christ University: prepare to arrive",
+     "url": "https://www.christuniversity.in/center/C/IS/prepare-to-arrive"
+    }
+   ]
+  },
+  "Vietnam": {
+   "currency": "VND",
+   "partnerCities": "Hanoi and Ho Chi Minh City",
+   "housingTitle": "Housing in Hanoi and Ho Chi Minh City",
+   "costs": [
+    {
+     "label": "Semester abroad at RMIT Vietnam",
+     "value": "VND 164,000,000 for 4 courses (about USD 6,260)",
+     "note": "RMIT's 2026 study-abroad package in Ho Chi Minh City or Hanoi; partner universities get 10% off.",
+     "source": "RMIT Vietnam: tuition fees 2026",
+     "url": "https://www.rmit.edu.vn/study-at-rmit/tuition-fees"
+    },
+    {
+     "label": "Public university international programmes",
+     "value": "About VND 67,000,000 a year (USD 2,630)",
+     "note": "VNU's University of Languages and International Studies, 2026-27; science majors at VNU run VND 19.1 – 40 million.",
+     "source": "VietNamNet: Hanoi universities tuition 2026",
+     "url": "https://vietnamnet.vn/en/hanoi-universities-announce-tuition-hikes-for-2026-2494044.html"
+    },
+    {
+     "label": "VNU fees for international students",
+     "value": "USD 100 admission + USD 400 administration",
+     "note": "One-time, non-refundable, at VNU's International School.",
+     "source": "VNU: international admission notice",
+     "url": "https://en.vnu.edu.vn/-post36530.html"
+    },
+    {
+     "label": "Temporary residence card",
+     "value": "USD 145 (up to 2 years)",
+     "note": "Lets you stay for your course without repeated visa extensions; each extension of stay is USD 10. Fees set by Circular 28/2026.",
+     "source": "China Briefing: Vietnam visa fees (Circular 28/2026)",
+     "url": "https://www.china-briefing.com/china-outbound-news/vietnam-visa-costs-types-guide"
+    },
+    {
+     "label": "Minimum wage, Hanoi and HCMC",
+     "value": "VND 5,310,000 a month",
+     "note": "Region I in 2026, rising to VND 5,700,000 on 1 January 2027 (Decree 399/2026). Students can't count on part-time work yet.",
+     "source": "KPMG: Vietnam minimum wages from 1 January 2027",
+     "url": "https://assets.kpmg.com/content/dam/kpmgsites/xx/pdf/2026/11/fa26-304.pdf.coredownload.pdf"
+    }
+   ],
+   "housing": [
+    {
+     "label": "University dorms, Ho Chi Minh City",
+     "value": "VND 140,000 – 600,000 a month",
+     "note": "VNU-HCMC dorm bed, 2 to 8 per room. Off campus: a studio VND 3 – 7 million; about VND 300,000 for utilities and internet.",
+     "source": "University of Economics and Law (VNU-HCM): estimated budgets",
+     "url": "https://en.uel.edu.vn/estimated-budget/estimated-budgets"
+    },
+    {
+     "label": "VNU Hanoi international dorm",
+     "value": "About VND 3,200,000 a room a month",
+     "note": "Shared by 4 – 6 students; VNU's estimate for living costs is about VND 3,000,000 a month on top.",
+     "source": "VNU exchange fact sheet (Kansai University)",
+     "url": "https://www.kansai-u.ac.jp/Kokusai/globalnavi/partneruni/pdf/19-1_Vietnam%20National%20University.pdf"
+    }
+   ],
+   "living": [
+    {
+     "title": "Faith and community",
+     "text": "Hanoi has St Joseph's Cathedral in the Old Quarter, the Al-Noor Mosque on Hàng Lược and centuries-old pagodas such as Trấn Quốc. Ho Chi Minh City has the Notre-Dame Cathedral Basilica and the Jamia Al-Musulman Mosque on Đông Du. English-language services run at several international churches in both cities."
+    },
+    {
+     "title": "Getting around",
+     "text": "Grab (cars and motorbike taxis) is the everyday option. Hanoi has two metro lines; Ho Chi Minh City's first metro line opened in December 2024. City buses cost VND 3,000 with a student card in HCMC."
+    },
+    {
+     "title": "Phone and money",
+     "text": "SIMs are registered to your passport. Most shops, cafés and street stalls take bank-app QR payments once you open a local account; keep cash for markets."
+    },
+    {
+     "title": "Health",
+     "text": "Bring international health insurance: VNU requires it for exchange students. International clinics and hospitals such as Vinmec and Family Medical Practice operate in both cities."
+    },
+    {
+     "title": "Climate",
+     "text": "Hanoi has a hot, humid summer and a cool, damp winter (pack a jacket for December–February). Ho Chi Minh City is warm all year, with a rainy season from about May to November."
+    },
+    {
+     "title": "Paperwork",
+     "text": "Your landlord must register your address with the local police soon after you arrive, and you need your school's sponsorship for the DH student visa.",
+     "source": "RMIT Vietnam: study visa information",
+     "url": "https://www.rmit.edu.vn/students/my-studies/international-students/study-visa-information-for-international-students"
+    }
+   ]
+  },
+  "Indonesia": {
+   "currency": "IDR",
+   "partnerCities": "Jakarta, Depok and Yogyakarta",
+   "housingTitle": "Housing around Universitas Indonesia (Depok, Greater Jakarta)",
+   "costs": [
+    {
+     "label": "Universitas Indonesia, international students",
+     "value": "IDR 30,000,000 a semester",
+     "note": "International class in Nursing under the 2026 fee decree, plus a one-time IDR 60,000,000 admission fee. Semester-exchange students pay tuition only.",
+     "source": "Universitas Indonesia: KKI Nursing fees 2026",
+     "url": "https://international.ui.ac.id/kki-nursing/"
+    },
+    {
+     "label": "UGM business, foreign citizens",
+     "value": "IDR 28,000,000 a semester",
+     "note": "International Undergraduate Program, plus an IDR 100,000,000 development fee split across the first two semesters.",
+     "source": "UGM IUP FEB: tuition fee",
+     "url": "https://iup.feb.ugm.ac.id/?p=3194"
+    },
+    {
+     "label": "Student visa and stay permit (E30B)",
+     "value": "IDR 6,000,000 for 1 year",
+     "note": "Government charges: stay permit IDR 3,000,000, visa IDR 500,000, verification IDR 1,000,000, re-entry permit IDR 1,500,000. Two years: IDR 8,500,000.",
+     "source": "Directorate General of Immigration: E30B visa",
+     "url": "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/E30B"
+    },
+    {
+     "label": "Darmasiswa scholarship",
+     "value": "IDR 4,700,000 a month",
+     "note": "Indonesian government scholarship for a year of language, arts or culture, with book and settlement allowances. A useful benchmark for a student budget.",
+     "source": "Darmasiswa 2026/2027 guidelines",
+     "url": "https://www.unisi.it/sites/default/files/allegatiparagrafo/Application-Guidelines-Darmasiswa-20262027_rev.pdf"
+    },
+    {
+     "label": "Jakarta minimum wage",
+     "value": "IDR 5,729,876 a month",
+     "note": "2026 provincial minimum; students can't work on a study permit.",
+     "source": "Databoks: Jakarta minimum wage 2026",
+     "url": "https://databoks.katadata.co.id/en/employment/statistics/694bb54384b4f/jakarta-minimum-wage-increases-by-617-in-2026"
+    }
+   ],
+   "housing": [
+    {
+     "label": "UI campus dormitory",
+     "value": "IDR 200,000 – 500,000 a month",
+     "note": "On the Depok campus; places are limited and go first to students from outside Greater Jakarta.",
+     "source": "Universitas Indonesia: living and accommodation expenses",
+     "url": "https://psdk.ui.ac.id/en/living-and-accommodation-expenses/"
+    },
+    {
+     "label": "Boarding room (kos) or apartment near UI",
+     "value": "IDR 1,000,000 – 3,700,000 a month",
+     "note": "Kos rooms around IDR 1 – 1.5 million; apartments IDR 2.1 – 3.7 million.",
+     "source": "Universitas Indonesia: living and accommodation expenses",
+     "url": "https://psdk.ui.ac.id/en/?p=4945"
+    }
+   ],
+   "living": [
+    {
+     "title": "Faith and community",
+     "text": "Indonesia is Muslim-majority and officially recognises six religions. In central Jakarta, Jakarta Cathedral stands directly opposite Istiqlal Mosque, the largest in Southeast Asia. Plan around Friday prayers and Ramadan, when daytime routines change."
+    },
+    {
+     "title": "Getting around",
+     "text": "Gojek and Grab cover rides, food and deliveries. KRL commuter trains link Depok to central Jakarta; Jakarta also has the MRT and TransJakarta buses."
+    },
+    {
+     "title": "Phone and money",
+     "text": "Register your SIM with your passport. Pay by QRIS, the national QR code accepted almost everywhere, once you have a local bank or e-wallet account."
+    },
+    {
+     "title": "Health",
+     "text": "Bring international health insurance valid for your whole stay; UI requires it. Private hospital groups such as Siloam and Mayapada have English-speaking staff."
+    },
+    {
+     "title": "Climate",
+     "text": "Hot and humid all year; the rainy season runs roughly November to March, and parts of Jakarta flood after heavy rain."
+    },
+    {
+     "title": "Paperwork",
+     "text": "No work on a study permit. The government has proposed lower student visa fees and part-time academic work, but these aren't law yet."
+    }
+   ]
+  },
+  "Philippines": {
+   "currency": "PHP",
+   "partnerCities": "Metro Manila",
+   "housingTitle": "Housing in Metro Manila (UP Diliman)",
+   "costs": [
+    {
+     "label": "University of the Philippines Diliman",
+     "value": "₱1,500 a unit",
+     "note": "Undergraduate tuition: a 21-unit semester is ₱31,500 before miscellaneous and lab fees. Foreign students also pay an Educational Development Fee in US dollars each semester.",
+     "source": "UP Diliman: fees and other information",
+     "url": "https://upd.edu.ph/admissions/fees-and-other-information"
+    },
+    {
+     "label": "Special Study Permit (short courses)",
+     "value": "₱9,773 total at UP Manila",
+     "note": "Bureau of Immigration permit for non-degree study, including express processing. Degree students convert to a 9(f) student visa instead.",
+     "source": "UP Manila Office of Student Affairs: SSP FAQ",
+     "url": "https://osa.upm.edu.ph/sites/default/files/2026-07/SSP_FAQ_OnePage%20%281%29.pdf"
+    },
+    {
+     "label": "Everyday costs near UP Diliman",
+     "value": "About ₱70 a meal",
+     "note": "UP's student budget: food about ₱210 a day, jeepney ₱9 a ride on campus, laundry about ₱200 a week. Campus restaurants charge ₱500 – 700 a meal.",
+     "source": "UP Diliman Office of International Linkages",
+     "url": "https://international.upd.edu.ph/?p=1276"
+    },
+    {
+     "label": "Metro Manila minimum wage",
+     "value": "₱755 a day",
+     "note": "From 26 September 2026 (Wage Order NCR-28). Students can't work on a study permit.",
+     "source": "GMA News: NCR wage hike takes effect",
+     "url": "https://www.gmanetwork.com/news/money/economy/1003769/dole-p60-wage-hike-in-ncr-takes-effect-sept-26/story/"
+    }
+   ],
+   "housing": [
+    {
+     "label": "UP Diliman dormitories",
+     "value": "₱1,500 – 3,000 a month",
+     "note": "The International Center is the dorm for foreign students (currently being renovated); other halls take international students. Off-campus lodging runs ₱3,000 – 6,000.",
+     "source": "UP Diliman Office of International Linkages",
+     "url": "https://international.upd.edu.ph/?p=1276"
+    }
+   ],
+   "living": [
+    {
+     "title": "Faith and community",
+     "text": "The Philippines is mostly Catholic, and church life is part of the city. Manila Cathedral and San Agustin Church (a UNESCO site) are in Intramuros; Quiapo Church draws huge crowds. The Golden Mosque serves Quiapo's Muslim community, and Union Church of Manila in Makati offers English-language Protestant services."
+    },
+    {
+     "title": "Getting around",
+     "text": "Jeepneys, buses, the MRT and LRT lines, and Grab. Traffic is heavy at peak hours, so live close to campus. A point-to-point bus runs from UP Town Center to Makati."
+    },
+    {
+     "title": "Phone and money",
+     "text": "Every SIM must be registered: students show a passport, a Philippine address and school registration. E-wallets like GCash and Maya are everywhere.",
+     "source": "Globe: SIM Registration Act",
+     "url": "https://www.globe.com.ph/help/sim-registration-act"
+    },
+    {
+     "title": "Health",
+     "text": "Major private hospitals such as St Luke's Medical Center (Quezon City and BGC) and Makati Medical Center have English-speaking doctors; bring health insurance."
+    },
+    {
+     "title": "Climate",
+     "text": "Hot all year; the typhoon season runs about June to November, when classes can be suspended for storms."
+    },
+    {
+     "title": "Language",
+     "text": "English is an official language and the language of university teaching, so day-to-day life is easy without Filipino."
     }
    ]
   }

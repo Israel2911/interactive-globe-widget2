@@ -159,12 +159,12 @@ def main():
         if gd:
             def rows(items):
                 return ''.join(f'<li><strong>{e(i["label"])}:</strong> {e(i["value"])}. {e(i["note"])} <a href="{e(i["url"])}" rel="noopener">{e(i["source"])}</a></li>' for i in items)
-            living = ''.join(f'<li><strong>{e(i["title"])}:</strong> {e(i["text"])}</li>' for i in gd.get('living', []))
+            living = ''.join(f'<li><strong>{e(i["title"])}:</strong> {e(i["text"])}' + (f' <a href="{e(i["url"])}" rel="noopener">{e(i["source"])}</a>' if i.get('url') else '') + '</li>' for i in gd.get('living', []))
             top += (f'\n  <article class="gei-hub" id="country-guide" style="margin-bottom:var(--cds-gap-lg)">\n'
                     f'    <p class="gei-kicker">Student guide</p>\n'
                     f'    <h2>Costs and housing in {e(cn)}</h2>\n'
                     f'    <h3>What it costs ({e(gd["currency"])})</h3><ul>{rows(gd.get("costs", []))}</ul>\n'
-                    + (f'    <h3>Housing near our partners in {e(gd.get("partnerCities", c))}</h3><ul>{rows(gd.get("housing", []))}</ul>\n' if gd.get('housing') else '') +
+                    + (f'    <h3>{e(gd.get("housingTitle") or "Housing near our partners in " + gd.get("partnerCities", c))}</h3><ul>{rows(gd.get("housing", []))}</ul>\n' if gd.get('housing') else '') +
                     f'    <h3>Living in {e(cn)}</h3><ul>{living}</ul>\n'
                     f'    <p class="gei-note">Figures checked {e(guides.get("checked", TODAY))} against the sources linked. Costs change: confirm before you budget.</p>\n'
                     f'  </article>')
