@@ -67,6 +67,9 @@ def flag_img(code):
     return f'<img src="https://flagcdn.com/w40/{code}.png" width="20" height="15" alt="" loading="lazy" style="border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)">'
 
 
+THE = {'United States': 'the United States', 'United Kingdom': 'the United Kingdom', 'Philippines': 'the Philippines'}
+
+
 def page(template, slug_, tab, title, desc, extra_ld, top_html=''):
     url = BASE + slug_ + '/'
     h = template
@@ -134,9 +137,10 @@ def main():
                        'plan': sm_.get('plan', []), 'route': sm_.get('route', ''), 'sources': sm_.get('sources', [])})
     for r in sorted(sw, key=lambda r: r.get('order', 0)):
         c = r['country']
+        cn = THE.get(c, c)  # 'the United States' in running text
         s = 'study-in-' + slug(c)
-        title = f'Study in {c} {YEAR}: work rights, jobs and what to plan for'
-        desc = f"Can international students work in {c}? {r['during']} After graduating: {r['after']}"[:300]
+        title = f'Study in {cn} {YEAR}: work rights, jobs and what to plan for'
+        desc = f"Can international students work in {cn}? {r['during']} After graduating: {r['after']}"[:300]
         plan = ''.join(f'<li>{e(p)}</li>' for p in r.get('plan', []))
         srcs = ''.join(f'<li><a href="{e(u)}" rel="noopener">{e(n)}</a></li>' for n, u in r.get('sources', []))
         top = (f'  <article class="gei-hub" id="country-summary" style="margin-bottom:var(--cds-gap-lg)">\n'
@@ -158,18 +162,18 @@ def main():
             living = ''.join(f'<li><strong>{e(i["title"])}:</strong> {e(i["text"])}</li>' for i in gd.get('living', []))
             top += (f'\n  <article class="gei-hub" id="country-guide" style="margin-bottom:var(--cds-gap-lg)">\n'
                     f'    <p class="gei-kicker">Student guide</p>\n'
-                    f'    <h2>Costs and housing in {e(c)}</h2>\n'
+                    f'    <h2>Costs and housing in {e(cn)}</h2>\n'
                     f'    <h3>What it costs ({e(gd["currency"])})</h3><ul>{rows(gd.get("costs", []))}</ul>\n'
                     f'    <h3>Housing near our partners in {e(gd.get("partnerCities", c))}</h3><ul>{rows(gd.get("housing", []))}</ul>\n'
-                    f'    <h3>Living in {e(c)}</h3><ul>{living}</ul>\n'
+                    f'    <h3>Living in {e(cn)}</h3><ul>{living}</ul>\n'
                     f'    <p class="gei-note">Figures checked {e(guides.get("checked", TODAY))} against the sources linked. Costs change: confirm before you budget.</p>\n'
                     f'  </article>')
         faq = {"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": f"Can international students work while studying in {c}?",
+            {"@type": "Question", "name": f"Can international students work while studying in {cn}?",
              "acceptedAnswer": {"@type": "Answer", "text": r['during']}},
-            {"@type": "Question", "name": f"Can international students work in {c} after graduating?",
+            {"@type": "Question", "name": f"Can international students work in {cn} after graduating?",
              "acceptedAnswer": {"@type": "Answer", "text": r['after']}}] + ([
-            {"@type": "Question", "name": f"Which industries are hiring in {c}?",
+            {"@type": "Question", "name": f"Which industries are hiring in {cn}?",
              "acceptedAnswer": {"@type": "Answer", "text": f"{r['industries']}. {r['demand']}."}}] if r.get('industries') else [])}
         art = {"@type": "Article", "headline": title, "description": desc, "dateModified": TODAY,
                "author": {"@id": ORG}, "publisher": {"@id": ORG}, "mainEntityOfPage": BASE + s + '/'}
