@@ -204,3 +204,57 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+def export_guides_for_agents():
+    """Turn each ported country guide (tools/guides/<country>.html) into structured data the
+    advisor agents read: sections with plain-text items and links, plus the change log."""
+    from html.parser import HTMLParser
+    gdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guides')
+    changes = json.load(open(os.path.join(gdir, 'changes.json'), encoding='utf-8'))
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__(); self.secs = []; self.cur = None; self.buf = None; self.links = []; self.title = ''; self.tag = None; self.row = None
+        def handle_starttag(self, t, a):
+            a = dict(a)
+            if t in ('h1', 'h2', 'h3', 'li', 'p', 'summary', 'tr'):
+                self.tag = t; self.buf = []; self.links = []
+                if t == 'tr': self.row = []
+            if t in ('td', 'th') and self.row is not None: self.buf = []
+            if t == 'a' and a.get('href'): self.links.append(a['href'])
+            if t == 'iframe' and a.get('src') and self.cur is not None: self.cur['map'] = a['src']
+        def handle_data(self, d):
+            if self.buf is not None: self.buf.append(d)
+        def handle_endtag(self, t):
+            txt = ' '.join(''.join(self.buf or []).split())
+            if t in ('td', 'th') and self.row is not None: self.row.append(txt); self.buf = []; return
+            if t != self.tag and not (t == 'tr' and self.row is not None): return
+            if t == 'h1': self.title = txt
+            elif t == 'h2': self.cur = {'title': txt, 'items': []}; self.secs.append(self.cur)
+            elif t == 'tr':
+                if self.cur is not None and self.row: self.cur.setdefault('table', []).append(self.row)
+                self.row = None
+            elif txt and self.cur is not None:
+                item = {'text': txt}
+                if self.links: item['links'] = list(self.links)
+                if t == 'h3': item['subheading'] = True
+                self.cur['items'].append(item)
+            elif txt and self.cur is None and t == 'p':
+                pass
+            self.buf = None; self.tag = None
+
+    out = {'checked': TODAY, 'about': changes.get('_about'), 'guides': {}}
+    for f in sorted(os.listdir(gdir)):
+        if not f.endswith('.html'): continue
+        key = f[:-5].replace('-', ' ').title()
+        key = {'Uk': 'United Kingdom', 'Usa': 'United States'}.get(key, key)
+        p = P(); p.feed(open(os.path.join(gdir, f), encoding='utf-8').read())
+        out['guides'][key] = {'title': p.title, 'page': f'https://interactive-globe-widget.web.app/insights/study-in-{f[:-5]}/',
+                              'sections': p.secs, 'updates': changes.get(key, [])}
+    json.dump(out, open(os.path.join(ROOT, 'data', 'country_guides_full.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('agent guides:', ', '.join(out['guides']))
+
+
+if __name__ == '__main__':
+    export_guides_for_agents()

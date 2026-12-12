@@ -1,0 +1,1897 @@
+{
+ "checked": "2026-12-11",
+ "about": "Every figure changed from Sunny's original Wix guides, with the official source. Original text is otherwise kept as written; churches are never changed.",
+ "guides": {
+  "Canada": {
+   "title": "Study in Canada – Complete Student Guide",
+   "page": "https://interactive-globe-widget.web.app/insights/study-in-canada/",
+   "sections": [
+    {
+     "title": "1 Governance & Education System",
+     "items": [
+      {
+       "text": "Canada is a constitutional monarchy with a parliamentary democracy. It is consistently ranked among the world’s safest and most welcoming study destinations, renowned for high academic standards and graduate employability."
+      }
+     ]
+    },
+    {
+     "title": "2 Top Universities & Programs",
+     "items": [
+      {
+       "text": "University of Toronto"
+      },
+      {
+       "text": "University of British Columbia (UBC)"
+      },
+      {
+       "text": "McGill University"
+      },
+      {
+       "text": "University of Alberta"
+      },
+      {
+       "text": "University of Waterloo"
+      },
+      {
+       "text": "McMaster University"
+      },
+      {
+       "text": "Western University"
+      }
+     ]
+    },
+    {
+     "title": "3 Cost of Living (Monthly Estimates)",
+     "items": [
+      {
+       "text": "Accommodation: CAD 700 – 1 500"
+      },
+      {
+       "text": "Food: CAD 300 – 500"
+      },
+      {
+       "text": "Transport: CAD 80 – 150"
+      },
+      {
+       "text": "Personal expenses: CAD 200 – 400"
+      }
+     ]
+    },
+    {
+     "title": "4 Work Rights & Wages",
+     "items": [
+      {
+       "text": "International students may work up to 24 hrs/week off campus during study sessions and full-time in scheduled breaks. Typical campus / retail roles pay CAD 15 – 20 per hour (provincial minimum wages apply)."
+      }
+     ]
+    },
+    {
+     "title": "4a Visa Types & Stay Options",
+     "items": [
+      {
+       "text": "Students",
+       "subheading": true
+      },
+      {
+       "text": "Study Permit – required for most programmes > 6 months and includes eligibility for part-time work & co-op terms."
+      },
+      {
+       "text": "Working adults & entrepreneurs",
+       "subheading": true
+      },
+      {
+       "text": "Work Permits (employer-specific or open) – pathway to permanent residence for many graduates."
+      },
+      {
+       "text": "Startup Visa Programme – paused to new applicants since 1 January 2026; IRCC plans a new start-up pilot to replace it."
+      },
+      {
+       "text": "Post-Graduation Work Permit (PGWP)",
+       "subheading": true
+      },
+      {
+       "text": "Open work permit for graduates of eligible institutions, valid for up to 3 years."
+      }
+     ]
+    },
+    {
+     "title": "5 Flights (Indicative Return Fares)",
+     "items": [
+      {
+       "text": "India → Canada: USD 800 – 1 300"
+      },
+      {
+       "text": "Europe → Canada: USD 500 – 900"
+      },
+      {
+       "text": "North America (domestic): USD 200 – 500"
+      },
+      {
+       "text": "Bangkok (BKK) ↔ Vancouver (YVR): ≈ CAD 1 300 – 1 800 return - based on recent Kayak averages",
+       "links": [
+        "https://www.ca.kayak.com/flight-routes/Bangkok-TH1/Canada-CA0"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "6 Accommodation Options",
+     "items": [
+      {
+       "text": "University residences: CAD 600 – 1 200 / month"
+      },
+      {
+       "text": "Private apartments / shared housing: CAD 700 – 1 500 / month"
+      },
+      {
+       "text": "Short-term serviced apartments & hotels (for arrivals & parents)"
+      }
+     ]
+    },
+    {
+     "title": "7 Food & Lifestyle",
+     "items": [
+      {
+       "text": "Iconic foods: Poutine, Butter Tarts, Nanaimo Bars, Tourtière"
+      },
+      {
+       "text": "Foodie hotspots: Toronto, Vancouver, Montreal – global cuisines everywhere"
+      },
+      {
+       "text": "Delivery apps: Uber Eats, Skip the Dishes, DoorDash"
+      }
+     ]
+    },
+    {
+     "title": "7a Famous Malls & Shopping Areas",
+     "items": [
+      {
+       "text": "CF Toronto Eaton Centre (Toronto)"
+      },
+      {
+       "text": "West Edmonton Mall (Edmonton) – North America’s largest"
+      },
+      {
+       "text": "Metropolis at Metrotown (Vancouver)"
+      },
+      {
+       "text": "Yorkdale Shopping Centre (Toronto)"
+      }
+     ]
+    },
+    {
+     "title": "8 Transport & Public Transit",
+     "items": [
+      {
+       "text": "TTC – Toronto subway, streetcar & bus"
+      },
+      {
+       "text": "SkyTrain – Vancouver rapid transit"
+      },
+      {
+       "text": "Montreal Métro"
+      },
+      {
+       "text": "GO Transit – regional rail & bus (Ontario)"
+      },
+      {
+       "text": "City bike-share schemes (BIXI, Mobi, Bike Share TO)"
+      }
+     ]
+    },
+    {
+     "title": "9 Health & Safety",
+     "items": [
+      {
+       "text": "Canada is one of the world’s safest countries. Provinces operate public healthcare systems; international students must obtain provincial or private cover depending on the province."
+      }
+     ]
+    },
+    {
+     "title": "9a Health Insurance & Provincial Coverage",
+     "items": [
+      {
+       "text": "British Columbia: covered after three-month wait under MSP",
+       "links": [
+        "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp"
+       ]
+      },
+      {
+       "text": "Ontario: UHIP mandatory for most students",
+       "links": [
+        "https://uhip.ca"
+       ]
+      },
+      {
+       "text": "Alberta: AHCIP enrolment if programme > 12 months",
+       "links": [
+        "https://www.alberta.ca/ahcip-how-to-apply.aspx"
+       ]
+      },
+      {
+       "text": "Quebec: either a reciprocal agreement or private insurance"
+      }
+     ]
+    },
+    {
+     "title": "9b Taxes & Tax Benefits",
+     "items": [
+      {
+       "text": "Students file a return if they earn income or want GST/HST credits or tuition credit (T2202).",
+       "links": [
+        "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t2202.html"
+       ]
+      },
+      {
+       "text": "Basic personal amount (CAD 16 452 in 2026) is tax-free."
+      }
+     ]
+    },
+    {
+     "title": "9c Sports & Recreation",
+     "items": [
+      {
+       "text": "Varsity & intramural sports: hockey, basketball, soccer, volleyball"
+      },
+      {
+       "text": "Year-round outdoor life: skiing, hiking, canoeing, cycling"
+      }
+     ]
+    },
+    {
+     "title": "10 Leading Banks & Credit-Building Options",
+     "items": [
+      {
+       "text": "CIBC Smart™ Account for Students – no monthly fee & unlimited Interac e-Transfers",
+       "links": [
+        "https://www.cibc.com/en/personal-banking/bank-accounts/student-smart-account.html"
+       ]
+      },
+      {
+       "text": "RBC Student Banking – unlimited debits & free Interac e-Transfer; newcomers can open before arrival",
+       "links": [
+        "https://www.rbcroyalbank.com/personal-bank-accounts/student-account.html"
+       ]
+      },
+      {
+       "text": "KOHO Prepaid Mastercard + Credit Builder – CAD 10/month, reports to major bureaus, ideal if you don’t yet qualify for a traditional credit card",
+       "links": [
+        "https://www.koho.ca/credit-building"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "11 Entrepreneurial Culture in Canada",
+     "items": [
+      {
+       "text": "Startup hubs: Toronto, Vancouver, Montreal, Waterloo"
+      },
+      {
+       "text": "Government incentives: IRAP grants, SR&ED tax credits"
+      },
+      {
+       "text": "Startup Visa – paused since 1 January 2026; a new start-up pilot is planned"
+      }
+     ]
+    },
+    {
+     "title": "12 Scholarships & Exchange Programmes",
+     "items": [
+      {
+       "text": "Canada-ASEAN SEED",
+       "links": [
+        "https://www.international.gc.ca/education/seed-bourses-seed.aspx?lang=eng"
+       ]
+      },
+      {
+       "text": "Vanier Canada Graduate Scholarships (PhD)"
+      },
+      {
+       "text": "Mitacs Globalink Research Internship"
+      },
+      {
+       "text": "University-specific awards"
+      },
+      {
+       "text": "Erasmus+ Mobility → Canada (Inbound Only)",
+       "subheading": true
+      },
+      {
+       "text": "Toggle Erasmus+ Details"
+      },
+      {
+       "text": "European students can study in Canada if their home university has an Erasmus+ ICM partnership with a Canadian institution. Funding is channelled through the European university; inbound students normally pay no Canadian tuition."
+      },
+      {
+       "text": "Source: European Commission – Erasmus+ Programme Guide 2024."
+      }
+     ]
+    },
+    {
+     "title": "13 Churches & Worship Communities",
+     "items": [
+      {
+       "text": "Westside Church (Vancouver)"
+      },
+      {
+       "text": "People’s Church (Toronto)"
+      },
+      {
+       "text": "First Baptist Church (Calgary)"
+      }
+     ]
+    },
+    {
+     "title": "14 Mobile & Internet Providers (Student-Friendly)",
+     "items": [
+      {
+       "text": "Rogers Prepaid – plans from CAD 15; 4G / 5G on Canada’s largest combined network",
+       "links": [
+        "https://www.rogers.com/mobility/prepaid"
+       ]
+      },
+      {
+       "text": "TELUS Prepaid – nationwide LTE, add-on international calling bundles",
+       "links": [
+        "https://www.telus.com/en/mobility/prepaid"
+       ]
+      },
+      {
+       "text": "Low-cost flanker brands: Fido, Koodo, Chatr, Public Mobile"
+      },
+      {
+       "text": "Tip: bring an unlocked phone; e-SIM available on most mid-/high-end devices."
+      }
+     ]
+    },
+    {
+     "title": "15 Useful Apps",
+     "items": [
+      {
+       "text": "Transit App (city public transit in one place)"
+      },
+      {
+       "text": "Google Maps & Google Pay"
+      },
+      {
+       "text": "Uber / Lyft (ride-hailing)"
+      },
+      {
+       "text": "SkipTheDishes / Uber Eats / DoorDash (food delivery)"
+      },
+      {
+       "text": "PC Optimum / Flipp (grocery deals & loyalty)"
+      }
+     ]
+    },
+    {
+     "title": "16 Live Weather Info",
+     "items": [
+      {
+       "text": "Environment Canada – LIVE National Forecast",
+       "links": [
+        "https://weather.gc.ca/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "17 Seasonal Weather Guide",
+     "items": [],
+     "table": [
+      [
+       "Season",
+       "Months",
+       "Avg Temp (°C)",
+       "Notes"
+      ],
+      [
+       "Winter",
+       "Dec–Feb",
+       "-15 to 5",
+       "Snow; very cold in many regions"
+      ],
+      [
+       "Spring",
+       "Mar–May",
+       "5 – 15",
+       "Melting snow; flowers bloom"
+      ],
+      [
+       "Summer",
+       "Jun–Aug",
+       "15 – 30",
+       "Warmest; festivals & outdoor life"
+      ],
+      [
+       "Autumn",
+       "Sep–Nov",
+       "5 – 20",
+       "Cooler; colourful foliage"
+      ]
+     ]
+    },
+    {
+     "title": "18 Useful Links",
+     "items": [
+      {
+       "text": "IRCC – Study Permit",
+       "links": [
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada.html"
+       ]
+      },
+      {
+       "text": "IRCC – Work Permit",
+       "links": [
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html"
+       ]
+      },
+      {
+       "text": "PGWP Details",
+       "links": [
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html"
+       ]
+      },
+      {
+       "text": "Startup Visa Overview (paused)",
+       "links": [
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa/apply.html"
+       ]
+      },
+      {
+       "text": "Environment Canada Weather",
+       "links": [
+        "https://weather.gc.ca/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "19 Location Map",
+     "items": [],
+     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d44783116.70640801!2d-141.0036036835692!3d56.13036603498283!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4b0216c2b0b0c0cf%3A0x3f96a2064c5f5b5c!2sCanada!5e0!3m2!1sen!2sth!4v1717777777777"
+    }
+   ],
+   "updates": [
+    {
+     "what": "Off-campus work hours in term",
+     "was": "20 hrs/week",
+     "now": "24 hrs/week",
+     "source": "IRCC program delivery update",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/updates/2025-study-permits-off-campus-work.html"
+    },
+    {
+     "what": "Basic personal amount",
+     "was": "≈ CAD 15 000",
+     "now": "CAD 16 452 (2026)",
+     "source": "Department of Finance Canada",
+     "url": "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html"
+    },
+    {
+     "what": "Start-up Visa",
+     "was": "open",
+     "now": "paused since 1 January 2026",
+     "source": "IRCC: Start-up Visa, how to apply",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa/apply.html"
+    }
+   ]
+  },
+  "France": {
+   "title": "Study in France – Complete Student Guide",
+   "page": "https://interactive-globe-widget.web.app/insights/study-in-france/",
+   "sections": [
+    {
+     "title": "1 Governance & Higher-Education",
+     "items": [
+      {
+       "text": "France is a unitary semi-presidential republic. Public tuition for EU/EEA (2026-27): €178 (Bachelor) / €255 (Master). Non-EU: €2 902 / €3 950 (from 2026-27 each university may exempt at most 20 % of its non-EU students)."
+      }
+     ]
+    },
+    {
+     "title": "2 Flagship Universities & Grandes Écoles",
+     "items": [
+      {
+       "text": "Sorbonne University – Sciences & Humanities"
+      },
+      {
+       "text": "Université Paris-Saclay – Physics, AI"
+      },
+      {
+       "text": "École Polytechnique – Engineering, Quantum"
+      },
+      {
+       "text": "HEC Paris – Business & Entrepreneurship"
+      },
+      {
+       "text": "INSA Lyon – Industrial Engineering"
+      }
+     ]
+    },
+    {
+     "title": "3 Typical Cost of Living (EUR / month)",
+     "items": [
+      {
+       "text": "Accommodation (CROUS / studio): €350 – 800 (Paris higher)"
+      },
+      {
+       "text": "Food & groceries: €200 – 350"
+      },
+      {
+       "text": "Transport (Imagine R / Tisséo): €25 – 42"
+      },
+      {
+       "text": "Personal / culture: €150 – 250"
+      }
+     ]
+    },
+    {
+     "title": "4 Work Rights & Minimum Wage",
+     "items": [
+      {
+       "text": "Student visa allows 964 hrs/year (~20 hrs/week). Minimum wage €1 867.02/month brut full-time (from 1 June 2026; €12.02/hr brut from January 2026)."
+      }
+     ]
+    },
+    {
+     "title": "4a Visas & Post-Study Options",
+     "items": [
+      {
+       "text": "VLS-TS étudiant (≥ 4 months) – validated online after arrival."
+      },
+      {
+       "text": "After graduation: APS / recherche d’emploi-création d’entreprise 12-month permit (renewable once)."
+      },
+      {
+       "text": "Switch to Talent Passport or EU Blue Card for full-time jobs."
+      }
+     ]
+    },
+    {
+     "title": "5 Indicative Flight Costs (return)",
+     "items": [
+      {
+       "text": "Mumbai → Paris: USD 600 – 900"
+      },
+      {
+       "text": "Bangkok → Paris: USD 700 – 1 050"
+      },
+      {
+       "text": "Toronto → Paris: USD 450 – 750"
+      }
+     ]
+    },
+    {
+     "title": "6 Accommodation",
+     "items": [
+      {
+       "text": "CROUS dorm: €250 – 450"
+      },
+      {
+       "text": "Shared flat (colocation): €400 – 650"
+      },
+      {
+       "text": "Studapart, Lokaviz, Le Bon Coin portals"
+      }
+     ]
+    },
+    {
+     "title": "7 Lifestyle & Food",
+     "items": [
+      {
+       "text": "CROUS Resto’U lunch: €3.30"
+      },
+      {
+       "text": "Baguette tradition: €1.20"
+      },
+      {
+       "text": "Delivery apps: Uber Eats, Deliveroo, Just Eat"
+      }
+     ]
+    },
+    {
+     "title": "8 Transport & Mobility",
+     "items": [
+      {
+       "text": "Imagine R Étudiant (Île-de-France, under 26): €401.30/year for 2026-27."
+      },
+      {
+       "text": "SNCF youth fare 12 – 27 card (30 % off rail)."
+      },
+      {
+       "text": "FlixBus, BlaBlaCar for budget travel."
+      }
+     ]
+    },
+    {
+     "title": "9 Healthcare & Insurance",
+     "items": [
+      {
+       "text": "Mandatory registration with French Social Security (free). Complementary insurance (“mutuelle”) recommended – €15 – 30/mo."
+      }
+     ]
+    },
+    {
+     "title": "10 Taxes",
+     "items": [
+      {
+       "text": "Students with income below €5 963 (2024) pay no income tax; still file an online declaration at impots.gouv.fr to get a tax number.",
+       "links": [
+        "https://www.impots.gouv.fr/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "11 Sport & Recreation",
+     "items": [
+      {
+       "text": "University SUAPS sports – €20/yr for unlimited classes"
+      },
+      {
+       "text": "Outdoor: skiing in Alps, surfing Biarritz, cycling Loire Valley"
+      }
+     ]
+    },
+    {
+     "title": "12 Banking",
+     "items": [
+      {
+       "text": "BNP Paribas, Crédit Agricole – student packs w/ free Visa debit"
+      },
+      {
+       "text": "N26, Revolut – quick IBAN opening"
+      }
+     ]
+    },
+    {
+     "title": "13 Entrepreneurship",
+     "items": [
+      {
+       "text": "French Tech Visa for Founders"
+      },
+      {
+       "text": "Station F Paris – world’s largest incubator"
+      }
+     ]
+    },
+    {
+     "title": "14 Scholarships & Erasmus+",
+     "items": [
+      {
+       "text": "EIFFEL Excellence Scholarships"
+      },
+      {
+       "text": "Campus France BGF & regional grants"
+      },
+      {
+       "text": "Erasmus+ EMJMD & Credit Mobility"
+      }
+     ]
+    },
+    {
+     "title": "15 Worship Communities",
+     "items": [
+      {
+       "text": "Hillsong Paris"
+      },
+      {
+       "text": "International Baptist Church of Paris"
+      }
+     ]
+    },
+    {
+     "title": "16 Helpful Apps",
+     "items": [
+      {
+       "text": "Citymapper Paris / Moovit"
+      },
+      {
+       "text": "Doctolib (medical appointments)"
+      },
+      {
+       "text": "Lydia (mobile payments)"
+      }
+     ]
+    },
+    {
+     "title": "17 Live Weather",
+     "items": [
+      {
+       "text": "Météo-France live maps",
+       "links": [
+        "https://meteofrance.com/meteo-monde"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "18 Seasonal Weather Snapshot",
+     "items": [],
+     "table": [
+      [
+       "Season",
+       "Months",
+       "Avg °C",
+       "Highlights"
+      ],
+      [
+       "Winter",
+       "Dec-Feb",
+       "0 – 8",
+       "Christmas markets, Alps snow"
+      ],
+      [
+       "Spring",
+       "Mar-May",
+       "8 – 16",
+       "Cherry blossom, Roland Garros"
+      ],
+      [
+       "Summer",
+       "Jun-Aug",
+       "18 – 28",
+       "Bastille Day, beaches"
+      ],
+      [
+       "Autumn",
+       "Sep-Nov",
+       "8 – 18",
+       "Wine harvest, Paris fashion week"
+      ]
+     ]
+    },
+    {
+     "title": "19 Key Links",
+     "items": [
+      {
+       "text": "Campus France",
+       "links": [
+        "https://www.campusfrance.org/en"
+       ]
+      },
+      {
+       "text": "Service-public.fr (visa / VLS-TS)",
+       "links": [
+        "https://www.service-public.fr/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "20 France on the Map",
+     "items": [],
+     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2626385.4300866324!2d1.8883332!3d46.6033546!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f4c3ecce1d07d9%3A0x40b82c3688c9460!2sFrance!5e0!3m2!1sen!2us!4v1717777777777"
+    }
+   ],
+   "updates": [
+    {
+     "what": "Public tuition, EU/EEA",
+     "was": "€170 / €243",
+     "now": "€178 / €255 (2026-27)",
+     "source": "Cnam: droits d'inscription 2026-2027",
+     "url": "https://www.cnam.fr/international/etudier-au-cnam/venir/droits-inscriptions"
+    },
+    {
+     "what": "Public tuition, non-EU",
+     "was": "€2 770 / €3 770, waivable",
+     "now": "€2 902 / €3 950; exemptions capped at 20% per university from 2026-27",
+     "source": "Service-public.fr",
+     "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18927"
+    },
+    {
+     "what": "Minimum wage",
+     "was": "€11.65/hr brut (May 2024)",
+     "now": "€1 867.02/month brut from 1 June 2026 (€12.02/hr from Jan 2026)",
+     "source": "info.gouv.fr: SMIC revalorisé le 1er juin 2026",
+     "url": "https://www.info.gouv.fr/public/index.php/actualite/le-smic-revalorise-le-1er-juin-2026"
+    },
+    {
+     "what": "Île-de-France student transport",
+     "was": "Navigo €42.50/mo",
+     "now": "Imagine R Étudiant €401.30/year (2026-27)",
+     "source": "RATP: forfait imagine R",
+     "url": "https://www.ratp.fr/titres-et-tarifs/forfait-imagine-r"
+    }
+   ]
+  },
+  "Germany": {
+   "title": "Study in Germany – Complete Student Guide",
+   "page": "https://interactive-globe-widget.web.app/insights/study-in-germany/",
+   "sections": [
+    {
+     "title": "1 Governance & Higher-Education System",
+     "items": [
+      {
+       "text": "Germany is a federal republic. Public universities charge no tuition for most programmes (except in Baden-Württemberg for non-EU). Degrees follow Bologna cycles and are world-recognised."
+      }
+     ]
+    },
+    {
+     "title": "2 Flagship Universities",
+     "items": [
+      {
+       "text": "Technical University of Munich (TUM) – AI, Engineering"
+      },
+      {
+       "text": "LMU Munich – Medicine, Humanities"
+      },
+      {
+       "text": "RWTH Aachen – Mechanical & Automotive"
+      },
+      {
+       "text": "Heidelberg University – Life Sciences"
+      },
+      {
+       "text": "Humboldt-Universität zu Berlin – Data Science, History"
+      }
+     ]
+    },
+    {
+     "title": "3 Typical Cost of Living (EUR / month)",
+     "items": [
+      {
+       "text": "Accommodation (WG / dorm): €350 – 650"
+      },
+      {
+       "text": "Food & groceries: €200 – 300"
+      },
+      {
+       "text": "Health insurance (public student): €141 – 146 (2026)"
+      },
+      {
+       "text": "Semesterticket / transport: €31–63"
+      },
+      {
+       "text": "Personal / leisure: €150 – 250"
+      },
+      {
+       "text": "Source: DAAD “Cost of living in Germany” 2024; health insurance from TK student rates 2026."
+      }
+     ]
+    },
+    {
+     "title": "4 Work Rights & Minimum Wage",
+     "items": [
+      {
+       "text": "Non-EU students may work 140 full or 280 half-days per year without extra permit (≈ 20 hrs/week). Federal minimum wage: €13.90/hr (Jan 2026)."
+      }
+     ]
+    },
+    {
+     "title": "4a Visas & Post-Study Stay",
+     "items": [
+      {
+       "text": "National Visa (D) → Residence Permit after arrival."
+      },
+      {
+       "text": "18-month job-seeker residence after graduation."
+      },
+      {
+       "text": "Switch to EU Blue Card (salary ≥ €50 700 in 2026; €45 934.20 for shortage occupations and recent graduates) or Skilled-Worker permit."
+      }
+     ]
+    },
+    {
+     "title": "5 Indicative Flight Costs (return)",
+     "items": [
+      {
+       "text": "Mumbai → Frankfurt: USD 650 – 950"
+      },
+      {
+       "text": "Bangkok → Frankfurt: USD 750 – 1 100"
+      },
+      {
+       "text": "Toronto → Berlin: USD 500 – 800"
+      }
+     ]
+    },
+    {
+     "title": "6 Accommodation Options",
+     "items": [
+      {
+       "text": "Studentenwerk dorm: €250 – 400"
+      },
+      {
+       "text": "WG-Zimmer (shared flat): €350 – 600"
+      },
+      {
+       "text": "Private studio: €550 – 800 (big cities higher)"
+      }
+     ]
+    },
+    {
+     "title": "7 Lifestyle & Food",
+     "items": [
+      {
+       "text": "Mensa lunch: €3 – 4.50"
+      },
+      {
+       "text": "Supermarkets: Aldi, Lidl, Rewe"
+      },
+      {
+       "text": "Delivery apps: Lieferando, Wolt, Uber Eats"
+      }
+     ]
+    },
+    {
+     "title": "8 Transport & Mobility",
+     "items": [
+      {
+       "text": "Deutschland-Ticket: €63/mo unlimited nationwide public transport (2026); many universities include a cheaper Deutschlandsemesterticket for students."
+      },
+      {
+       "text": "DB BahnCard 25 (rail discounts)"
+      },
+      {
+       "text": "FlixBus & FlixTrain for budget travel"
+      }
+     ]
+    },
+    {
+     "title": "9 Healthcare & Insurance",
+     "items": [
+      {
+       "text": "Public student insurance (TK, AOK, DAK) ~€141 – 146/mo (2026, incl. long-term care), mandatory until age 30 or 14th semester. Private insurers (MAWISTA, CareConcept) allowed for older students."
+      }
+     ]
+    },
+    {
+     "title": "10 Taxes",
+     "items": [
+      {
+       "text": "Up to €12 348 annual income is tax-free (2026). Apply for a tax ID (IdNr) on arrival; file digital return (ELSTER) if you exceed the allowance."
+      }
+     ]
+    },
+    {
+     "title": "11 Sport & Recreation",
+     "items": [
+      {
+       "text": "Hochschulsport: gym+classes €25/semester"
+      },
+      {
+       "text": "Bundesliga football matches, skiing in Alps, cycling along the Rhine"
+      }
+     ]
+    },
+    {
+     "title": "12 Banking",
+     "items": [
+      {
+       "text": "Deutsche Bank, Commerzbank – free student account + Girocard"
+      },
+      {
+       "text": "N26 / Revolut – mobile accounts with IBAN"
+      },
+      {
+       "text": "Blocked account providers for visa: Expatrio, Fintiba"
+      }
+     ]
+    },
+    {
+     "title": "13 Entrepreneurship",
+     "items": [
+      {
+       "text": "Berlin, Munich, Hamburg – major start-up hubs"
+      },
+      {
+       "text": "EXIST Gründerstipendium (federal grant) for graduate founders"
+      }
+     ]
+    },
+    {
+     "title": "14 Scholarships & Erasmus+",
+     "items": [
+      {
+       "text": "DAAD full & partial scholarships"
+      },
+      {
+       "text": "Erasmus+ Credit Mobility & EMJMD"
+      },
+      {
+       "text": "Deutschlandstipendium (€300/mo merit-based)"
+      }
+     ]
+    },
+    {
+     "title": "15 Worship Communities",
+     "items": [
+      {
+       "text": "Hillsong Berlin / Konstanz"
+      },
+      {
+       "text": "St George’s Anglican Berlin"
+      }
+     ]
+    },
+    {
+     "title": "16 Helpful Apps",
+     "items": [
+      {
+       "text": "DB Navigator, BVG, MVV"
+      },
+      {
+       "text": "NINA (emergency alerts)"
+      }
+     ]
+    },
+    {
+     "title": "17 Live Weather",
+     "items": [
+      {
+       "text": "DWD – German Met Service",
+       "links": [
+        "https://www.dwd.de/EN"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "18 Seasonal Weather Snapshot",
+     "items": [],
+     "table": [
+      [
+       "Season",
+       "Months",
+       "Avg °C",
+       "Highlights"
+      ],
+      [
+       "Winter",
+       "Dec-Feb",
+       "-2 – 6",
+       "Christmas markets, snow south"
+      ],
+      [
+       "Spring",
+       "Mar-May",
+       "5 – 15",
+       "Cherry blossom Bonn, Frühlingsfest"
+      ],
+      [
+       "Summer",
+       "Jun-Aug",
+       "15 – 28",
+       "Open-air festivals, lakes"
+      ],
+      [
+       "Autumn",
+       "Sep-Nov",
+       "5 – 15",
+       "Oktoberfest, wine harvest"
+      ]
+     ]
+    },
+    {
+     "title": "19 Key Links",
+     "items": [
+      {
+       "text": "DAAD",
+       "links": [
+        "https://www.daad.de/en/"
+       ]
+      },
+      {
+       "text": "Study-in-Germany portal",
+       "links": [
+        "https://www.study-in-germany.de/en/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "20 Germany on the Map",
+     "items": [],
+     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2102387.2465938554!2d8.404436161832517!3d51.1656910869056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47b9fb76c14b211b%3A0x89024b81fc1960b1!2sGermany!5e0!3m2!1sen!2us!4v1717777777777"
+    }
+   ],
+   "updates": [
+    {
+     "what": "Work days per year",
+     "was": "120 full / 240 half days",
+     "now": "140 full / 280 half days",
+     "source": "Make it in Germany",
+     "url": "https://www.make-it-in-germany.com/en/"
+    },
+    {
+     "what": "Minimum wage",
+     "was": "€12.41/hr (Jan 2024)",
+     "now": "€13.90/hr (Jan 2026)",
+     "source": "BMAS: minimum wage",
+     "url": "https://www.bmas.de/EN/Labour/Minimum-Wage/the-minimum-wage-questions-and-answers.html"
+    },
+    {
+     "what": "EU Blue Card salary",
+     "was": "≥ €45 300",
+     "now": "≥ €50 700 (2026); €45 934.20 shortage occupations and recent graduates",
+     "source": "Federal Employment Agency: EU Blue Card",
+     "url": "https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/iss-en/issue-03-2026/blue-card"
+    },
+    {
+     "what": "Deutschland-Ticket",
+     "was": "€49/mo",
+     "now": "€63/mo (2026)",
+     "source": "Bundesregierung: Deutschlandticket",
+     "url": "https://www.bundesregierung.de/breg-de/service/newsletter-und-abos/newsletter-verbraucherschutz/deutschlandticket-2134074"
+    },
+    {
+     "what": "Public student health insurance",
+     "was": "~€122/mo",
+     "now": "€141 – 146/mo (2026, incl. long-term care)",
+     "source": "TK: student contributions 2026",
+     "url": "https://www.tk.de/techniker/versicherung/gut-versichert-in-jeder-lebenslage/versichert-als-studierende/haeufige-fragen-fuer-studierende/beitrag-studierende-2131472"
+    },
+    {
+     "what": "Tax-free income",
+     "was": "€10 908",
+     "now": "€12 348 (2026)",
+     "source": "Hanseatic Bank: changes 2026",
+     "url": "https://www.hanseaticbank.de/klarmacher/wissen/steuern-und-finanzen-was-aendert-sich-im-neuen-jahr"
+    }
+   ]
+  },
+  "Singapore": {
+   "title": "Study in Singapore – Complete Student Guide",
+   "page": "https://interactive-globe-widget.web.app/insights/study-in-singapore/",
+   "sections": [
+    {
+     "title": "1️⃣ Governance & Education System",
+     "items": [
+      {
+       "text": "Singapore’s parliamentary democracy is noted for stability and low corruption. Its universities rank consistently in the global top-50 – NUS #10, NTU #12 in the QS World University Rankings 2027 (released June 2026). The country is also first in overall safety (World Population Review 2023).",
+       "links": [
+        "https://www.topuniversities.com/world-university-rankings",
+        "https://worldpopulationreview.com/country-rankings/safest-countries-in-the-world"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "2️⃣ Top Universities & Flagship Faculties",
+     "items": [
+      {
+       "text": "National University of Singapore (NUS) – Engineering, Computing, Medicine",
+       "links": [
+        "https://www.nus.edu.sg/"
+       ]
+      },
+      {
+       "text": "Nanyang Technological University (NTU) – AI, Education, Sustainability",
+       "links": [
+        "https://www.ntu.edu.sg/"
+       ]
+      },
+      {
+       "text": "Singapore Management University (SMU) – Business, Law, Economics",
+       "links": [
+        "https://www.smu.edu.sg/"
+       ]
+      },
+      {
+       "text": "SUTD – Design-centred Engineering & Architecture",
+       "links": [
+        "https://www.sutd.edu.sg/"
+       ]
+      },
+      {
+       "text": "Arts colleges – LASALLE, NAFA",
+       "links": [
+        "https://www.lasalle.edu.sg/",
+        "https://www.nafa.edu.sg/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "3️⃣ Cost of Living (monthly)",
+     "items": [
+      {
+       "text": "Accommodation: SGD 600–1 500 [NUS Cost Guide]",
+       "links": [
+        "https://nus.edu.sg/osa/student-services/hostel/cost-of-living"
+       ]
+      },
+      {
+       "text": "Food: SGD 300–500 [SG Gov]",
+       "links": [
+        "https://www.mfa.gov.sg/-/media/Overseas-Mission/Tokyo/FAQ-Cost-of-Living.ashx"
+       ]
+      },
+      {
+       "text": "Transport: ≈ SGD 120 [LTA Fare Table]",
+       "links": [
+        "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/fares-and-concessions.html"
+       ]
+      },
+      {
+       "text": "Personal/misc: SGD 200–400"
+      }
+     ]
+    },
+    {
+     "title": "4️⃣ Work Rights & Part-Time Pay",
+     "items": [
+      {
+       "text": "Student-Pass holders may work up to 16 h/week during term and full-time in official vacations (MOM work-pass exemption). Typical campus/F&B jobs pay SGD 8–12/hour.",
+       "links": [
+        "https://www.mom.gov.sg/passes-and-permits/work-pass-exemption-for-foreign-students"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "5️⃣ Typical Return-Flight Prices",
+     "items": [
+      {
+       "text": "India → Singapore: USD 250–500"
+      },
+      {
+       "text": "Europe → Singapore: USD 800–1 200"
+      },
+      {
+       "text": "North America → Singapore: USD 1 000–1 600"
+      }
+     ]
+    },
+    {
+     "title": "6️⃣ Accommodation Options",
+     "items": [
+      {
+       "text": "University hostels: SGD 400–800 [NUS Hostel Rates]",
+       "links": [
+        "https://nus.edu.sg/osa/student-services/hostel"
+       ]
+      },
+      {
+       "text": "Shared HDB / condo rooms: SGD 600–1 500"
+      },
+      {
+       "text": "Serviced apartments & short-stay hotels for arrivals"
+      }
+     ]
+    },
+    {
+     "title": "7️⃣ Food & Lifestyle",
+     "items": [
+      {
+       "text": "Hawker-centre meals cost SGD 4–8 (SG Tourism Board). The city hosts major cultural events (F1 Grand Prix, Art Week, National Day Parade).",
+       "links": [
+        "https://guide.michelin.com/sg/en/article/features/singapore-hawker-centres"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "7️⃣a Famous Malls & Shopping",
+     "items": [
+      {
+       "text": "Orchard Road"
+      },
+      {
+       "text": "Marina Bay Sands Shoppes"
+      },
+      {
+       "text": "VivoCity"
+      },
+      {
+       "text": "Bugis Junction"
+      },
+      {
+       "text": "ION Orchard"
+      },
+      {
+       "text": "Raffles City"
+      },
+      {
+       "text": "Mustafa Centre"
+      }
+     ]
+    },
+    {
+     "title": "8️⃣ Transport & Getting Around",
+     "items": [
+      {
+       "text": "MRT – full network map: LTA",
+       "links": [
+        "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network.html"
+       ]
+      },
+      {
+       "text": "Island-wide bus grid (96 % of stops within 400 m)"
+      },
+      {
+       "text": "Use EZ-Link or Singapore Tourist Pass for cash-free travel"
+      }
+     ]
+    },
+    {
+     "title": "9️⃣ Entrepreneurial Climate",
+     "items": [
+      {
+       "text": "Startup SG grants & EntrePass visa support founders",
+       "links": [
+        "https://www.mom.gov.sg/passes-and-permits/entrepass/eligibility"
+       ]
+      },
+      {
+       "text": "Over 37 000 multinationals base APAC HQs in Singapore (Singapore EDB)",
+       "links": [
+        "https://www.edb.gov.sg/en/why-singapore/global-hub.html"
+       ]
+      },
+      {
+       "text": "Key clusters: FinTech, MedTech, Deep Tech, Green Tech"
+      }
+     ]
+    },
+    {
+     "title": "9️⃣a Health Insurance & Medical",
+     "items": [
+      {
+       "text": "Universities include basic medical cover in fees (e.g. NUS HealthShield)",
+       "links": [
+        "https://nus.edu.sg/uhc/services/insurance-matters"
+       ]
+      },
+      {
+       "text": "Foreigners pay non-subsidised hospital rates – extra insurance is essential"
+      }
+     ]
+    },
+    {
+     "title": "9️⃣b Taxes",
+     "items": [
+      {
+       "text": "The first SGD 20 000 of chargeable income is taxed at 0 % for tax residents (IRAS table)",
+       "links": [
+        "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates"
+       ]
+      },
+      {
+       "text": "Progressive rates from 2 % on higher income"
+      }
+     ]
+    },
+    {
+     "title": "9️⃣c Sports & Recreation",
+     "items": [
+      {
+       "text": "University varsity leagues – basketball, volleyball, swimming"
+      },
+      {
+       "text": "Recreational clubs – tennis, martial arts, yoga, dragon boat"
+      },
+      {
+       "text": "Spectator highlights – F1 Singapore GP, HSBC Rugby 7s"
+      }
+     ]
+    },
+    {
+     "title": "🔟 Working-Adult Visa Pathways",
+     "items": [
+      {
+       "text": "Employment Pass (EP)",
+       "links": [
+        "https://www.mom.gov.sg/passes-and-permits/employment-pass"
+       ]
+      },
+      {
+       "text": "S Pass",
+       "links": [
+        "https://www.mom.gov.sg/passes-and-permits/s-pass"
+       ]
+      },
+      {
+       "text": "EntrePass (start-ups)",
+       "links": [
+        "https://www.mom.gov.sg/passes-and-permits/entrepass"
+       ]
+      },
+      {
+       "text": "Dependant Pass + LOC",
+       "links": [
+        "https://www.mom.gov.sg/passes-and-permits/work-pass-exemption"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "1️⃣5️⃣ Churches & Worship Communities",
+     "items": [
+      {
+       "text": "New Creation Church",
+       "links": [
+        "https://www.newcreation.org.sg/"
+       ]
+      },
+      {
+       "text": "Hope Church Singapore",
+       "links": [
+        "https://www.hopesingapore.org.sg/"
+       ]
+      },
+      {
+       "text": "Church of Our Saviour",
+       "links": [
+        "https://www.chs.org.sg/"
+       ]
+      },
+      {
+       "text": "Victory Family Centre",
+       "links": [
+        "https://www.vfc.org/"
+       ]
+      },
+      {
+       "text": "City Harvest Church",
+       "links": [
+        "https://www.chc.org.sg/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "1️⃣6️⃣ Useful Apps",
+     "items": [
+      {
+       "text": "Grab (ride-hailing & food)"
+      },
+      {
+       "text": "MyTransport.SG"
+      },
+      {
+       "text": "Chope (restaurant booking)"
+      },
+      {
+       "text": "Deliveroo / Foodpanda"
+      },
+      {
+       "text": "Google Maps"
+      }
+     ]
+    },
+    {
+     "title": "1️⃣7️⃣ Live Weather",
+     "items": [
+      {
+       "text": "Live Singapore Weather – Met Service",
+       "links": [
+        "https://www.weather.gov.sg/home/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "1️⃣8️⃣ Seasonal Weather Guide",
+     "items": [],
+     "table": [
+      [
+       "Season",
+       "Months",
+       "Avg Temp (°C)",
+       "Notes"
+      ],
+      [
+       "Northeast Monsoon",
+       "Nov – Mar",
+       "24–31",
+       "Frequent showers, high humidity"
+      ],
+      [
+       "Inter-monsoon",
+       "Apr – May",
+       "26–33",
+       "Hot days, afternoon storms"
+      ],
+      [
+       "Southwest Monsoon",
+       "Jun – Sep",
+       "26–32",
+       "Drier, occasional haze"
+      ],
+      [
+       "Inter-monsoon",
+       "Oct",
+       "26–32",
+       "Unstable weather"
+      ]
+     ]
+    },
+    {
+     "title": "1️⃣9️⃣ Core Government Links",
+     "items": [
+      {
+       "text": "MOE – Education",
+       "links": [
+        "https://www.moe.gov.sg/"
+       ]
+      },
+      {
+       "text": "ICA – Immigration",
+       "links": [
+        "https://www.ica.gov.sg/"
+       ]
+      },
+      {
+       "text": "MOM – Manpower",
+       "links": [
+        "https://www.mom.gov.sg/"
+       ]
+      },
+      {
+       "text": "IRAS – Tax",
+       "links": [
+        "https://www.iras.gov.sg/"
+       ]
+      },
+      {
+       "text": "Met Service – Weather",
+       "links": [
+        "https://www.weather.gov.sg/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "2️⃣0️⃣ Location Map",
+     "items": [],
+     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d199329.13180391646!2d103.60597570339487!3d1.3143394092329854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da19a87b5ba3f1%3A0x69e385a457f79c5e!2sSingapore!5e0!3m2!1sen!2sth!4v1717777777777!5m2!1sen!2sth"
+    }
+   ],
+   "updates": [
+    {
+     "what": "QS ranking",
+     "was": "NUS #8, NTU #26 (QS 2024)",
+     "now": "NUS #10, NTU #12 (QS 2027, June 2026)",
+     "source": "NTU: QS World University Rankings news",
+     "url": "https://www.ntu.edu.sg/sss/news-events/news/detail/nus-falls-to-10th-place-while-ntu-retains-12th-spot-in-latest-global-university-rankings"
+    },
+    {
+     "what": "Tax-free income",
+     "was": "≤ SGD 22 000",
+     "now": "first SGD 20 000 at 0% for tax residents",
+     "source": "IRAS: individual income tax rates",
+     "url": "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates"
+    }
+   ]
+  },
+  "Sweden": {
+   "title": "Study in Sweden – Complete Student Guide",
+   "page": "https://interactive-globe-widget.web.app/insights/study-in-sweden/",
+   "sections": [
+    {
+     "title": "1 Governance & Higher-Education Landscape",
+     "items": [
+      {
+       "text": "Sweden is a constitutional monarchy with a parliamentary democracy. 40+ public & private institutions follow the Bologna 3-cycle model and rank highly for sustainability and innovation."
+      }
+     ]
+    },
+    {
+     "title": "2 Flagship Universities",
+     "items": [
+      {
+       "text": "Lund University – engineering, life sciences"
+      },
+      {
+       "text": "KTH Royal Institute of Technology – ICT, sustainable energy"
+      },
+      {
+       "text": "Uppsala University – medicine, natural sciences"
+      },
+      {
+       "text": "Chalmers University – automotive, maritime"
+      },
+      {
+       "text": "Stockholm University – social & environmental studies"
+      }
+     ]
+    },
+    {
+     "title": "3 Typical Cost of Living (SEK / month)",
+     "items": [
+      {
+       "text": "Accommodation: 3 500 – 6 500"
+      },
+      {
+       "text": "Food & groceries: 2 500 – 4 000"
+      },
+      {
+       "text": "Local transport (SL card): 650 – 900"
+      },
+      {
+       "text": "Personal / leisure: 1 500 – 2 500"
+      },
+      {
+       "text": "Benchmark: Study in Sweden – Cost of Living",
+       "links": [
+        "https://studyinsweden.se/plan-your-studies/cost-of-living/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "4 Work Rights & Minimum Wages",
+     "items": [
+      {
+       "text": "Student residence permits granted from 11 June 2026 carry a cap of 15 hrs/week (earlier permits move to the cap on extension); you must remain in good academic standing. Typical student pay: SEK 110 – 140/hour. Guidance: Working during studies",
+       "links": [
+        "https://studyinsweden.se/plan-your-studies/working-in-sweden/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "4a Visas, Residence & Post-Study Stay",
+     "items": [
+      {
+       "text": "Residence Permit for Higher Education (apply online)."
+      },
+      {
+       "text": "Post-study: 12-month job-seeker/Start-up permit."
+      },
+      {
+       "text": "Blue Card possible after securing a qualifying job (≥ SEK 53 625 / month since 15 July 2026)."
+      }
+     ]
+    },
+    {
+     "title": "5 Indicative Flight Costs (return)",
+     "items": [
+      {
+       "text": "Delhi → Stockholm: USD 650 – 900"
+      },
+      {
+       "text": "Bangkok → Stockholm: USD 550 – 800"
+      },
+      {
+       "text": "Toronto → Stockholm: USD 700 – 1 100"
+      }
+     ]
+    },
+    {
+     "title": "6 Accommodation Options",
+     "items": [
+      {
+       "text": "SSSB / Studentboet dorms: SEK 3 500 – 5 500"
+      },
+      {
+       "text": "Private corridor-room / flat-share: SEK 4 500 – 7 000"
+      },
+      {
+       "text": "Sites: Akademisk Kvart, Blocket Bostad"
+      }
+     ]
+    },
+    {
+     "title": "7 Lifestyle & Food",
+     "items": [
+      {
+       "text": "Lunch “Dagens” in student cafés: SEK 70 – 95"
+      },
+      {
+       "text": "Fika culture – coffee & cinnamon bun breaks"
+      },
+      {
+       "text": "Delivery apps: Foodora, Wolt"
+      }
+     ]
+    },
+    {
+     "title": "8 Transport & Mobility",
+     "items": [
+      {
+       "text": "SL (Stockholm), Västtrafik (Gothenburg), Skånetrafiken (Malmö/Lund)"
+      },
+      {
+       "text": "50%+ discounts on term-cards for registered students"
+      },
+      {
+       "text": "Long-distance: SJ trains, Flixbus, SAS/SJ “Plussa” youth fares"
+      }
+     ]
+    },
+    {
+     "title": "9 Healthcare & Insurance",
+     "items": [
+      {
+       "text": "Stays > 12 months → obtain Swedish personal identity number and pay local patient fees. Stays ≤ 12 months → buy private policy (≈ SEK 200 – 400 / month)."
+      }
+     ]
+    },
+    {
+     "title": "10 Taxes",
+     "items": [
+      {
+       "text": "Earnings up to SEK 25 041 (2026) are tax-exempt; above that, 30% PAYE. File a return only if tax was withheld incorrectly."
+      }
+     ]
+    },
+    {
+     "title": "11 Sport & Recreation",
+     "items": [
+      {
+       "text": "Campus gyms from SEK 800 / semester"
+      },
+      {
+       "text": "Ice-skating on frozen lakes, hiking in national parks, “Vasaloppet” ski race"
+      }
+     ]
+    },
+    {
+     "title": "12 Banking for International Students",
+     "items": [
+      {
+       "text": "Swedbank & Handelsbanken – student account + debit card"
+      },
+      {
+       "text": "N26 / Revolut – SEK & EUR multi-currency"
+      }
+     ]
+    },
+    {
+     "title": "13 Entrepreneurship & Start-up Visas",
+     "items": [
+      {
+       "text": "Stockholm ranked #1 Nordic start-up hub (Startup Genome 2023)"
+      },
+      {
+       "text": "12-month graduate permit allows launching a venture → convert to self-employment visa",
+       "links": [
+        "https://www.verksamt.se/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "14 Scholarships & Erasmus+",
+     "items": [
+      {
+       "text": "Swedish Institute Scholarships for Global Professionals (SISGP)"
+      },
+      {
+       "text": "University tuition waivers"
+      },
+      {
+       "text": "Erasmus+ Credit Mobility & Erasmus Mundus"
+      },
+      {
+       "text": "Toggle Erasmus+ Mobility Details"
+      },
+      {
+       "text": "Swedish universities join Erasmus+ as programme-country members, enabling 2-way exchange with partner regions worldwide & European neighbours. Thai/Indian students may come on an active ICM agreement; Swedes can study abroad for 12 months per study-cycle."
+      }
+     ]
+    },
+    {
+     "title": "15 Worship Communities (English-speaking)",
+     "items": [
+      {
+       "text": "Hillsong Stockholm"
+      },
+      {
+       "text": "St Clara Kyrka International Service"
+      },
+      {
+       "text": "Stockholm Vineyard Church"
+      }
+     ]
+    },
+    {
+     "title": "16 Helpful Apps",
+     "items": [
+      {
+       "text": "SL – transport"
+      },
+      {
+       "text": "Swish – instant payments"
+      },
+      {
+       "text": "Klarna – Pay-later shopping"
+      }
+     ]
+    },
+    {
+     "title": "17 Live Weather",
+     "items": [
+      {
+       "text": "SMHI – Swedish Meteorological & Hydrological Institute",
+       "links": [
+        "https://www.smhi.se/en"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "18 Seasonal Weather Snapshot",
+     "items": [],
+     "table": [
+      [
+       "Season",
+       "Months",
+       "Avg °C",
+       "Highlights"
+      ],
+      [
+       "Winter",
+       "Dec-Feb",
+       "-5 – 3",
+       "Northern lights, skiing"
+      ],
+      [
+       "Spring",
+       "Mar-May",
+       "1 – 12",
+       "Cherry blossom festivals"
+      ],
+      [
+       "Summer",
+       "Jun-Aug",
+       "15 – 25",
+       "Midsommar, 18-h daylight"
+      ],
+      [
+       "Autumn",
+       "Sep-Nov",
+       "3 – 12",
+       "Colourful forests, fika season"
+      ]
+     ]
+    },
+    {
+     "title": "19 Key Official Links",
+     "items": [
+      {
+       "text": "Study in Sweden portal",
+       "links": [
+        "https://studyinsweden.se/"
+       ]
+      },
+      {
+       "text": "Swedish Migration Agency",
+       "links": [
+        "https://www.migrationsverket.se/"
+       ]
+      },
+      {
+       "text": "Antagning.se – admissions",
+       "links": [
+        "https://www.antagning.se/en/"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "20 Sweden on the Map",
+     "items": [],
+     "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8399167.679823655!2d11.1166667!3d60.1281619!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4653a0cdb3ac07db%3A0x976f812e1b1c2f0!2sSweden!5e0!3m2!1sen!2sth!4v1717777777777"
+    }
+   ],
+   "updates": [
+    {
+     "what": "Student work hours",
+     "was": "no statutory cap",
+     "now": "15 hrs/week for permits granted from 11 June 2026",
+     "source": "Swedish Migration Agency: higher education",
+     "url": "https://www.migrationsverket.se/en/you-want-to-extend/study/first--or-second-cycle-studies.html"
+    },
+    {
+     "what": "EU Blue Card salary",
+     "was": "≥ SEK 55 500/month",
+     "now": "SEK 53 625/month (since 15 July 2026)",
+     "source": "Swedish Migration Agency: EU Blue Cards",
+     "url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"
+    },
+    {
+     "what": "Tax-free annual income",
+     "was": "SEK 22 208 (2024)",
+     "now": "SEK 25 041 (2026)",
+     "source": "Skatteverket: skiktgränser 2020-2026",
+     "url": "https://www.skatteverket.se/download/18.1522bf3f19aea8075ba4a0/1765193942058/tabell-skiktgranser-2020-2026.pdf"
+    }
+   ]
+  }
+ }
+}

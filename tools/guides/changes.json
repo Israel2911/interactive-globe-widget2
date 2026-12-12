@@ -1,0 +1,26 @@
+{
+ "_about": "Every figure changed from Sunny's original Wix guides, with the official source. Original text is otherwise kept as written; churches are never changed.",
+ "Canada": [
+  {"what": "Off-campus work hours in term", "was": "20 hrs/week", "now": "24 hrs/week", "source": "IRCC program delivery update", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/updates/2025-study-permits-off-campus-work.html"},
+  {"what": "Basic personal amount", "was": "≈ CAD 15 000", "now": "CAD 16 452 (2026)", "source": "Department of Finance Canada", "url": "https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html"},
+  {"what": "Start-up Visa", "was": "open", "now": "paused since 1 January 2026", "source": "IRCC: Start-up Visa, how to apply", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa/apply.html"}],
+ "France": [
+  {"what": "Public tuition, EU/EEA", "was": "€170 / €243", "now": "€178 / €255 (2026-27)", "source": "Cnam: droits d'inscription 2026-2027", "url": "https://www.cnam.fr/international/etudier-au-cnam/venir/droits-inscriptions"},
+  {"what": "Public tuition, non-EU", "was": "€2 770 / €3 770, waivable", "now": "€2 902 / €3 950; exemptions capped at 20% per university from 2026-27", "source": "Service-public.fr", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18927"},
+  {"what": "Minimum wage", "was": "€11.65/hr brut (May 2024)", "now": "€1 867.02/month brut from 1 June 2026 (€12.02/hr from Jan 2026)", "source": "info.gouv.fr: SMIC revalorisé le 1er juin 2026", "url": "https://www.info.gouv.fr/public/index.php/actualite/le-smic-revalorise-le-1er-juin-2026"},
+  {"what": "Île-de-France student transport", "was": "Navigo €42.50/mo", "now": "Imagine R Étudiant €401.30/year (2026-27)", "source": "RATP: forfait imagine R", "url": "https://www.ratp.fr/titres-et-tarifs/forfait-imagine-r"}],
+ "Germany": [
+  {"what": "Work days per year", "was": "120 full / 240 half days", "now": "140 full / 280 half days", "source": "Make it in Germany", "url": "https://www.make-it-in-germany.com/en/"},
+  {"what": "Minimum wage", "was": "€12.41/hr (Jan 2024)", "now": "€13.90/hr (Jan 2026)", "source": "BMAS: minimum wage", "url": "https://www.bmas.de/EN/Labour/Minimum-Wage/the-minimum-wage-questions-and-answers.html"},
+  {"what": "EU Blue Card salary", "was": "≥ €45 300", "now": "≥ €50 700 (2026); €45 934.20 shortage occupations and recent graduates", "source": "Federal Employment Agency: EU Blue Card", "url": "https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/iss-en/issue-03-2026/blue-card"},
+  {"what": "Deutschland-Ticket", "was": "€49/mo", "now": "€63/mo (2026)", "source": "Bundesregierung: Deutschlandticket", "url": "https://www.bundesregierung.de/breg-de/service/newsletter-und-abos/newsletter-verbraucherschutz/deutschlandticket-2134074"},
+  {"what": "Public student health insurance", "was": "~€122/mo", "now": "€141 – 146/mo (2026, incl. long-term care)", "source": "TK: student contributions 2026", "url": "https://www.tk.de/techniker/versicherung/gut-versichert-in-jeder-lebenslage/versichert-als-studierende/haeufige-fragen-fuer-studierende/beitrag-studierende-2131472"},
+  {"what": "Tax-free income", "was": "€10 908", "now": "€12 348 (2026)", "source": "Hanseatic Bank: changes 2026", "url": "https://www.hanseaticbank.de/klarmacher/wissen/steuern-und-finanzen-was-aendert-sich-im-neuen-jahr"}],
+ "Sweden": [
+  {"what": "Student work hours", "was": "no statutory cap", "now": "15 hrs/week for permits granted from 11 June 2026", "source": "Swedish Migration Agency: higher education", "url": "https://www.migrationsverket.se/en/you-want-to-extend/study/first--or-second-cycle-studies.html"},
+  {"what": "EU Blue Card salary", "was": "≥ SEK 55 500/month", "now": "SEK 53 625/month (since 15 July 2026)", "source": "Swedish Migration Agency: EU Blue Cards", "url": "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/eu-blue-cards.html"},
+  {"what": "Tax-free annual income", "was": "SEK 22 208 (2024)", "now": "SEK 25 041 (2026)", "source": "Skatteverket: skiktgränser 2020-2026", "url": "https://www.skatteverket.se/download/18.1522bf3f19aea8075ba4a0/1765193942058/tabell-skiktgranser-2020-2026.pdf"}],
+ "Singapore": [
+  {"what": "QS ranking", "was": "NUS #8, NTU #26 (QS 2024)", "now": "NUS #10, NTU #12 (QS 2027, June 2026)", "source": "NTU: QS World University Rankings news", "url": "https://www.ntu.edu.sg/sss/news-events/news/detail/nus-falls-to-10th-place-while-ntu-retains-12th-spot-in-latest-global-university-rankings"},
+  {"what": "Tax-free income", "was": "≤ SGD 22 000", "now": "first SGD 20 000 at 0% for tax residents", "source": "IRAS: individual income tax rates", "url": "https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates"}]
+}
