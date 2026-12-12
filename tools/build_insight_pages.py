@@ -101,6 +101,10 @@ def page(template, slug_, tab, title, desc, extra_ld, top_html=''):
 def main():
     template = open(os.path.join(ROOT, 'index.html')).read()
     sw_names = {r['country'] for r in json.load(open(os.path.join(ROOT, 'data', 'study_work.json')))}
+    try:
+        sw_names |= {k for k, v in json.load(open(os.path.join(ROOT, 'data', 'country_guides.json')))['guides'].items() if v.get('summary')}
+    except FileNotFoundError:
+        pass
     chips = []
     for name, flag in FLAGS:
         if name in sw_names:
@@ -121,6 +125,13 @@ def main():
         guides = json.load(open(os.path.join(ROOT, 'data', 'country_guides.json')))
     except FileNotFoundError:
         guides = {'guides': {}, 'checked': TODAY}
+    have = {r['country'] for r in sw}
+    for name, gv in guides['guides'].items():
+        if name not in have and gv.get('summary'):
+            sm_ = gv['summary']
+            sw.append({'country': name, 'order': 100, 'role': sm_.get('role', ''), 'opportunity': sm_.get('opportunity', ''),
+                       'during': sm_['during'], 'after': sm_['after'], 'industries': sm_.get('industries', ''), 'demand': sm_.get('demand', ''),
+                       'plan': sm_.get('plan', []), 'route': sm_.get('route', ''), 'sources': sm_.get('sources', [])})
     for r in sorted(sw, key=lambda r: r.get('order', 0)):
         c = r['country']
         s = 'study-in-' + slug(c)
@@ -134,7 +145,7 @@ def main():
                f'    <p class="gei-sec-intro">{e(r["opportunity"])}</p>\n'
                f'    <p><strong>Work while studying:</strong> {e(r["during"])}</p>\n'
                f'    <p><strong>After you graduate:</strong> {e(r["after"])}</p>\n'
-               f'    <p><strong>Industries hiring:</strong> {e(r["industries"])}. <strong>Hiring signal:</strong> {e(r["demand"])}.</p>\n'
+               + (f'    <p><strong>Industries hiring:</strong> {e(r["industries"])}. <strong>Hiring signal:</strong> {e(r["demand"])}.</p>\n' if r.get('industries') else '') +
                f'    <p><strong>What to plan for:</strong></p><ul>{plan}</ul>\n'
                f'    <p><strong>Our suggested route now:</strong> {e(r["route"])}</p>\n'
                f'    <p class="gei-note">Sources:</p><ul class="gei-note">{srcs}</ul>\n'
@@ -157,9 +168,9 @@ def main():
             {"@type": "Question", "name": f"Can international students work while studying in {c}?",
              "acceptedAnswer": {"@type": "Answer", "text": r['during']}},
             {"@type": "Question", "name": f"Can international students work in {c} after graduating?",
-             "acceptedAnswer": {"@type": "Answer", "text": r['after']}},
+             "acceptedAnswer": {"@type": "Answer", "text": r['after']}}] + ([
             {"@type": "Question", "name": f"Which industries are hiring in {c}?",
-             "acceptedAnswer": {"@type": "Answer", "text": f"{r['industries']}. {r['demand']}."}}]}
+             "acceptedAnswer": {"@type": "Answer", "text": f"{r['industries']}. {r['demand']}."}}] if r.get('industries') else [])}
         art = {"@type": "Article", "headline": title, "description": desc, "dateModified": TODAY,
                "author": {"@id": ORG}, "publisher": {"@id": ORG}, "mainEntityOfPage": BASE + s + '/'}
         urls.append(page(template, s, 'country-info', title, desc, [faq, art], top))
