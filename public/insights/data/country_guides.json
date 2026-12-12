@@ -536,6 +536,179 @@
      "text": "A national student permit from one Schengen country lets you travel in the others for short stays; exchanges under EU mobility rules can include study in a second EU country."
     }
    ]
+  },
+  "Malaysia": {
+   "currency": "MYR",
+   "partnerCities": "Cyberjaya, Puchong and Subang Jaya (Greater Kuala Lumpur)",
+   "costs": [
+    {
+     "label": "Living costs",
+     "value": "About USD 5,000 a year",
+     "note": "EMGS's estimate for living comfortably, depending on city and housing; tuition is extra.",
+     "source": "EMGS: reasonable cost of living",
+     "url": "https://hub.emgs.com.my/why-malaysia-reasonable-cost-of-living/"
+    },
+    {
+     "label": "Limkokwing University (LUCT) tuition",
+     "value": "RM60,000 for a 3-year BBA",
+     "note": "2026 international fee before 6% service tax (RM63,600 with tax); programmes range from RM31,500 (foundation) to about RM91,000. One-time fees: RM1,060 registration, RM5,300 international student administration and RM2,850 visa processing.",
+     "source": "REAL Engine: LUCT Malaysia (2026 fee structure)",
+     "url": "https://interactive-globe-widget.web.app/insights/luct/"
+    },
+    {
+     "label": "Minimum wage",
+     "value": "RM1,700 a month",
+     "note": "Students can only work in semester breaks; the minimum wage rises to RM2,000 from June 2027.",
+     "source": "Bernama: Budget 2027 minimum wage",
+     "url": "https://bernama.com/tv/news.php?id=2617639"
+    }
+   ],
+   "housing": [
+    {
+     "label": "Taylor's Lakeside Campus (U Residence)",
+     "value": "RM1,100 – RM1,950 a month",
+     "note": "From a standard twin room (per person) to an en-suite single; RM2,500 booking deposit.",
+     "source": "Taylor's Hostel Management: U Residence",
+     "url": "https://taylorshostel.taylors.edu.my/node/133"
+    }
+   ],
+   "living": [
+    {
+     "title": "Getting around",
+     "text": "LRT, MRT and KTM trains plus Grab ride-hailing cover Greater Kuala Lumpur; Cyberjaya and Putrajaya connect by MRT and bus."
+    },
+    {
+     "title": "Student pass",
+     "text": "Your university applies for the student pass through EMGS; keep it valid and stay enrolled full time."
+    }
+   ]
+  },
+  "Singapore": {
+   "currency": "SGD",
+   "partnerCities": "Singapore (NUS, SIM and Nanyang Institute of Management)",
+   "costs": [
+    {
+     "label": "NUS undergraduate tuition, international students",
+     "value": "S$21,400 – S$22,200 a year with the MOE Tuition Grant",
+     "note": "For new students in AY2026/27 (Computing, Engineering, Humanities: S$21,400; Business: S$22,200; ASEAN students pay less). Without the grant: S$33,400 – S$39,700. The grant comes with a 3-year work bond in Singapore.",
+     "source": "NUS Registrar: undergraduate tuition AY2026/2027",
+     "url": "https://nus.edu.sg/registrar/docs/default-source/administrative-policies-procedures/ugtuitioncurrent.pdf"
+    },
+    {
+     "label": "Work while studying",
+     "value": "Up to 16 hours a week in term",
+     "note": "Full-time in vacations, for full-time students at approved institutions.",
+     "source": "Ministry of Manpower: work pass exemption for students",
+     "url": "https://www.mom.gov.sg/passes-and-permits/work-pass-exemption-for-foreign-students"
+    }
+   ],
+   "housing": [
+    {
+     "label": "NUS halls and residences",
+     "value": "S$165 – S$294 a week",
+     "note": "AY2026/27 rates: a single non-air-conditioned hall room from S$165 a week to an air-conditioned single at Prince George's Park Residences at S$294 (18-week semester).",
+     "source": "NUS Office of Student Affairs: hostel rates",
+     "url": "https://osa.nus.edu.sg/wp-content/uploads/2026/02/NG-Rates-as-at-25-Feb-2026.pdf"
+    }
+   ],
+   "living": [
+    {
+     "title": "Getting around",
+     "text": "MRT and buses reach every campus; students get concession fares."
+    },
+    {
+     "title": "Student's Pass",
+     "text": "Issued by ICA once you accept an offer; a full-time course at an approved institution is needed for work rights."
+    }
+   ]
+  },
+  "Thailand": {
+   "currency": "THB",
+   "partnerCities": "Bangkok (Assumption, Bangkok and Siam Universities)",
+   "costs": [
+    {
+     "label": "Living costs in Bangkok",
+     "value": "About ฿20,000 a month",
+     "note": "Assumption University's estimate: housing ฿4,500 – ฿15,000, meals about ฿8,000 and transport about ฿2,000.",
+     "source": "Assumption University graduate exchange fact sheet",
+     "url": "https://kristiania.no/contentassets/4fd176b25a0748938a744e0eec0439a6/student-exchange-factsheet.pdf"
+    },
+    {
+     "label": "Assumption University international student fee",
+     "value": "฿5,000",
+     "note": "For exchange students in 2026-27, on top of course fees.",
+     "source": "Assumption University exchange fact sheet 2026-27",
+     "url": "https://intl.hkbu.edu.hk/f/partner/613/Factsheet_2026.pdf"
+    },
+    {
+     "label": "Work while studying",
+     "value": "Not allowed on a student (ED) visa",
+     "note": "Internships that are part of the course are allowed. Bangkok's minimum wage is ฿400 a day for those who can work.",
+     "source": "DLA Piper: Thailand minimum wage",
+     "url": "https://www.dlapiper.com/en-es/insights/publications/2025/07/thailand-increases-minimum-wage-across-all-provinces"
+    }
+   ],
+   "housing": [],
+   "living": [
+    {
+     "title": "Getting around",
+     "text": "BTS Skytrain, MRT and buses in Bangkok; ride-hailing is widely used."
+    },
+    {
+     "title": "Budget",
+     "text": "Plan to arrive fully funded: there is no part-time work income on a student visa."
+    }
+   ]
+  },
+  "India": {
+   "summary": {
+    "role": "Partners in Chennai, Pune, Delhi, Bengaluru and Tiruchirappalli",
+    "opportunity": "English-taught degrees at some of Asia's lowest costs, with strong programmes in business, media and technology.",
+    "during": "The student visa doesn't allow paid off-campus work; internships that are part of your programme can be approved by the institution.",
+    "after": "No post-study work route: a job in India needs an employment visa sponsored by an employer, with a minimum salary.",
+    "plan": [
+     "Register with the Foreigners Regional Registration Office (FRRO) after arrival; registration rules were revised in 2026, so check the current deadline with your university.",
+     "Budget without part-time income.",
+     "Foreign nationals pay a separate fee scale, often quoted in US dollars."
+    ],
+    "route": "Degree, or a semester at a partner college",
+    "sources": [
+     [
+      "Consulate General of India: student visa",
+      "https://www.cgisf.gov.in/page/student-visa-study-research-internship/"
+     ],
+     [
+      "Gateway House: internationalising Indian education",
+      "https://www.gatewayhouse.in/wp-content/uploads/2023/11/Gateway-House-Internationalising-Indian-Education-2023.pdf"
+     ]
+    ]
+   },
+   "currency": "INR",
+   "partnerCities": "Chennai, Pune, Delhi, Bengaluru and Tiruchirappalli",
+   "costs": [
+    {
+     "label": "Christ University tuition, foreign nationals",
+     "value": "USD 4,500 – 7,500 a year",
+     "note": "2026 fee scale by programme (for example B.Tech USD 4,500 – 5,000, MBA USD 7,000 – 7,500); SAARC, Asian and African students pay the lower rate.",
+     "source": "GetMyUni: Christ University fees 2026",
+     "url": "https://getmyuni.com/college/christ-university-bangalore-courses-fees/btech-computer-science-and-engineering-pi"
+    }
+   ],
+   "housing": [
+    {
+     "label": "Christ University hostel",
+     "value": "₹49,000 a year (triple sharing)",
+     "note": "Including maintenance and a ₹5,000 refundable deposit; twin rooms cost more.",
+     "source": "GetMyUni: Christ University fees 2026",
+     "url": "https://getmyuni.com/college/christ-university-bangalore-courses-fees/btech-computer-science-and-engineering-pi"
+    }
+   ],
+   "living": [
+    {
+     "title": "Getting around",
+     "text": "Metro systems in Delhi, Bengaluru, Chennai and Pune, plus app-based autos and cabs."
+    }
+   ]
   }
  }
 }
