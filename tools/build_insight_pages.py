@@ -59,9 +59,12 @@ TABS = {
 
 
 # Countries listed under Country info (the nations from the Wix country pages, plus those already covered).
-FLAGS = [('Canada', '🇨🇦'), ('United States', '🇺🇸'), ('United Kingdom', '🇬🇧'), ('Europe', '🇪🇺'), ('France', '🇫🇷'),
-         ('Germany', '🇩🇪'), ('Sweden', '🇸🇪'), ('Malaysia', '🇲🇾'), ('Singapore', '🇸🇬'), ('Thailand', '🇹🇭'),
-         ('India', '🇮🇳'), ('Vietnam', '🇻🇳'), ('Indonesia', '🇮🇩'), ('Philippines', '🇵🇭')]
+FLAGS = [('Canada', 'ca'), ('United States', 'us'), ('United Kingdom', 'gb'), ('Europe', 'eu'), ('France', 'fr'),
+         ('Germany', 'de'), ('Sweden', 'se'), ('Malaysia', 'my'), ('Singapore', 'sg'), ('Thailand', 'th'),
+         ('India', 'in'), ('Vietnam', 'vn'), ('Indonesia', 'id'), ('Philippines', 'ph')]
+# Flag images (Windows doesn't draw flag emojis)
+def flag_img(code):
+    return f'<img src="https://flagcdn.com/w40/{code}.png" width="20" height="15" alt="" loading="lazy" style="border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)">'
 
 
 def page(template, slug_, tab, title, desc, extra_ld, top_html=''):
@@ -101,9 +104,9 @@ def main():
     chips = []
     for name, flag in FLAGS:
         if name in sw_names:
-            chips.append(f'      <a class="gei-flag" href="study-in-{slug(name)}/">{flag} {e(name)}</a>')
+            chips.append(f'      <a class="gei-flag" href="study-in-{slug(name)}/">{flag_img(flag)} {e(name)}</a>')
         else:
-            chips.append(f'      <span class="gei-flag soon" title="Guide being updated">{flag} {e(name)} <small>soon</small></span>')
+            chips.append(f'      <span class="gei-flag soon" title="Guide being updated">{flag_img(flag)} {e(name)} <small>soon</small></span>')
     template = re.sub(r'<!--FLAGS-->.*?<!--/FLAGS-->', lambda m: '<!--FLAGS-->\n' + '\n'.join(chips) + '\n<!--/FLAGS-->', template, count=1, flags=re.S)
     open(os.path.join(ROOT, 'index.html'), 'w').write(template)
     if not PUBLIC:
