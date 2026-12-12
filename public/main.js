@@ -1272,6 +1272,11 @@ function onCanvasMouseUp(event) {
   if (intersects.length === 0) { closeAllExploded(); return; }
   
   const clickedObject = intersects[0].object;
+  if (clickedObject.userData.countryName && !authStatus.isAuthenticated) {
+    showToastAt(mouseDownPos.x, mouseDownPos.y, '🔒 Sign in to unlock the cubes');
+    setTimeout(goToLogin, 900);
+    return;
+  }
   if (clickedObject.userData.countryName) {
     const countryName = clickedObject.userData.countryName;
     const correspondingNeuralCube = neuralCubeMap[countryName];
