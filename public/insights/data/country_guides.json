@@ -273,6 +273,269 @@
      "text": "Earnings up to the £12,570 personal allowance are tax-free; National Insurance applies above a weekly threshold."
     }
    ]
+  },
+  "Germany": {
+   "summary": {
+    "role": "Partners in Passau and North Rhine-Westphalia",
+    "opportunity": "Public universities charge little or no tuition, and graduates get 18 months to find a job.",
+    "during": "Up to 140 full days or 280 half days a year, or up to 20 hours a week as a working student; full-time in semester breaks.",
+    "after": "A residence permit of up to 18 months to look for work, with any job allowed during that time; a qualified job offer can lead to a skilled-worker permit.",
+    "plan": [
+     "Most programs need German, though many master's programs teach in English.",
+     "Show €11,904 for the first year (blocked account or other accepted proof).",
+     "Check each university's tuition; many public universities charge low or no fees."
+    ],
+    "route": "Degree (many master's taught in English) or semester exchange",
+    "sources": [
+     [
+      "Make it in Germany: Study and work",
+      "https://www.make-it-in-germany.com/en/study-vocational-training/studying-in-germany/work"
+     ],
+     [
+      "Make it in Germany: Students from abroad",
+      "https://www.make-it-in-germany.com/en/looking-for-foreign-professionals/entering/admission-labour-market/students"
+     ],
+     [
+      "Federal Foreign Office: blocked account",
+      "https://www.auswaertiges-amt.de/en/sperrkonto/388600"
+     ]
+    ]
+   },
+   "currency": "EUR",
+   "partnerCities": "Passau (Bavaria) and KatHO NRW campuses",
+   "costs": [
+    {
+     "label": "Funds you must show",
+     "value": "€11,904 for the first year",
+     "note": "Usually through a blocked account, released at €992 a month.",
+     "source": "German Federal Foreign Office: blocked account",
+     "url": "https://www.auswaertiges-amt.de/en/sperrkonto/388600"
+    },
+    {
+     "label": "Tuition at the University of Passau",
+     "value": "No tuition fees",
+     "note": "Only a semester contribution of about €128, which includes the Passau bus pass.",
+     "source": "University of Passau fact sheet 2026/27",
+     "url": "https://www.uni-passau.de/fileadmin/dokumente/internationales/auslandsamt/incomings/Fact_Sheet_Passau_2627.pdf"
+    },
+    {
+     "label": "Minimum wage",
+     "value": "€13.90 an hour",
+     "note": "Since 1 January 2026, rising to €14.60 in 2027.",
+     "source": "Federal Ministry of Labour (BMAS)",
+     "url": "https://www.bmas.de/EN/Labour/Minimum-Wage/the-minimum-wage-questions-and-answers.html"
+    }
+   ],
+   "housing": [
+    {
+     "label": "Student halls in Passau",
+     "value": "€260 – €550 a month",
+     "note": "Depending on the room; rent is paid in monthly instalments per semester.",
+     "source": "University of Passau: student residences",
+     "url": "https://www.uni-passau.de/en/housing/student-residences-in-passau"
+    },
+    {
+     "label": "Private rooms in Passau",
+     "value": "About €350 – €550 a month",
+     "note": "Average one-bedroom rent, depending on location, size and utilities (summer semester 2026).",
+     "source": "University of Passau: housing solutions 2026",
+     "url": "https://www.uni-passau.de/fileadmin/dokumente/internationales/auslandsamt/incomings/Housing_Solutions_SoSe_2026.pdf"
+    }
+   ],
+   "living": [
+    {
+     "title": "Getting around",
+     "text": "The semester contribution usually includes a local transport pass; Deutsche Bahn links cities nationwide."
+    },
+    {
+     "title": "Health insurance",
+     "text": "Health insurance is compulsory for enrolment; students under 30 usually join public insurance at a student rate."
+    },
+    {
+     "title": "Language",
+     "text": "Many master's programmes teach in English, but everyday life and part-time jobs go much easier with some German."
+    }
+   ]
+  },
+  "France": {
+   "summary": {
+    "role": "Partners in Lille, Angers, La Roche-sur-Yon and INSEEC campuses",
+    "opportunity": "Low public-university fees, generous work hours and a year to job-hunt after a master's.",
+    "during": "Up to 964 hours a year (about 60% of full time) on a student visa, with no separate work permit.",
+    "after": "A 12-month permit to look for work or start a business after a master's-level degree, working under the same 964-hour rule meanwhile; a qualifying job can lead to a Talent Passport or EU Blue Card.",
+    "plan": [
+     "Show at least €891.80 a month in resources (from 1 December 2026; it was €615 until August 2026).",
+     "Public universities may charge non-EU students differentiated fees; check your programme.",
+     "Apply through Campus France's Études en France procedure."
+    ],
+    "route": "Degree, master's or semester exchange",
+    "sources": [
+     [
+      "EU Immigration Portal: student in France",
+      "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-france_en"
+     ],
+     [
+      "Service-Public: tuition fees 2026-2027",
+      "https://www.service-public.gouv.fr/particuliers/actualites/A17481"
+     ]
+    ]
+   },
+   "currency": "EUR",
+   "partnerCities": "Lille, Angers, La Roche-sur-Yon and Paris",
+   "costs": [
+    {
+     "label": "Resources you must show",
+     "value": "€891.80 a month",
+     "note": "For residence permit applications from 1 December 2026: 47% of the gross minimum wage under a June 2026 decree (it was €615 until 31 July 2026, then €877.50).",
+     "source": "Observ'Algérie: threshold updated 1 December 2026",
+     "url": "https://observalgerie.com/2026/12/08/immigration/titre-de-sejour-etudiant-en-france-la-somme-exigee-actualisee-au-1er-decembre-2026/"
+    },
+    {
+     "label": "Public university fees, non-EU students",
+     "value": "€2,902 (bachelor's) / €3,950 (master's) a year",
+     "note": "2026-27 differentiated fees; from 2026-27 universities may exempt at most 30% of these students.",
+     "source": "Cnam: tuition fees 2026-2027",
+     "url": "https://www.cnam.fr/international/etudier-au-cnam/venir/droits-inscriptions"
+    },
+    {
+     "label": "Work while studying",
+     "value": "Up to 964 hours a year",
+     "note": "About 60% of full-time work, with no separate work permit.",
+     "source": "EU Immigration Portal: student in France",
+     "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-france_en"
+    }
+   ],
+   "housing": [
+    {
+     "label": "CROUS student residences",
+     "value": "€200 – €500 a month",
+     "note": "Furnished public student rooms; they qualify for housing benefit (ALS).",
+     "source": "Justice.fr: CROUS student housing",
+     "url": "https://www.justice.fr/fiche/demander-logement-etudiant-crous"
+    },
+    {
+     "label": "Monthly budget at Université Catholique de Lille",
+     "value": "About €500 – €750 a month",
+     "note": "University residence about €500, private residence about €700, apartment about €750; budget more for the first month.",
+     "source": "UCLille housing guide 2026",
+     "url": "https://www.univ-catholille.fr/wp-content/uploads/RI-guide-du-logement-EN-2026.pdf"
+    }
+   ],
+   "living": [
+    {
+     "title": "Getting around",
+     "text": "Regional trains (TER) and the SNCF network link cities; youth discount cards cut fares; Paris has the Imagine R student pass."
+    },
+    {
+     "title": "Health insurance",
+     "text": "International students register with French social security after arrival; many add a complementary insurance (mutuelle)."
+    }
+   ]
+  },
+  "Sweden": {
+   "summary": {
+    "role": "Semester exchange and degree options",
+    "opportunity": "English-taught degrees and strong innovation sectors, but higher costs and new limits on student work.",
+    "during": "Bachelor's and master's students may work up to 15 hours a week if their permit was granted on or after 11 June 2026 (earlier permits move to the cap on extension).",
+    "after": "A residence permit of up to one year to look for work or start a business after a bachelor's or master's degree.",
+    "plan": [
+     "Show SEK 10,656 a month for living costs (applications in 2026).",
+     "Pay the first tuition instalment before your permit is decided.",
+     "Permits from 11 June 2026 also require steady study progress to extend."
+    ],
+    "route": "Master's or semester exchange",
+    "sources": [
+     [
+      "Swedish Migration Agency: higher education",
+      "https://www.migrationsverket.se/en/you-want-to-extend/study/first--or-second-cycle-studies.html"
+     ],
+     [
+      "Swedish Migration Agency: look for work after studies",
+      "https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html"
+     ]
+    ]
+   },
+   "currency": "SEK",
+   "partnerCities": "Sweden",
+   "costs": [
+    {
+     "label": "Living funds you must show",
+     "value": "SEK 10,656 a month",
+     "note": "For residence permit applications made in 2026.",
+     "source": "Swedish Migration Agency: maintenance requirement",
+     "url": "https://www.migrationsverket.se/en/lankade-moduler-engelska/studera/forsorjningskrav-studera-huvudsokande.html"
+    },
+    {
+     "label": "Tuition, non-EU students",
+     "value": "SEK 80,000 – 295,000 a year",
+     "note": "Average about SEK 129,000; EU/EEA students pay no tuition. Application fee SEK 900.",
+     "source": "European Commission: Study in Sweden",
+     "url": "https://education.ec.europa.eu/study-in-europe/country-profiles/sweden"
+    }
+   ],
+   "housing": [],
+   "living": [
+    {
+     "title": "Getting around",
+     "text": "Excellent public transport in cities; student discounts on regional travel cards are common."
+    }
+   ]
+  },
+  "Europe": {
+   "summary": {
+    "role": "Partners in France and Germany",
+    "opportunity": "Lower tuition than the UK or US at many public universities, post-study job-search permits, and easy semester exchanges across the Schengen area.",
+    "during": "Set by each country: France allows 964 hours a year, Germany 140 full days, Sweden 15 hours a week for new permits.",
+    "after": "Job-search permits after graduating: 12 months in France and Sweden, up to 18 months in Germany.",
+    "plan": [
+     "Pick the country first: visa rules, funds and work rights are national.",
+     "Proof of funds ranges from about €890 a month (France) to €992 a month (Germany).",
+     "Many master's degrees are taught in English; bachelor's degrees less often."
+    ],
+    "route": "Master's degree or semester exchange",
+    "sources": [
+     [
+      "EU Immigration Portal",
+      "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en"
+     ],
+     [
+      "European Commission: Study in Europe",
+      "https://education.ec.europa.eu/study-in-europe"
+     ]
+    ]
+   },
+   "currency": "EUR",
+   "partnerCities": "France and Germany",
+   "costs": [
+    {
+     "label": "Germany",
+     "value": "€11,904 funds for the first year; little or no tuition",
+     "note": "See the Germany guide for details.",
+     "source": "German Federal Foreign Office",
+     "url": "https://www.auswaertiges-amt.de/en/sperrkonto/388600"
+    },
+    {
+     "label": "France",
+     "value": "€891.80 a month in resources; €2,902 / €3,950 public fees",
+     "note": "See the France guide for details.",
+     "source": "Cnam: tuition fees 2026-2027",
+     "url": "https://www.cnam.fr/international/etudier-au-cnam/venir/droits-inscriptions"
+    },
+    {
+     "label": "Sweden",
+     "value": "SEK 10,656 a month; SEK 80,000 – 295,000 tuition",
+     "note": "See the Sweden guide for details.",
+     "source": "European Commission: Study in Sweden",
+     "url": "https://education.ec.europa.eu/study-in-europe/country-profiles/sweden"
+    }
+   ],
+   "housing": [],
+   "living": [
+    {
+     "title": "Moving between countries",
+     "text": "A national student permit from one Schengen country lets you travel in the others for short stays; exchanges under EU mobility rules can include study in a second EU country."
+    }
+   ]
   }
  }
 }
