@@ -80,7 +80,7 @@ def page(template, slug_, tab, title, desc, extra_ld, top_html=''):
     h = h.replace('<!--/JSONLD-->', tag + '\n<!--/JSONLD-->', 1)
     h = h.replace('<h1 class="gei-title">REAL Engine: Global Education Insights</h1>', f'<h1 class="gei-title">{e(title)}</h1>', 1)
     if top_html:
-        h = h.replace('  <nav class="gei-tabs"', top_html + '\n  <nav class="gei-tabs"', 1)
+        h = h.replace('  </nav>', '  </nav>\n' + top_html, 1)  # country content sits under the tab bar
     os.makedirs(os.path.join(ROOT, slug_), exist_ok=True)
     open(os.path.join(ROOT, slug_, 'index.html'), 'w').write(h)
     return url
