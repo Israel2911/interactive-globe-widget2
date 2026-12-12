@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-11",
  "rules": "Every record needs an https source (partner fee sheets cite the partner document). Records or files older than 120 days are flagged for re-checking.",
  "files": [
   {
@@ -30,7 +30,13 @@
    "file": "cases.json",
    "records": 4,
    "withLinks": 4,
-   "updated": "2026-12-07"
+   "updated": "2026-12-09"
+  },
+  {
+   "file": "country_guides.json",
+   "records": 1,
+   "withLinks": 1,
+   "updated": "2026-12-11"
   },
   {
    "file": "destinations.json",
