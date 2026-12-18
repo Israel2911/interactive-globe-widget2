@@ -2057,7 +2057,7 @@ function highlightAdvisorPicks(names) {
     if (document.documentElement.classList.contains('mx') && country) {
       // Matrix preview: turn the globe to face the country (no fly-in), blink its outline with its cubes,
       // and let the student tap the country to lift its cubes out.
-      if (window.__mxBlinkCountry) window.__mxBlinkCountry(country);
+      if (window.__mxBlinkCountry) window.__mxBlinkCountry(country, wanted);
       const blk = countryBlocks[country]; const sp = new THREE.Vector3(); if (blk) blk.getWorldPosition(sp);
       const t = controls.target.clone(), r0 = camera.position.clone().sub(t), dist = r0.length();
       const d0 = r0.clone().normalize(), d1 = (sp.lengthSq() ? sp.clone().sub(t) : r0.clone()).normalize();

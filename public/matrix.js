@@ -30,45 +30,42 @@
   }
   function layout(ms) {
     var n = tiles.length; if (!n) return;
-    var f = frame();
-    var wide = innerWidth >= 900;
-    var usableW = f.w * (wide ? 0.46 : 0.86), usableH = f.h * 0.42;
-    // keep clear of Unlock Scroll at the top; when a cube is open on a wide screen, sit left of the university card
-    var offY = -f.h * 0.07, offX = (expanded >= 0 && wide) ? -f.w * 0.14 : 0;
-    if (expanded < 0) {
-      var cols = Math.max(1, Math.min(n, Math.ceil(Math.sqrt(n * (usableW / usableH)))));
-      var rows = Math.ceil(n / cols);
-      var cell = Math.min(usableW / cols, usableH / rows);
-      tiles.forEach(function (t, i) {
-        var r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, n - r * cols);
-        var x = (c - (inRow - 1) / 2) * cell, y = ((rows - 1) / 2 - r) * cell;
-        tween(t.mesh.position, { x: x + offX, y: y + offY, z: 0 }, ms);
-        var s = (cell * 0.74) / vortexCubeSize; tween(t.mesh.scale, { x: s, y: s, z: s }, ms);
-      });
-    } else {
-      // the opened cube comes forward in the middle; the others make room in a row above and down the sides
-      var big = Math.min(usableW, usableH) * 0.5;
-      var others = tiles.filter(function (t, i) { return i !== expanded; });
-      var small = Math.min(big * 0.42, usableW / Math.max(4, Math.ceil(others.length / 2) + 1));
-      var t0 = tiles[expanded];
-      tween(t0.mesh.position, { x: offX, y: offY - small * 0.35, z: big * 0.35 }, ms);
+    var f = frame(), wide = innerWidth >= 900;
+    var side = Math.min(f.h * 0.42, f.w * (wide ? 0.34 : 0.7));       // the cube's size on screen
+    var gap = side / 3, tile = gap * 0.82;
+    var offY = -f.h * 0.07, open = expanded >= 0;
+    // the cube sits in the middle; when a cube is opened it moves aside to make room
+    var cx = open ? (wide ? f.w * 0.06 : 0) : 0, cy = open ? (wide ? offY : offY + f.h * 0.2) : offY;
+    var turn = new THREE.Euler(-0.32, open ? -0.75 : -0.55, 0, 'YXZ');  // tilted and turned so the depth shows
+    var q = new THREE.Quaternion().setFromEuler(turn);
+    var k = 0;
+    tiles.forEach(function (t, i) {
+      if (i === expanded) return;
+      // slot order: front face (z = +1) first, then middle, then back
+      var slot = k++, layer = Math.floor(slot / 9), r = Math.floor((slot % 9) / 3), c = slot % 3;
+      var p = new THREE.Vector3((c - 1) * gap, (1 - r) * gap, (1 - layer) * gap).applyQuaternion(q);
+      tween(t.mesh.position, { x: p.x + cx, y: p.y + cy, z: p.z }, ms);
+      tween(t.mesh.quaternion, { x: q.x, y: q.y, z: q.z, w: q.w }, ms);
+      var sc = (t.prog ? tile : tile * 0.9) / vortexCubeSize; tween(t.mesh.scale, { x: sc, y: sc, z: sc }, ms);
+    });
+    if (open) {
+      // the opened cube comes out to the front, large and facing the student
+      var t0 = tiles[expanded], big = side * 0.62;
+      var ex = wide ? cx - side * 1.05 : 0, ey = wide ? offY : offY - f.h * 0.12;
+      tween(t0.mesh.position, { x: ex, y: ey, z: side * 0.9 }, ms);
+      tween(t0.mesh.quaternion, { x: 0, y: 0, z: 0, w: 1 }, ms);
       var sb = big / vortexCubeSize; tween(t0.mesh.scale, { x: sb, y: sb, z: sb }, ms);
-      var topCount = Math.min(others.length, Math.max(3, Math.floor((big + 2 * small) / small)));
-      others.forEach(function (t, k) {
-        var x, y;
-        if (k < topCount) { x = (k - (topCount - 1) / 2) * small * 1.15; y = big / 2 + small * 0.9; }
-        else { var j = k - topCount, side = j % 2 ? 1 : -1, lvl = Math.floor(j / 2);
-               x = side * (big / 2 + small * 1.0); y = big / 2 - small * 0.4 - lvl * small * 1.15; }
-        tween(t.mesh.position, { x: x + offX, y: y + offY, z: -small * 0.2 }, ms);
-        var s = (small * 0.8) / vortexCubeSize; tween(t.mesh.scale, { x: s, y: s, z: s }, ms);
-      });
     }
   }
 
   // ---- open / close -------------------------------------------------------------------------------------
   function openMatrix(country) {
-    var src = (GROUPS()[country] || []).filter(function (c) { return c && c.userData && c.userData.university && c.userData.university !== 'Unassigned'; });
-    if (!src.length) return false;
+    var all27 = (GROUPS()[country] || []).filter(Boolean);
+    var isProg = function (c) { return c.userData && c.userData.university && c.userData.university !== 'Unassigned'; };
+    if (!all27.some(isProg)) return false;
+    var lit = window.__mxMatched || [];
+    var rank = function (c) { return !isProg(c) ? 2 : (lit.indexOf(String(c.userData.university).trim().toLowerCase()) > -1 ? 0 : 1); };
+    var src = all27.map(function (c, i) { return { c: c, i: i }; }).sort(function (a, b) { return rank(a.c) - rank(b.c) || a.i - b.i; }).map(function (x) { return x.c; });
     if (M) closeMatrix(true);
     try { closeAllExploded(); } catch (e) {}
     try { var cp = document.getElementById('country-panel'); if (cp) cp.hidden = true; } catch (e) {}
@@ -90,7 +87,7 @@
       var ws = new THREE.Vector3(); c.getWorldScale(ws); m.scale.copy(ws);
       m.quaternion.identity();
       M.add(m);
-      return { mesh: m, data: c.userData, src: c };
+      return { mesh: m, data: c.userData, src: c, prog: isProg(c) };
     });
     expanded = -1;
     document.getElementById('mx-bar').hidden = false;
@@ -162,7 +159,7 @@
       ev.stopImmediatePropagation();
       if (moved) return;
       var h = hit(ev, tiles.map(function (t) { return t.mesh; }));
-      if (h.length) { var idx = tiles.findIndex(function (t) { return t.mesh === h[0].object || t.mesh === h[0].object.parent; }); if (idx > -1) clickTile(idx); }
+      if (h.length) { var idx = tiles.findIndex(function (t) { return t.mesh === h[0].object || t.mesh === h[0].object.parent; }); if (idx > -1 && tiles[idx].prog) clickTile(idx); }
       else closeMatrix(false);
       return;
     }
@@ -181,7 +178,8 @@
 
   // ---- study match: blink the country outline with its cubes --------------------------------------------
   var blinkTimer = null;
-  window.__mxBlinkCountry = function (country) {
+  window.__mxBlinkCountry = function (country, names) {
+    window.__mxMatched = (names || []).map(function (x) { return String(x).trim().toLowerCase(); });
     clearInterval(blinkTimer);
     var shapes = (typeof shapeRegistry !== 'undefined' ? shapeRegistry : []).filter(function (s) { return s.info && s.info.key === country; });
     if (!shapes.length) return;
