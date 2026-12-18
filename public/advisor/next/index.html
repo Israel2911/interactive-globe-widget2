@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find my study match (preview) | Global Educare Alliance</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#0b0f1a; --panel:#121829; --line:#24304d; --text:#e8ecf5; --muted:#93a0bd; --accent:#7c5cff; --gold:#ffc400; --green:#3ecf8e; --amber:#ffb46b; --blue:#6fa8ff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; min-height:100%; background:var(--bg); color:var(--text); font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:16px; }
+  header h1 { margin:0; font-size:18px; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  .trail { display:flex; flex-wrap:wrap; gap:4px; margin:14px 0 8px; }
+  .trail span { font-size:11.5px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .trail span.on { border-color:var(--accent); color:var(--text); }
+  .trail span.done { border-color:var(--green); color:var(--green); }
+  .q { font-size:17px; font-weight:650; margin:10px 0 4px; }
+  .sub { color:var(--muted); margin:0 0 12px; font-size:13.5px; }
+  .opts { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px; }
+  .opt { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:11px 12px; font:inherit; cursor:pointer; text-align:left; }
+  .opt small { display:block; color:var(--muted); font-size:12.5px; margin-top:2px; }
+  .opt:hover,.opt:focus-visible { border-color:var(--accent); outline:none; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:13px 14px; margin:10px 0; }
+  .card h2 { margin:0 0 6px; font-size:16px; }
+  .tag { font-size:11px; border:1px solid var(--gold); color:var(--gold); border-radius:999px; padding:0 7px; margin-left:6px; vertical-align:middle; }
+  .big { font-size:22px; font-weight:700; }
+  .muted { color:var(--muted); font-size:13px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .btn { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:9px 14px; font:600 14px system-ui,sans-serif; cursor:pointer; text-decoration:none; }
+  .btn.ghost { background:transparent; border:1px solid var(--line); color:var(--text); }
+  select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 8px; font:inherit; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td,th { padding:6px 4px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--muted); font-weight:500; font-size:12.5px; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .verdict { border-radius:10px; padding:10px 12px; margin-top:10px; }
+  .v-green { border:1px solid var(--green); } .v-amber { border:1px solid var(--amber); } .v-blue { border:1px solid var(--blue); }
+  a { color:#9fb4ff; }
+  .preview { background:#2a2140; border:1px solid var(--accent); border-radius:10px; padding:6px 10px; font-size:12.5px; margin-bottom:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="preview">Preview for Sunny: not linked from the globe yet. The current study match stays live until this is approved.</div>
+  <header>
+    <h1>Find my study match</h1>
+    <p>A few friendly steps from your career goal to a semester-by-semester plan. General information with sources; the university decides admission. Nothing you pick is stored.</p>
+  </header>
+  <div class="trail" id="trail"></div>
+  <main id="main" aria-live="polite"></main>
+</div>
+<script>
+(function () {
+  const BOOK = 'https://rajaratnams.wixsite.com/global-educare-allia/contact';
+  const GUIDES = '/insights/';
+  // Rates checked 17 Dec 2026 (Twelve Data, mid-market). For planning only.
+  const FX = { date: '17 Dec 2026', perMYR: { INR: 22.07, LKR: 79.72, PHP: 15.34, VND: 6245, THB: 8.14, NPR: 35.33, PKR: 66.01, USD: 0.2391, MYR: 1 } };
+  const HOME = [['India','INR'],['Sri Lanka','LKR'],['Philippines','PHP'],['Vietnam','VND'],['Thailand','THB'],['Nepal','NPR'],['Pakistan','PKR'],['Myanmar','USD'],['Cambodia','USD'],['Bangladesh','USD'],['Other','USD']];
+  // Malaysia Graduate Pass list as checked 17 Dec 2026 (Immigration Department of Malaysia).
+  const GRAD_PASS = ['India','Philippines','Thailand','Vietnam','Cambodia','Myanmar'];
+
+  const GOALS = [
+    ['software', 'Build software, apps or data tools', 'Developer, data analyst, IT consultant', ['tech']],
+    ['games', 'Design games, animation or user experiences', 'Animator, game designer, UX/UI designer', ['creative-tech']],
+    ['business', 'Run a business or manage teams and projects', 'Business analyst, manager, consultant, e-commerce', ['business']],
+    ['fashion', 'Work in fashion or build a brand', 'Fashion designer, stylist, brand manager', ['fashion']],
+    ['spaces', 'Design spaces and interiors', 'Interior architect, space planner', ['interiors']],
+    ['unsure', "I'm not sure yet", "That's fine; we'll show a broad start", ['foundation']],
+  ];
+  const FIELDS = {
+    tech: { name: 'IT & software', match: p => /Information Technology|Software Engineering|Information System|E-Commerce/.test(p.program) },
+    'creative-tech': { name: 'Creative technology & multimedia', match: p => /Multimedia/.test(p.program) },
+    business: { name: 'Business & management', match: p => /Business|MBA|E-Commerce/.test(p.program) },
+    fashion: { name: 'Fashion & brand', match: p => /Fashion/.test(p.program) },
+    interiors: { name: 'Interior architecture', match: p => /Interior/.test(p.program) },
+    foundation: { name: 'Start with a foundation year', match: p => p.level === 'Foundation' },
+  };
+  const COUNTRIES = {
+    Malaysia: { partner: 'Limkokwing University of Creative Technology (LUCT), Cyberjaya', live: true },
+    Thailand: { partner: 'Assumption University, Bangkok', live: false },
+    Canada: { partner: 'Trinity Western University, Langley BC', live: false },
+  };
+  const STEPS = ['Career goal','Field','Country','University','Level','Programs','Semester plan','Semester abroad'];
+
+  const S = { step: 0 };
+  let PROGRAMS = [], WORK = {}, BANK = {};
+  const main = document.getElementById('main');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const fmt = (myr, cur) => { const v = myr * FX.perMYR[cur]; return cur + ' ' + Math.round(v).toLocaleString('en-US'); };
+
+  function trail() {
+    document.getElementById('trail').innerHTML = STEPS.map((t, i) => `<span class="${i < S.step ? 'done' : i === S.step ? 'on' : ''}">${i + 1}. ${t}</span>`).join('');
+  }
+  function nav(back = true, next) {
+    return `<div class="row">${back && S.step ? '<button class="btn ghost" id="back">← Back</button>' : ''}${next ? `<button class="btn" id="next">${next}</button>` : ''}<a class="btn ghost" href="${BOOK}" target="_top">Talk to a counsellor</a></div>`;
+  }
+  function wire(onNext) {
+    const b = document.getElementById('back'); if (b) b.onclick = () => { S.step--; render(); };
+    const n = document.getElementById('next'); if (n && onNext) n.onclick = onNext;
+  }
+  function choose(sel, key, then) {
+    main.querySelectorAll(sel).forEach(el => el.onclick = () => { S[key] = el.dataset.v; then ? then() : (S.step++, render()); });
+  }
+
+  const views = [
+    // 1 Career goal
+    () => {
+      main.innerHTML = `<p class="q">What would you love to do for work one day?</p><p class="sub">Pick the closest one. You can change it later.</p>
+        <div class="opts">${GOALS.map(g => `<button class="opt" data-v="${g[0]}">${esc(g[1])}<small>${esc(g[2])}</small></button>`).join('')}</div>${nav(false)}`;
+      choose('.opt', 'goal');
+    },
+    // 2 Field
+    () => {
+      const g = GOALS.find(x => x[0] === S.goal);
+      const keys = [...g[3], ...Object.keys(FIELDS).filter(k => !g[3].includes(k))];
+      main.innerHTML = `<p class="q">Here's the field that fits that goal</p><p class="sub">The first one matches your goal. Pick another if it suits you better.</p>
+        <div class="opts">${keys.map((k, i) => `<button class="opt" data-v="${k}">${esc(FIELDS[k].name)}${i === 0 ? '<small>Best fit for your goal</small>' : ''}</button>`).join('')}</div>${nav()}`;
+      choose('.opt', 'field'); wire();
+    },
+    // 3 Country: cost, settlement, fit in
+    () => {
+      main.innerHTML = `<p class="q">Where would you like to study?</p>
+        <p class="sub">Where are you from? <select id="home">${HOME.map(([c]) => `<option${S.home === c ? ' selected' : ''}>${c}</option>`).join('')}</select> (so we can show costs in your money)</p>
+        <p class="sub">After you graduate, you'd like to: <select id="settle"><option value="home">Come home and work</option><option value="stay">Work in that country for a while</option><option value="next">Move on to another country later</option></select></p>
+        <div id="ctry"></div>${nav()}`;
+      const home = document.getElementById('home'), settle = document.getElementById('settle');
+      if (S.settle) settle.value = S.settle;
+      const draw = () => {
+        S.home = home.value; S.settle = settle.value;
+        const cur = HOME.find(h => h[0] === S.home)[1];
+        const livingMYR = 5000 / FX.perMYR.USD;
+        const gp = GRAD_PASS.includes(S.home);
+        const work = WORK.Malaysia || {};
+        document.getElementById('ctry').innerHTML = Object.entries(COUNTRIES).map(([c, d]) => {
+          let body;
+          if (c === 'Malaysia') {
+            const after = S.settle === 'stay'
+              ? (gp ? `Malaysia's Graduate Pass gives 12 months to stay and work part-time after a bachelor's or higher, and ${esc(S.home)} is on the current list.` : `${esc(S.home)} isn't on the current Graduate Pass list. Our counsellors can talk you through other options.`) + ' Check the <a href="https://www.imi.gov.my/index.php/en/contact-us/frequently-ask-question/faq-graduate-social-visit-pass/" target="_blank" rel="noopener">Immigration Department</a> for the current rules.'
+              : S.settle === 'next' ? 'Many students study in Malaysia first, then move on to Canada, the UK or elsewhere later. A degree plus international experience helps.'
+              : 'An international degree and experience in a multicultural place like Malaysia is valued by employers back home.';
+            body = `<p class="muted">Living costs: Malaysia's education agency EMGS says about USD 5,000 a year, depending on city and housing.</p>
+              <p><span class="big">≈ ${fmt(livingMYR, cur)}</span> <span class="muted">a year to live, plus tuition (next steps)</span></p>
+              <p><strong>After you graduate:</strong> ${after}</p>
+              <p><strong>Will I fit in?</strong> ${esc((BANK.A6 || {}).answer || '')} <a href="${GUIDES}" target="_blank" rel="noopener">See the Malaysia guide</a></p>
+              ${work.during ? `<p class="muted"><strong>Work while studying:</strong> ${esc(work.during)}</p>` : ''}
+              <button class="btn" data-c="Malaysia">Choose Malaysia</button>`;
+          } else {
+            body = `<p class="muted">Full cost and program details for ${c} are coming to this preview. Our counsellors can give them to you now.</p><button class="btn ghost" data-c="${c}">Choose ${c}</button>`;
+          }
+          return `<section class="card"><h2>${c}</h2>${body}</section>`;
+        }).join('');
+        document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { S.country = b.dataset.c; S.step++; render(); });
+      };
+      home.onchange = draw; settle.onchange = draw; draw(); wire();
+    },
+    // 4 Partner university
+    () => {
+      const d = COUNTRIES[S.country];
+      main.innerHTML = `<p class="q">Our partner university in ${esc(S.country)}</p>
+        <section class="card"><h2>${esc(d.partner)}<span class="tag">GEA partner</span></h2>
+        <p class="muted">We recruit for this university, and we'll tell you honestly if it isn't the right fit for what you want.</p>
+        ${d.live ? '<button class="btn" id="pick">Continue with this university</button>' : '<p>Program details for this university are coming to this preview. Ask a counsellor and we\'ll send them to you.</p>'}</section>${nav()}`;
+      const p = document.getElementById('pick'); if (p) p.onclick = () => { S.step++; render(); };
+      wire();
+    },
+    // 5 Level
+    () => {
+      const levels = [['Foundation','Foundation year','After Class 12, A/Ls or O-Levels, or if you need a step up first'],['Bachelor',"Bachelor's degree",'After a foundation, A-Levels/STPM or a diploma'],['Master',"Master's degree",'After a bachelor\'s degree'],['PhD','PhD','After a master\'s degree']];
+      main.innerHTML = `<p class="q">Which level are you ready for?</p><div class="opts">${levels.map(l => `<button class="opt" data-v="${l[0]}">${l[1]}<small>${l[2]}</small></button>`).join('')}</div>${nav()}`;
+      choose('.opt', 'level'); wire();
+    },
+    // 6 Programs + grade check
+    () => {
+      const cur = HOME.find(h => h[0] === S.home)[1];
+      let list = PROGRAMS.filter(p => p.level === S.level && FIELDS[S.field].match(p));
+      let note = '';
+      if (!list.length) { list = PROGRAMS.filter(p => p.level === S.level); note = `<p class="sub">No ${esc(FIELDS[S.field].name)} program at this level yet, so here's everything at ${esc(S.level)} level.</p>`; }
+      main.innerHTML = `<p class="q">Programs that fit, and where your marks stand</p>${note}
+        ${list.map((p, i) => `<section class="card"><h2>${esc(p.program)}</h2>
+          <p class="muted">${esc(p.duration)} · intakes ${esc(p.intakes || 'ask us')} · IELTS listed ${esc(p.ielts)} · leads to: ${esc(p.careers)}</p>
+          <p>Tuition, full program: <strong>RM ${Number(p.tuition_with_sst).toLocaleString('en-US')}</strong> (≈ ${fmt(p.tuition_with_sst, cur)})</p>
+          <p class="q" style="font-size:14.5px">Which sounds most like you?</p>
+          <div class="opts" data-i="${i}">
+            <button class="opt" data-g="green">${esc(p.green)}</button>
+            <button class="opt" data-g="amber">${esc(p.amber)}</button>
+            <button class="opt" data-g="blue">${esc(p.blue)}</button>
+          </div><div class="v" id="v${i}"></div></section>`).join('')}
+        <p class="muted">Entry lists from LUCT's 2026 brochures and fee structure. The university makes the final decision.</p>${nav()}`;
+      const say = { green: ['v-green','Likely meets entry. Send us your marks and we\'ll confirm with the university.'], amber: ['v-amber','Close! You can usually start with extra support or a short top-up. We\'ll check it with you.'], blue: ['v-blue','A pathway first: a foundation or diploma gets you there, and many students start this way.'] };
+      main.querySelectorAll('[data-i]').forEach(box => box.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+        const i = +box.dataset.i, [cls, txt] = say[b.dataset.g];
+        document.getElementById('v' + i).innerHTML = `<div class="verdict ${cls}">${txt}</div><div class="row"><button class="btn" data-plan="${i}">Plan my semesters</button></div>`;
+        document.querySelector(`[data-plan="${i}"]`).onclick = () => { S.program = list[i]; S.step++; render(); };
+      }));
+      wire();
+    },
+    // 7 Semester planner
+    () => {
+      const p = S.program, cur = HOME.find(h => h[0] === S.home)[1];
+      const years = parseFloat(p.duration) || 1, sems = Math.max(1, Math.round(years * 2));
+      const perSem = p.tuition_with_sst / sems, livingSem = (5000 / FX.perMYR.USD) / 2;
+      let rows = '';
+      for (let s = 1; s <= sems; s++) rows += `<tr><td>Semester ${s}</td><td class="n">RM ${Math.round(perSem).toLocaleString('en-US')}</td><td class="n">${fmt(perSem, cur)}</td><td class="n">${fmt(perSem + livingSem, cur)}</td></tr>`;
+      main.innerHTML = `<p class="q">Your semester plan: ${esc(p.program)}</p>
+        <p class="sub">Pay as you go, semester by semester, instead of everything up front. An estimate: tuition split evenly over ${sems} semesters; the university confirms its own schedule.</p>
+        <section class="card"><table><tr><th></th><th>Tuition</th><th>In ${cur}</th><th>With living costs</th></tr>${rows}</table>
+        <p class="muted">Total tuition RM ${Number(p.tuition_with_sst).toLocaleString('en-US')} (≈ ${fmt(p.tuition_with_sst, cur)}). Living costs from EMGS (about USD 5,000 a year). Rates checked ${FX.date}, for planning only.</p>
+        <p>${esc((BANK.A7 || {}).answer || '')}</p></section>
+        ${nav(true, 'Next: a semester abroad')}`;
+      wire(() => { S.step++; render(); });
+    },
+    // 8 Semester abroad
+    () => {
+      main.innerHTML = `<p class="q">Add a semester abroad?</p>
+        <section class="card"><p>Spending a semester in another country builds the international experience employers look for. Depending on your program, a semester in Thailand or a short program with one of our other partners may be possible. Our counsellors check what fits your course.</p></section>
+        <section class="card"><h2>You're all set to talk to us</h2><p>${esc(S.program ? S.program.program : '')} · ${esc(S.country)} · from ${esc(S.home)}</p>
+        <p>${esc((BANK.A8 || {}).answer || '')}</p>
+        <div class="row"><a class="btn" href="${BOOK}" target="_top">Talk to a counsellor</a><button class="btn ghost" id="again">Start again</button></div></section>
+        <div class="row"><button class="btn ghost" id="back">← Back</button></div>`;
+      document.getElementById('again').onclick = () => { Object.keys(S).forEach(k => delete S[k]); S.step = 0; render(); };
+      wire();
+    },
+  ];
+
+  function render() { trail(); views[S.step](); window.scrollTo(0, 0); }
+
+  Promise.all([
+    fetch('/insights/data/luct_programs.json').then(r => r.json()),
+    fetch('/insights/data/study_work.json').then(r => r.json()).catch(() => []),
+    fetch('/insights/data/answer_bank.json').then(r => r.json()).catch(() => ({ answers: [] })),
+  ]).then(([lp, sw, ab]) => {
+    PROGRAMS = lp.sort((a, b) => (a.order || 0) - (b.order || 0));
+    sw.forEach(c => WORK[c.country] = c);
+    (ab.answers || []).forEach(a => BANK[a.id] = a);
+    S.home = 'India'; render();
+  }).catch(() => { main.innerHTML = '<p class="muted">Couldn\'t load the data. Please refresh.</p>'; });
+})();
+</script>
+</body>
+</html>
