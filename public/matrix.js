@@ -165,7 +165,16 @@
       ev.stopImmediatePropagation();
       if (moved) return;
       var h = hit(ev, tiles.map(function (t) { return t.mesh; }));
-      if (h.length) { var idx = tiles.findIndex(function (t) { return t.mesh === h[0].object || t.mesh === h[0].object.parent; }); if (idx > -1 && tiles[idx].prog) clickTile(idx); }
+      if (h.length) {
+        // look past the glass slots to the first program cube under the pointer
+        var idx = -1;
+        for (var j = 0; j < h.length && idx < 0; j++) {
+          var o = h[j].object;
+          var k2 = tiles.findIndex(function (t) { return t.mesh === o || t.mesh === o.parent; });
+          if (k2 > -1 && tiles[k2].prog) idx = k2;
+        }
+        if (idx > -1) clickTile(idx);
+      }
       else closeMatrix(false);
       return;
     }
