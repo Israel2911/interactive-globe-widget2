@@ -61,12 +61,20 @@
     {
       "id": "A5",
       "question": "Can I work after I graduate?",
-      "answer": "Malaysia has a Graduate Pass that lets graduates with a bachelor's degree or higher stay for 12 months, travel and work part-time. It's open to a list of countries, including India, the Philippines, Thailand, Vietnam, Cambodia and Myanmar. The list can change, so check the Immigration Department of Malaysia for the current one. Our counsellors can also talk you through other options after graduation.",
-      "note": "If the student is from a country not on the list (as of 17 Dec 2026: Sri Lanka, Nepal, Pakistan, Bangladesh and every African country, including Nigeria), say kindly that it isn't on the current list, point to the official page, and offer the counsellor conversation. A university flyer says India and China are listed only until 31 Dec 2026; the official page gives no end date, so recheck it in January. Never present this as advice on visas.",
+      "answer": "Malaysia has a Graduate Pass that lets graduates with a bachelor's degree or higher stay for 12 months, travel and work part-time. It's open to a list of countries, including the Philippines, Thailand, Vietnam, Cambodia, Myanmar and Indonesia. Students from India and China have been able to apply case by case under a plan that runs to 31 December 2026, so what happens after that date isn't confirmed yet. The list can change, so check the Immigration Department of Malaysia for the current one. Our counsellors can also talk you through other options after graduation.",
+      "note": "For Indian students, mention the 31 December 2026 point plainly and kindly, and focus on what the degree itself offers; keep engaging them. If the student is from a country not on the list (as of 17 Dec 2026: Sri Lanka, Nepal, Pakistan, Bangladesh and every African country, including Nigeria), say kindly that it isn't on the current list, point to the official page, and offer the counsellor conversation. Never present this as advice on visas.",
       "sources": [
         [
           "Immigration Department of Malaysia: Graduate Pass FAQ",
           "https://www.imi.gov.my/index.php/en/contact-us/frequently-ask-question/faq-graduate-social-visit-pass/"
+        ],
+        [
+          "EMGS: Graduate Pass extended to China and India nationals",
+          "https://educationmalaysia.gov.my/news_update/update-on-social-visit-pass-graduate-pass-for-international-students-and-their-dependents/"
+        ],
+        [
+          "Visa liberalisation plan, 1 Dec 2023 to 31 Dec 2026",
+          "https://eiglaw.com/?p=11651"
         ]
       ],
       "checked": "2026-12-17"
