@@ -50,7 +50,7 @@ const calc=()=>{const a=Math.max(0,+$('amt').value||0),f=$('cur').value;
  $('note').textContent=`Rates from ${R.source}, ${new Date(R.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}.`;};
 $('amt').addEventListener('input',calc);$('cur').addEventListener('change',calc);
 const B=[['b-time','p-time'],['b-rate','p-rate']];
-const open=k=>{B.forEach(([b,p])=>{$(p).hidden=p!==k;$(b).setAttribute('aria-expanded',p===k);});document.documentElement.classList.toggle('gea-pan-open',!!k);};
+const open=k=>{B.forEach(([b,p])=>{$(p).hidden=p!==k;$(b).setAttribute('aria-expanded',p===k);});place();};
 B.forEach(([b,p])=>$(b).addEventListener('click',()=>open($(p).hidden?p:null)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const x=B.find(([,p])=>!$(p).hidden);if(x){open(null);$(x[0]).focus();}}});
 document.addEventListener('pointerdown',e=>{if(e.target!==host)open(null);});
@@ -61,7 +61,12 @@ const place=()=>{const L=gw.getBoundingClientRect().left,W=root.querySelector('.
   if(c.display!=='none'&&c.visibility!=='hidden'&&!e.closest('[hidden]')&&b.width&&b.height&&b.left<L+W&&b.right>L&&b.top<lim)lim=b.top;});
  let top=0;document.querySelectorAll('.header-ui-bar,#floatingScrollBtn').forEach(e=>{const b=e.getBoundingClientRect(),c=getComputedStyle(e);
   if(c.display!=='none'&&c.visibility!=='hidden'&&b.width&&b.left<L+W&&b.right>L&&b.bottom<lim&&b.bottom>top)top=b.bottom;});
- gw.style.bottom=(innerHeight-lim+8)+'px';pans.forEach(p=>p.style.maxHeight=Math.max(120,lim-8-44-8-top-8)+'px');};
+ gw.style.bottom=(innerHeight-lim+8)+'px';
+ /* When the stock cards are showing on the left, open the panels beside them (to the right of the bar) so the cards stay visible. */
+ const mv=document.querySelector('.movers'),mb=mv&&mv.getBoundingClientRect(),side=mb&&mb.width&&getComputedStyle(mv).display!=='none'&&mb.right>L;
+ if(side){const x=Math.max(W,mb.right-L)+12,hb=document.querySelector('.header-ui-bar'),ht=hb?hb.getBoundingClientRect().bottom:0;
+  pans.forEach(p=>Object.assign(p.style,{position:'absolute',left:x+'px',bottom:'0',width:'300px',marginBottom:'0',maxHeight:Math.max(160,lim-8-ht-12)+'px'}));}
+ else pans.forEach(p=>Object.assign(p.style,{position:'',left:'',bottom:'',width:'',marginBottom:'',maxHeight:Math.max(120,lim-8-44-8-top-8)+'px'}));};
 addEventListener('resize',place);
 tick();calc();place();setInterval(()=>{tick();place();},1000);
 fetch('rates.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date&&j.usd&&j.usd.USD===1&&Object.keys(NAME).every(c=>j.usd[c]>0)){R=j;calc();}}).catch(()=>{});
