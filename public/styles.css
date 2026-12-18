@@ -827,3 +827,11 @@ html.mk #floatingScrollBtn{margin-top:var(--mk-shift,46px) !important}
 .advisor-panel.advisor-min{visibility:hidden;pointer-events:none}
 .advisor-restore{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(94px + env(safe-area-inset-bottom,0px));z-index:12001;background:#7c5cff;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}
 .advisor-restore[hidden]{display:none}
+
+/* Program matrix (preview ?mx) */
+#mx-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:12002;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:999px;background:rgba(12,20,38,.9);border:1px solid rgba(94,231,255,.4);color:#e8ecf5;font:600 14px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:nowrap}
+#mx-bar[hidden]{display:none}
+#mx-bar .mx-hint{font-weight:400;color:#93a0bd;font-size:12.5px}
+#mx-bar button{background:#7c5cff;color:#fff;border:0;border-radius:999px;padding:7px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.mx-signin{margin-top:8px}
+@media (max-width:640px){#mx-bar .mx-hint{display:none}#mx-bar{bottom:calc(140px + env(safe-area-inset-bottom,0px))}}

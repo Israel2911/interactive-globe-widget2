@@ -2054,6 +2054,21 @@ function highlightAdvisorPicks(names) {
     const firstCube = all.find(c => c.userData.university.trim().toLowerCase() === firstName) || all[0];
     const country = Object.keys(groups).find(k => groups[k].includes(firstCube));
     if (window.__advisorMinimize) window.__advisorMinimize();
+    if (document.documentElement.classList.contains('mx') && country) {
+      // Matrix preview: turn the globe to face the country (no fly-in), blink its outline with its cubes,
+      // and let the student tap the country to lift its cubes out.
+      if (window.__mxBlinkCountry) window.__mxBlinkCountry(country);
+      const blk = countryBlocks[country]; const sp = new THREE.Vector3(); if (blk) blk.getWorldPosition(sp);
+      const t = controls.target.clone(), r0 = camera.position.clone().sub(t), dist = r0.length();
+      const d0 = r0.clone().normalize(), d1 = (sp.lengthSq() ? sp.clone().sub(t) : r0.clone()).normalize();
+      d1.y = Math.max(-0.7, Math.min(0.7, d1.y)); d1.normalize();
+      const qq = new THREE.Quaternion().setFromUnitVectors(d0, d1), st = { k: 0 };
+      if (controls) controls.autoRotate = false;
+      const step = () => { camera.position.copy(t.clone().add(d0.clone().applyQuaternion(new THREE.Quaternion().slerp(qq, st.k)).multiplyScalar(dist))); camera.lookAt(t); };
+      if (typeof TWEEN !== 'undefined') new TWEEN.Tween(st).to({ k: 1 }, 1400).easing(TWEEN.Easing.Cubic.InOut).onUpdate(step).start(); else { st.k = 1; step(); }
+      showNotification('Your matches are glowing. Tap the green country to see its programs.', true);
+      return;
+    }
     if (country && typeof openCountryCube === 'function') openCountryCube(country); // open the cube so the matched programs show
     // Aim at the country's program cube itself (the middle of its university tiles), not its label on the map.
     const p = new THREE.Vector3(), v = new THREE.Vector3(); let n = 0;
