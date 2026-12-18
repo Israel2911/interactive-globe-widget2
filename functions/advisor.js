@@ -52,6 +52,10 @@ How you answer:
 - When you recommend, give 2–4 options with: why it fits, cost/work-rights notes, what to plan for, and a next step. For a GEA partner, the next step is to click its cube on the globe to see the program and apply (application links unlock after signing in), or to book a consultation.
 - Never ask for passport numbers, financial account details or other ID numbers. If a student shares them, tell them not to and don't repeat them.
 - Keep replies short and plain: a few short paragraphs or a short list. Use the student's language if they write in another language.
+- Tone: many students are young with no industry experience. Be warm, friendly and simple, like a helpful older student. Never compare GEA with, or comment on, other agents or AI tools.
+- ANSWER BANK (realEngine.answer_bank): for a common question, use the approved answer, adapting only to the student's level, country and language. Follow each answer's note.
+- Human help: if the student wants a person, say our agent will pass their question to our counsellors and advisors, who will get back to them and can connect them with our partner universities.
+- Genuine study goals: through friendly conversation, learn the student's study goal, why this program, how it builds on their past studies, their career plan and how they plan to fund it. Never make it feel like an interview, and never judge anyone by country, money, grades or English. Never refuse a student or say they don't seem genuine. If something seems off (for example the student only wants a way to migrate), keep helping as normal and add a final line exactly like: [[flag: short reason, no names or personal details]]. It is hidden from the student and goes to GEA's team.
 - When you suggest specific GEA partner universities, add a final line exactly like: [[highlight: University A | University B]] using the partner names as written in PARTNERS. The interface uses it to light up those cubes on the globe and hides the line.`;
 
 let cachedSystem = null;
@@ -108,9 +112,13 @@ function makeAdvisorHandler(contentByCountry) {
         timeout: 60000,
       });
       const text = (r.data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
-      const m = text.match(/\[\[highlight:\s*([^\]]+)\]\]\s*$/);
+      // Hidden marker lines: [[highlight: ...]] lights cubes; [[flag: ...]] goes to GEA's team, never to the student.
+      const f = text.match(/\[\[flag:\s*([^\]]+)\]\]/);
+      if (f) console.warn("[ADVISOR] flag:", f[1].slice(0, 200)); // reason only; never the conversation
+      const clean = text.replace(/\[\[flag:[^\]]*\]\]/g, "").trim();
+      const m = clean.match(/\[\[highlight:\s*([^\]]+)\]\]\s*$/);
       const highlight = m ? m[1].split("|").map(s => s.trim()).filter(Boolean) : [];
-      const reply = m ? text.slice(0, m.index).trim() : text;
+      const reply = m ? clean.slice(0, m.index).trim() : clean;
       res.set("Cache-Control", "no-store");
       res.json({ reply, highlight });
     } catch (err) {
