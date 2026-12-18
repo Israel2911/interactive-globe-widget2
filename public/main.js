@@ -1988,6 +1988,7 @@ function setupAdvisor() {
   const restore = document.getElementById('advisor-restore');
   const setMin = (on) => { panel.classList.toggle('advisor-min', on); if (restore) restore.hidden = !on; };
   const toggle = (open) => {
+    if (window.__advisorHome) window.__advisorHome();
     panel.hidden = !open;
     setMin(false);
     btn.setAttribute('aria-expanded', String(open));
@@ -2007,6 +2008,17 @@ function setupAdvisor() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupAdvisor); else setupAdvisor();
 
+// Back out to the normal globe view after flying in to a match.
+window.__advisorHome = () => {
+  const h = highlightAdvisorPicks._home; if (!h || !controls) return;
+  highlightAdvisorPicks._home = undefined;
+  const t0 = controls.target.clone(), c0 = camera.position.clone();
+  const dir = c0.clone().sub(h.target).normalize(), c1 = h.target.clone().add(dir.multiplyScalar(h.dist));
+  const st = { k: 0 };
+  const step = () => { controls.target.copy(t0.clone().lerp(h.target, st.k)); camera.position.copy(c0.clone().lerp(c1, st.k)); camera.lookAt(controls.target); };
+  if (typeof TWEEN !== 'undefined') new TWEEN.Tween(st).to({ k: 1 }, 1200).easing(TWEEN.Easing.Cubic.InOut).onUpdate(step).start(); else { st.k = 1; step(); }
+  if (highlightAdvisorPicks._was !== undefined) { controls.autoRotate = highlightAdvisorPicks._was; highlightAdvisorPicks._was = undefined; }
+};
 // The advisor's matched program cubes blink in their own colour until the next search (or "Start again").
 let advisorLit = [];
 function highlightAdvisorPicks(names) {
@@ -2044,18 +2056,17 @@ function highlightAdvisorPicks(names) {
     const p = new THREE.Vector3(), v = new THREE.Vector3(); let n = 0;
     (country ? groups[country] : all).filter(Boolean).forEach(c => { c.getWorldPosition(v); p.add(v); n++; });
     if (n) p.divideScalar(n); else meshes[0].getWorldPosition(p);
-    // Turn the camera (up/down as well as around) so the opened country cube faces the viewer, a little closer in.
-    const t = controls && controls.target ? controls.target.clone() : new THREE.Vector3();
-    const r0 = camera.position.clone().sub(t), dist = r0.length();
-    const d0 = r0.clone().normalize(), d1 = p.clone().sub(t).normalize();
-    d1.y = Math.max(-0.75, Math.min(0.75, d1.y)); d1.normalize(); // don't go right over a pole
-    const q = new THREE.Quaternion().setFromUnitVectors(d0, d1), q0 = new THREE.Quaternion();
-    const endDist = Math.max(dist * 0.85, 1.6);
-    if (controls) { const was = controls.autoRotate; controls.autoRotate = false; clearTimeout(highlightAdvisorPicks._rt); highlightAdvisorPicks._rt = setTimeout(() => { controls.autoRotate = was; }, 20000); }
-    const state = { k: 0 };
-    const step = () => { const qq = q0.clone().slerp(q, state.k); const dir = d0.clone().applyQuaternion(qq); camera.position.copy(t.clone().add(dir.multiplyScalar(dist + (endDist - dist) * state.k))); camera.lookAt(t); };
-    if (typeof TWEEN !== 'undefined') new TWEEN.Tween(state).to({ k: 1 }, 1400).easing(TWEEN.Easing.Cubic.InOut).onUpdate(step).start();
-    else { state.k = 1; step(); }
+    // Fly in: the camera turns to face the program cube and moves close, orbiting around it, so the blinking tiles fill the view.
+    const t0 = controls && controls.target ? controls.target.clone() : new THREE.Vector3();
+    if (!highlightAdvisorPicks._home) highlightAdvisorPicks._home = { target: t0.clone(), dist: camera.position.clone().sub(t0).length() };
+    const out = p.clone().normalize(); if (out.lengthSq() < 1e-6) out.copy(camera.position).normalize();
+    out.y = Math.max(-0.6, Math.min(0.6, out.y)); out.normalize();
+    const c0 = camera.position.clone(), c1 = p.clone().add(out.multiplyScalar(1.5));
+    if (controls) { const was = controls.autoRotate; controls.autoRotate = false; highlightAdvisorPicks._was = (highlightAdvisorPicks._was === undefined ? was : highlightAdvisorPicks._was); }
+    const st = { k: 0 };
+    const step = () => { const tt = t0.clone().lerp(p, st.k); camera.position.copy(c0.clone().lerp(c1, st.k)); if (controls) controls.target.copy(tt); camera.lookAt(tt); };
+    if (typeof TWEEN !== 'undefined') new TWEEN.Tween(st).to({ k: 1 }, 1600).easing(TWEEN.Easing.Cubic.InOut).onUpdate(step).start();
+    else { st.k = 1; step(); }
   } catch (e) { /* turning is a nicety */ }
   showNotification('Your matching programs are blinking. Click one to see the program.', true);
 }
