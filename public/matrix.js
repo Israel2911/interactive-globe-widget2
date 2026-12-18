@@ -31,12 +31,12 @@
   function layout(ms) {
     var n = tiles.length; if (!n) return;
     var f = frame(), wide = innerWidth >= 900;
-    var side = Math.min(f.h * 0.42, f.w * (wide ? 0.34 : 0.7));       // the cube's size on screen
+    var side = Math.min(f.h * 0.34, f.w * (wide ? 0.3 : 0.62));       // the cube's size on screen
     var gap = side / 3, tile = gap * 0.82;
     var offY = -f.h * 0.07, open = expanded >= 0;
     // the cube sits in the middle; when a cube is opened it moves aside to make room
     var cx = open ? (wide ? f.w * 0.06 : 0) : 0, cy = open ? (wide ? offY : offY + f.h * 0.2) : offY;
-    var turn = new THREE.Euler(-0.32, open ? -0.75 : -0.55, 0, 'YXZ');  // tilted and turned so the depth shows
+    var turn = new THREE.Euler(-0.22, open ? -0.6 : -0.42, 0, 'YXZ');  // tilted and turned so the depth shows
     var q = new THREE.Quaternion().setFromEuler(turn);
     var k = 0;
     tiles.forEach(function (t, i) {
@@ -44,6 +44,7 @@
       // slot order: front face (z = +1) first, then middle, then back
       var slot = k++, layer = Math.floor(slot / 9), r = Math.floor((slot % 9) / 3), c = slot % 3;
       var p = new THREE.Vector3((c - 1) * gap, (1 - r) * gap, (1 - layer) * gap).applyQuaternion(q);
+      p.z -= side * 0.6; // push the cube back a little so the camera's perspective doesn't stretch it
       tween(t.mesh.position, { x: p.x + cx, y: p.y + cy, z: p.z }, ms);
       tween(t.mesh.quaternion, { x: q.x, y: q.y, z: q.z, w: q.w }, ms);
       var sc = (t.prog ? tile : tile * 0.9) / vortexCubeSize; tween(t.mesh.scale, { x: sc, y: sc, z: sc }, ms);
