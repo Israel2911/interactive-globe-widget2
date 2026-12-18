@@ -82,8 +82,8 @@
     scene.add(M);
     var cube = neuralCubeMap[country]; if (cube) cube.visible = false;
     // a dark glass backing behind the cube so the neon arcs and lights don't wash out the program names
-    var bd = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ color: 0x050a14, transparent: true, opacity: 0, depthWrite: false }));
-    bd.name = 'mx-backdrop'; bd.renderOrder = -1; M.add(bd); tween(bd.material, { opacity: 0.72 }, 700);
+    var bd = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ color: 0x050a14, transparent: true, opacity: 0, depthWrite: false, depthTest: false }));
+    bd.name = 'mx-backdrop'; bd.renderOrder = 999; // drawn over the globe, under the cube M.add(bd); tween(bd.material, { opacity: 0.72 }, 700);
     var inv = new THREE.Matrix4().copy(M.matrixWorld).invert();
     M.updateMatrixWorld(true); inv.copy(M.matrixWorld).invert();
     tiles = src.map(function (c) {
@@ -96,6 +96,7 @@
       m.position.copy(wp.applyMatrix4(inv));
       var ws = new THREE.Vector3(); c.getWorldScale(ws); m.scale.copy(ws);
       m.quaternion.identity();
+      m.renderOrder = 1000; m.traverse(function (o) { o.renderOrder = 1000; });
       M.add(m);
       return { mesh: m, data: c.userData, src: c, prog: isProg(c) };
     });
