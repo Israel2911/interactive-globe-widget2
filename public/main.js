@@ -2042,15 +2042,18 @@ function highlightAdvisorPicks(names) {
     if (country && typeof openCountryCube === 'function') openCountryCube(country); // open the cube so the matched programs show
     const anchor = (country && countryBlocks[country]) || meshes[0];
     const p = new THREE.Vector3(); anchor.getWorldPosition(p);
+    // Turn the camera (up/down as well as around) so the opened country cube faces the viewer, a little closer in.
     const t = controls && controls.target ? controls.target.clone() : new THREE.Vector3();
-    const rel = camera.position.clone().sub(t);
-    let delta = Math.atan2(p.x, p.z) - Math.atan2(rel.x, rel.z);
-    delta = Math.atan2(Math.sin(delta), Math.cos(delta));
-    const state = { a: 0 }; let last = 0;
-    const axis = new THREE.Vector3(0, 1, 0);
-    const step = () => { const d = state.a - last; last = state.a; const r = camera.position.clone().sub(t).applyAxisAngle(axis, d); camera.position.copy(t.clone().add(r)); camera.lookAt(t); };
-    if (typeof TWEEN !== 'undefined') new TWEEN.Tween(state).to({ a: delta }, 1200).easing(TWEEN.Easing.Cubic.InOut).onUpdate(step).start();
-    else { state.a = delta; step(); }
+    const r0 = camera.position.clone().sub(t), dist = r0.length();
+    const d0 = r0.clone().normalize(), d1 = p.clone().sub(t).normalize();
+    d1.y = Math.max(-0.75, Math.min(0.75, d1.y)); d1.normalize(); // don't go right over a pole
+    const q = new THREE.Quaternion().setFromUnitVectors(d0, d1), q0 = new THREE.Quaternion();
+    const endDist = Math.max(dist * 0.85, 1.6);
+    if (controls) { const was = controls.autoRotate; controls.autoRotate = false; clearTimeout(highlightAdvisorPicks._rt); highlightAdvisorPicks._rt = setTimeout(() => { controls.autoRotate = was; }, 20000); }
+    const state = { k: 0 };
+    const step = () => { const qq = q0.clone().slerp(q, state.k); const dir = d0.clone().applyQuaternion(qq); camera.position.copy(t.clone().add(dir.multiplyScalar(dist + (endDist - dist) * state.k))); camera.lookAt(t); };
+    if (typeof TWEEN !== 'undefined') new TWEEN.Tween(state).to({ k: 1 }, 1400).easing(TWEEN.Easing.Cubic.InOut).onUpdate(step).start();
+    else { state.k = 1; step(); }
   } catch (e) { /* turning is a nicety */ }
   showNotification('Your matching programs are blinking. Click one to see the program.', true);
 }
