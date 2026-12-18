@@ -2417,3 +2417,19 @@ setTimeout(async () => {
     try { window.parent.postMessage({ type: 'NAVIGATE', path: '/global-student-enrollment-portal?planner=1' }, '*'); } catch (e) {}
   });
 })();
+
+// ===== Mobile layout v2 (preview with ?m2): Controls button, and one row under the category cards =====
+document.addEventListener('DOMContentLoaded', function () {
+  if (!document.documentElement.classList.contains('m2')) return;
+  const btn = document.getElementById('ctrl-btn');
+  if (btn) btn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('m2-ctrl');
+    btn.setAttribute('aria-expanded', String(on));
+  });
+  const setRow = () => {
+    const h = document.querySelector('.header-ui-bar');
+    const b = h ? h.getBoundingClientRect().bottom : 120;
+    document.documentElement.style.setProperty('--m2-row', Math.round(b + 8) + 'px');
+  };
+  addEventListener('resize', setRow); setRow(); setTimeout(setRow, 1500);
+});

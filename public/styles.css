@@ -767,3 +767,39 @@ body:has(#flow-ticker:not([hidden])) .footer-ui-bar { display:none; }
 .insight-rail .imore:hover { text-decoration:underline; }
 
 .lock-toast{position:fixed;z-index:2000;background:rgba(17,25,40,.95);color:#ffd89a;border:1px solid #ffb84d;border-radius:8px;padding:7px 11px;font:600 13px Arial,sans-serif;pointer-events:none;transition:opacity .4s ease;max-width:220px}
+
+/* ===== Mobile layout v2 (preview: add ?m2 to the address). One tidy bottom bar, controls behind a button,
+   insights and Unlock Scroll in one row under the category cards. ===== */
+.m2-only{display:none}
+@media (max-width:900px), (max-height:500px) {
+  html.m2 .m2-only{display:inline-flex;align-items:center;justify-content:center}
+  /* Bottom bar: ?, Find my study match, Partner with us, Controls; sits just above the ticker */
+  html.m2 .action-bar{bottom:calc(40px + env(safe-area-inset-bottom,0px));gap:6px;max-width:calc(100vw - 16px);flex-wrap:nowrap}
+  html.m2 .action-bar .advisor-btn, html.m2 .action-bar .action-btn{padding:9px 12px;font-size:13px;white-space:nowrap}
+  html.m2 .action-bar .action-btn.ghost{width:38px;height:38px;padding:0}
+  /* Globe controls hidden until the Controls button is tapped; then one compact panel above the bar */
+  html.m2 .left-controls-stack, html.m2 .control-buttons{display:none !important}
+  html.m2 body.m2-ctrl .left-controls-stack, html.m2 body.m2-ctrl .control-buttons{
+    display:flex !important;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px;
+    position:fixed;left:50%;right:auto;top:auto;transform:translateX(-50%);z-index:12000;
+    background:rgba(17,25,40,.92);border:1px solid rgba(94,231,255,.35);border-radius:12px;padding:6px 8px;width:max-content;max-width:calc(100vw - 16px)}
+  html.m2 body.m2-ctrl .control-buttons{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  html.m2 body.m2-ctrl .left-controls-stack{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+  html.m2 body.m2-ctrl .navigation-controls{display:flex;flex-direction:row;gap:4px;padding:0;margin:0;background:transparent;box-shadow:none}
+  html.m2 body.m2-ctrl .nav-row{display:contents}
+  /* Unlock Scroll and Insights share one row under the category cards */
+  html.m2 #floatingScrollBtn{position:fixed !important;top:var(--m2-row,140px) !important;left:auto !important;right:8px !important;transform:none !important;
+    padding:8px 14px !important;font-size:13px !important;border-radius:999px !important}
+  html.m2 .insight-rail{top:var(--m2-row,140px) !important;bottom:auto !important;left:8px !important;right:auto !important;width:min(340px,calc(100vw - 16px)) !important;max-height:calc(100vh - var(--m2-row,140px) - 150px) !important}
+  html.m2 .insight-rail .insight-toggle{align-self:flex-start;padding:8px 14px;font-size:13px;border-radius:999px}
+  html.m2 .insight-rail.open-mobile{z-index:12002}
+  html.m2 .insight-rail.open-mobile .insight-cards{overflow-y:auto;background:rgba(12,18,32,.96);border-radius:12px;padding:6px}
+  /* The globe gets the space between the row and the bottom bar */
+  html.m2 #globe-canvas{height:100vh !important}
+}
+/* Phones held sideways: smaller category cards so the globe has room */
+@media (max-height:500px) and (orientation:landscape) {
+  html.m2 .carousel-card{min-width:110px;max-width:110px;height:64px}
+  html.m2 .carousel-card img{height:58%}
+  html.m2 .carousel-card-text{display:none}
+}

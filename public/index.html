@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <title>Interactive Globe 2026</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="styles.css?v=20261211e">
+  <link rel="stylesheet" href="styles.css?v=20261217m2">
+<script>try{var q=new URLSearchParams(location.search);if(q.has('m2'))document.documentElement.classList.add('m2');}catch(e){}</script>
 </head>
 <body>
   <aside id="movers" class="movers" hidden aria-label="Top movers"></aside>
@@ -70,7 +71,7 @@
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.4.0/simplex-noise.min.js"></script>
-  <script src="main.js?v=20261211g"></script>
+  <script src="main.js?v=20261217m2"></script>
 
   <!-- === FLOATING SCROLL MASK/OVERLAY (first, z-index: 10000) === -->
   <div id="scrollMaskOverlay"
@@ -92,6 +93,7 @@
     <button id="tour-btn" class="action-btn ghost" aria-label="Show me around">?</button>
     <button id="advisor-btn" class="advisor-btn" aria-expanded="false" aria-controls="advisor-panel">🎯 Find my study match</button>
     <button id="partner-btn" class="action-btn" aria-haspopup="dialog">🤝 Partner with us</button>
+    <button id="ctrl-btn" class="action-btn ghost m2-only" aria-expanded="false" aria-label="Globe controls" title="Globe controls">⚙</button>
   </div>
   <div id="partner-modal" class="gea-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pm-title">
     <form id="partner-form" class="gea-card" novalidate>
