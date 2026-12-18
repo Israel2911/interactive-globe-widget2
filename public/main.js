@@ -2039,7 +2039,7 @@ function highlightAdvisorPicks(names) {
   let on = true;
   const tick = () => {
     if (lit !== advisorLit) { clearInterval(lit.timer); return; } // a newer search took over
-    lit.forEach(({ m, i, s }) => { m.material.emissiveIntensity = on ? Math.max(2.5, i * 3) : i * 0.3; m.scale.setScalar(on ? s * 1.12 : s); });
+    lit.forEach(({ m, i, s }) => { m.material.emissiveIntensity = on ? Math.max(2.5, i * 3) : i * 0.3; m.scale.setScalar(on ? s * 2.4 : s * 1.6); });
     on = !on;
   };
   tick();
