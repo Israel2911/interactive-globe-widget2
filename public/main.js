@@ -2194,9 +2194,12 @@ function setupCountryShapes() {
   buildCountryShapes();
   const el = renderer.domElement;
   let down = null, lastMove = 0;
-  el.addEventListener('mousedown', e => { down = { x: e.clientX, y: e.clientY }; });
-  el.addEventListener('mouseup', e => {
-    if (!down || Math.abs(e.clientX - down.x) > 5 || Math.abs(e.clientY - down.y) > 5) return;
+  // pointer events so a tap on a phone or tablet opens the country too, not only a mouse click
+  el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
+  el.addEventListener('pointerup', e => {
+    const tol = e.pointerType === 'touch' ? 12 : 5;
+    if (!down || Math.abs(e.clientX - down.x) > tol || Math.abs(e.clientY - down.y) > tol) return;
+    down = null;
     if (hitsCubes(e.clientX, e.clientY)) return; // cubes keep their own click behaviour
     const s = shapeAtPointer(e.clientX, e.clientY);
     if (!s) return;

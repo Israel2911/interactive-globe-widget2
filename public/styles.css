@@ -804,3 +804,12 @@ body:has(#flow-ticker:not([hidden])) .footer-ui-bar { display:none; }
   html.m2 .carousel-card img{height:58%}
   html.m2 .carousel-card-text{display:none}
 }
+
+/* Country study info on phones and small tablets: a sheet above the bottom buttons, never squeezed to nothing */
+@media (max-width:900px), (max-height:560px) {
+  .country-panel{left:8px;right:8px;top:auto;width:auto;max-width:520px;margin:0 auto;
+    bottom:calc(96px + env(safe-area-inset-bottom,0px));max-height:min(55vh,420px);z-index:12500;background:rgba(12,20,38,.94)}
+}
+@media (max-height:560px) and (orientation:landscape) {
+  .country-panel{bottom:calc(60px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 140px);left:auto;right:8px;width:min(360px,48vw)}
+}
