@@ -822,3 +822,8 @@ body:has(#flow-ticker:not([hidden])) .footer-ui-bar { display:none; }
 html.mk .movers{top:calc(160px + var(--mk-shift,46px))}
 html.mk .insight-rail{margin-top:var(--mk-shift,46px)}
 html.mk #floatingScrollBtn{margin-top:var(--mk-shift,46px) !important}
+
+/* Study match: tucked away while the globe turns to the matched programs */
+.advisor-panel.advisor-min{visibility:hidden;pointer-events:none}
+.advisor-restore{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(94px + env(safe-area-inset-bottom,0px));z-index:12001;background:#7c5cff;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}
+.advisor-restore[hidden]{display:none}

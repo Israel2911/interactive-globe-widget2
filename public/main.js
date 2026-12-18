@@ -1985,13 +1985,20 @@ function setupAdvisor() {
   const frame = document.getElementById('advisor-frame');
   const close = document.getElementById('advisor-close');
   if (!btn || !panel || !frame) return;
+  const restore = document.getElementById('advisor-restore');
+  const setMin = (on) => { panel.classList.toggle('advisor-min', on); if (restore) restore.hidden = !on; };
   const toggle = (open) => {
     panel.hidden = !open;
+    setMin(false);
     btn.setAttribute('aria-expanded', String(open));
     if (open && !frame.src) frame.src = '/advisor/?v=20261210g';
   };
-  btn.addEventListener('click', () => toggle(panel.hidden));
+  // When matches light up, the advisor tucks away so the globe can turn and the cubes can be seen;
+  // "Back to my answers" brings it back exactly as it was.
+  window.__advisorMinimize = () => { if (!panel.hidden) setMin(true); };
+  btn.addEventListener('click', () => toggle(panel.hidden || panel.classList.contains('advisor-min')));
   close.addEventListener('click', () => toggle(false));
+  if (restore) restore.addEventListener('click', () => toggle(true));
   // The guided advisor needs no sign-in; it only tells the globe which partner cubes to light up.
   window.addEventListener('message', (e) => {
     if (e.source !== frame.contentWindow || !e.data) return;
@@ -2031,6 +2038,8 @@ function highlightAdvisorPicks(names) {
     // Face the matched university's country cube (university cubes float inside the globe).
     const groups = { Europe: europeSubCubes, Thailand: newThailandSubCubes, Canada: canadaSubCubes, UK: ukSubCubes, USA: usaSubCubes, India: indiaSubCubes, Singapore: singaporeSubCubes, Malaysia: malaysiaSubCubes };
     const country = Object.keys(groups).find(k => groups[k].includes(all[0]));
+    if (window.__advisorMinimize) window.__advisorMinimize();
+    if (country && typeof openCountryCube === 'function') openCountryCube(country); // open the cube so the matched programs show
     const anchor = (country && countryBlocks[country]) || meshes[0];
     const p = new THREE.Vector3(); anchor.getWorldPosition(p);
     const t = controls && controls.target ? controls.target.clone() : new THREE.Vector3();
