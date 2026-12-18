@@ -83,7 +83,7 @@
     var cube = neuralCubeMap[country]; if (cube) cube.visible = false;
     // a dark glass backing behind the cube so the neon arcs and lights don't wash out the program names
     var bd = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ color: 0x050a14, transparent: true, opacity: 0, depthWrite: false, depthTest: false }));
-    bd.name = 'mx-backdrop'; bd.renderOrder = 999; // drawn over the globe, under the cube M.add(bd); tween(bd.material, { opacity: 0.72 }, 700);
+    bd.name = 'mx-backdrop'; bd.renderOrder = 999; M.add(bd); tween(bd.material, { opacity: 0.72 }, 700); // drawn over the globe, under the cube
     var inv = new THREE.Matrix4().copy(M.matrixWorld).invert();
     M.updateMatrixWorld(true); inv.copy(M.matrixWorld).invert();
     tiles = src.map(function (c) {
