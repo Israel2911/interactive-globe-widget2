@@ -47,7 +47,7 @@
       });
     } else {
       // the opened cube comes forward in the middle; the others make room in a row above and down the sides
-      var big = Math.min(usableW, usableH) * 0.62;
+      var big = Math.min(usableW, usableH) * 0.5;
       var others = tiles.filter(function (t, i) { return i !== expanded; });
       var small = Math.min(big * 0.42, usableW / Math.max(4, Math.ceil(others.length / 2) + 1));
       var t0 = tiles[expanded];
