@@ -1975,6 +1975,42 @@ function renderMovers(items) {
   };
   box.innerHTML = card('Fastest growing', up) + (down !== up ? card('Biggest decline', down) : '');
   box.hidden = false;
+  if (document.documentElement.classList.contains('ix')) renderRegionIndex(box);
+}
+
+// ===== Destinations index by region (preview: ?ix) =====
+// Latest official counts for each destination, grouped by region, rising ones in green, falling in red.
+// Each figure keeps its own measure, period and source (shown on hover and tap), so they are not mixed up.
+let regionIndexCache = null;
+async function renderRegionIndex(box) {
+  try {
+    if (!regionIndexCache) {
+      const rows = await fetch('/insights/data/destinations.json').then(r => r.json());
+      // UK study visas (Home Office, year ending Sep 2026): reported in University World News, 29 Nov 2026
+      rows.push({ country: 'UK study visas', region: 'Europe', students: 335801, period: 'YE Sep 2026', change_pct: -23,
+        measure: 'Sponsored study visas granted', source: 'Home Office via University World News',
+        url: 'https://www.universityworldnews.com/post-mobile.php?story=2026112904185624' });
+      regionIndexCache = rows;
+    }
+    const order = ['Asia', 'Europe', 'Americas'];
+    const by = {};
+    regionIndexCache.filter(r => isFinite(Number(r.change_pct)) && r.change_pct !== null).forEach(r => { (by[r.region] = by[r.region] || []).push(r); });
+    const chip = r => {
+      const ch = Number(r.change_pct), upc = ch >= 0;
+      const tip = `${r.measure}: ${Number(r.students).toLocaleString()} (${r.period}). Source: ${r.source}`;
+      return `<a class="ix-chip ${upc ? 'up' : 'down'}" href="${escHtml(r.url)}" target="_blank" rel="noopener" title="${escHtml(tip)}">
+        <span class="ix-name">${escHtml(r.country)}</span><span class="ix-val">${upc ? '▲ +' : '▼ −'}${Math.abs(ch).toFixed(1)}%</span></a>`;
+    };
+    const html = order.filter(g => by[g]).map(g => {
+      const list = by[g].sort((a, b) => b.change_pct - a.change_pct);
+      const ups = list.filter(r => r.change_pct >= 0), downs = list.filter(r => r.change_pct < 0);
+      return `<div class="ix-region"><div class="ix-head">${g}<span class="ix-count"><b class="up">▲ ${ups.length}</b> <b class="down">▼ ${downs.length}</b></span></div>
+        <div class="ix-row">${list.map(chip).join('')}</div></div>`;
+    }).join('');
+    let el = document.getElementById('region-index');
+    if (!el) { el = document.createElement('div'); el.id = 'region-index'; el.className = 'mover ix'; box.appendChild(el); }
+    el.innerHTML = `<div class="mover-label">International students, latest year</div>${html}<div class="ix-note">Each figure uses its country's own official count and period. Tap one for the source.</div>`;
+  } catch (e) { /* the index is a nicety */ }
 }
 
 

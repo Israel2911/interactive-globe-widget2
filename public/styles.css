@@ -841,3 +841,20 @@ html.mx .info-panel{pointer-events:auto;max-height:68vh;box-shadow:0 12px 40px r
 html.mx .info-panel button[disabled]{opacity:.38;cursor:not-allowed;filter:grayscale(1)}
 @media (max-width:899px){html.mx .info-panel-overlay{justify-content:center!important;align-items:flex-end!important;padding:0 8px 150px}html.mx .info-panel{max-height:45vh;width:100%}}
 #mx-bar .mx-z{width:32px;padding:7px 0;background:rgba(124,92,255,.35)}
+
+/* Stock-style shine on the movers cards and the destinations index (preview ?ix) */
+html.ix .mover{position:relative;overflow:hidden}
+html.ix .mover::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.09) 45%,transparent 60%);transform:translateX(-100%);animation:mvshine 5s ease-in-out infinite;pointer-events:none}
+html.ix .mover:nth-child(2)::after{animation-delay:1.6s}html.ix .mover:nth-child(3)::after{animation-delay:3.2s}
+@keyframes mvshine{0%,60%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+html.ix .mover-val.up{text-shadow:0 0 10px rgba(34,197,94,.55)}html.ix .mover-val.down{text-shadow:0 0 10px rgba(239,68,68,.55)}
+.mover.ix{padding:10px 10px 8px}
+.ix-region{margin-top:7px}
+.ix-head{display:flex;justify-content:space-between;align-items:center;font:700 11px Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#93a0bd;margin-bottom:4px}
+.ix-count b{font-weight:700;margin-left:6px}.ix-count .up{color:#22c55e}.ix-count .down{color:#ef4444}
+.ix-row{display:flex;flex-wrap:wrap;gap:4px}
+.ix-chip{display:inline-flex;gap:5px;align-items:baseline;padding:3px 7px;border-radius:7px;font:600 11.5px Inter,Arial,sans-serif;text-decoration:none;border:1px solid transparent}
+.ix-chip.up{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35);color:#bbf7d0}
+.ix-chip.down{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fecaca}
+.ix-chip .ix-val{font-weight:700}.ix-chip.up .ix-val{color:#22c55e}.ix-chip.down .ix-val{color:#ef4444}
+.ix-note{margin-top:7px;font:10.5px Inter,Arial,sans-serif;color:#7d8aa5;line-height:1.35}
