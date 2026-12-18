@@ -1,8 +1,8 @@
-/* Market reference strip (preview: add ?mk to the address). TradingView's free ticker-tape widget, no key; it refreshes itself.
+/* Market reference strip, shown to everyone. TradingView's free ticker-tape widget, no key; it refreshes itself.
    Figures are for reference and may be delayed. Korea and Malaysia use US-listed funds (EWY, EWM) because the widget has no data for KOSPI or KLCI. */
 (function () {
   var q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
-  if (!q.has('mk')) return;
+  if (q.has('nomk')) return; // on for everyone (Sunny, 18 Dec 2026); add ?nomk to hide it
   document.documentElement.classList.add('mk');
   var wrap = document.createElement('div'); wrap.id = 'mk-tape';
   wrap.innerHTML = '<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div><span class="mk-note">Reference figures, may be delayed</span>';
