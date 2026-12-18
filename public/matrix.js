@@ -76,8 +76,10 @@
     saved = { rotate: controls.enableRotate, auto: controls.autoRotate };
     controls.enableRotate = false; controls.autoRotate = false;
     M = new THREE.Group(); M.name = 'program-matrix';
-    var t = controls.target.clone(), dir = camera.position.clone().sub(t).normalize();
-    M.position.copy(t.clone().add(dir.multiplyScalar(GLOBE_RADIUS * 1.95))); // well clear of the globe
+    // a fixed distance in front of the viewer, so it is always in sight wherever they have zoomed to
+    var fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
+    var gap = Math.min(1.3, Math.max(0.35, camera.position.distanceTo(controls.target) - GLOBE_RADIUS - 0.15));
+    M.position.copy(camera.position.clone().add(fwd.multiplyScalar(gap)));
     M.quaternion.copy(camera.quaternion);
     scene.add(M);
     var cube = neuralCubeMap[country]; if (cube) cube.visible = false;
@@ -184,15 +186,12 @@
       return;
     }
     if (moved) return;
-    // a partner country: its cube on the globe, or its outline on the map
-    var country = null;
-    try {
-      var hn = hit(ev, neuronGroup.children);
-      if (hn.length) { var on = hn[0].object; while (on && !(on.userData && on.userData.neuralName)) on = on.parent; if (on && GROUPS()[on.userData.neuralName]) country = on.userData.neuralName; }
-      var hb = country ? [] : hit(ev, Object.values(countryBlocks));
-      if (hb.length) { var o = hb[0].object; while (o && !(o.userData && o.userData.countryName)) o = o.parent; if (o) country = o.userData.countryName; }
-      if (!country && typeof shapeAtPointer === 'function') { var s = shapeAtPointer(ev.clientX, ev.clientY); if (s && s.info && s.info.key && GROUPS()[s.info.key]) country = s.info.key; }
-    } catch (e) {}
+    // Only Find my study match opens the cube outside the globe: the student clicks the blinking country on the map.
+    // Everything else (the cubes inside the globe) keeps its normal behaviour.
+    var country = null, act = window.__mxActiveCountry;
+    if (act) {
+      try { var s2 = shapeAtPointer(ev.clientX, ev.clientY); if (s2 && s2.info && s2.info.key === act) country = act; } catch (e) {}
+    }
     if (country && openMatrix(country)) ev.stopImmediatePropagation();
   }, true);
   addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && M) closeMatrix(false); });
@@ -202,6 +201,7 @@
   var blinkTimer = null;
   window.__mxBlinkCountry = function (country, names) {
     window.__mxMatched = (names || []).map(function (x) { return String(x).trim().toLowerCase(); });
+    window.__mxActiveCountry = country;
     clearInterval(blinkTimer);
     var shapes = (typeof shapeRegistry !== 'undefined' ? shapeRegistry : []).filter(function (s) { return s.info && s.info.key === country; });
     if (!shapes.length) return;
@@ -209,7 +209,7 @@
     shapes.forEach(function (s) { s.line.material.color.set(0x39ff14); });
     blinkTimer = setInterval(function () {
       shapes.forEach(function (s) { setShapeState(s, on); });
-      on = !on; if (++n > 40) { clearInterval(blinkTimer); shapes.forEach(function (s) { setShapeState(s, true); }); }
+      on = !on; if (++n > 400) { clearInterval(blinkTimer); shapes.forEach(function (s) { setShapeState(s, true); }); }
     }, 450);
   };
   window.__mxOpen = openMatrix;

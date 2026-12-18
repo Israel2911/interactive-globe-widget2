@@ -2026,7 +2026,7 @@ function highlightAdvisorPicks(names) {
   advisorLit.forEach(({ m, i, s }) => { m.material.emissiveIntensity = i; m.scale.setScalar(s); });
   advisorLit = [];
   const wanted = (names || []).map(n => String(n).trim().toLowerCase()).filter(Boolean);
-  if (!wanted.length) return;
+  if (!wanted.length) { window.__mxActiveCountry = null; return; } // "Start again" clears the blinking country
   const all = [
     ...europeSubCubes, ...newThailandSubCubes, ...canadaSubCubes, ...ukSubCubes,
     ...usaSubCubes, ...indiaSubCubes, ...singaporeSubCubes, ...malaysiaSubCubes
