@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nation frameworks (preview) | Global Educare Alliance</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#f5f7fb; --panel:#fff; --line:#e3e8f0; --fg:#0f172a; --muted:#5b6578; --ok:#15803d; --warn:#d97706; --accent:#1d4ed8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC","Noto Sans KR","Noto Sans JP","Noto Sans Thai",sans-serif; }
+  .wrap { max-width:1080px; margin:0 auto; padding:18px 16px 40px; }
+  .preview { background:#fef3c7; border:1px solid #f5d57a; border-radius:10px; padding:6px 10px; font-size:13px; margin-bottom:14px; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .intro { color:var(--muted); max-width:780px; margin:0 0 14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; }
+  .chip { border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer; color:var(--fg); }
+  .chip.on { border-color:var(--accent); color:var(--accent); font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .card h2 { margin:0; font-size:18px; display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .role { font-size:12px; font-weight:500; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:1px 8px; white-space:nowrap; }
+  .lbl { font-size:11.5px; text-transform:uppercase; letter-spacing:.5px; color:var(--muted); margin:0 0 2px; font-weight:600; }
+  .strat { background:#f0f5ff; border-radius:10px; padding:10px 12px; }
+  .strat b { display:block; font-size:14px; }
+  .strat .d { font-size:12px; color:var(--muted); }
+  ul { margin:0; padding-left:18px; } li { margin:2px 0; }
+  .opp { border-left:3px solid var(--ok); padding-left:10px; }
+  .watch { border-left:3px solid var(--warn); padding-left:10px; font-size:14px; }
+  details { font-size:12.5px; color:var(--muted); }
+  details a { color:var(--accent); }
+  .foot { color:var(--muted); font-size:12.5px; margin-top:22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="preview">Preview for Sunny: not linked from Insights yet. Nothing here goes live until you OK it.</div>
+  <h1>Where nations are heading, and what it means for you</h1>
+  <p class="intro" id="intro"></p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="foot">Facts are from official sources and major news outlets, each with a date. Sections marked "Our analysis" are our view, to help you think it through. This is general information, not immigration or legal advice: check the official government page for current rules. <span id="upd"></span></p>
+</div>
+<script>
+(function () {
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  let data, region = 'All';
+  function draw() {
+    const list = data.nations.filter(n => region === 'All' || n.region === region);
+    document.getElementById('grid').innerHTML = list.map(n => `<article class="card">
+      <h2>${esc(n.country)}<span class="role">${esc(n.role)}</span></h2>
+      <div class="strat"><p class="lbl">The plan</p><b>${esc(n.strategy.name)}</b>${esc(n.strategy.goal)} <span class="d">(${esc(n.strategy.date)})</span></div>
+      ${n.deals.length ? `<div><p class="lbl">Trade deals and agreements</p><ul>${n.deals.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
+      ${n.jobs ? `<div><p class="lbl">Jobs and skills it needs</p>${esc(n.jobs)}</div>` : ''}
+      ${n.shift ? `<div><p class="lbl">What's shifting</p>${esc(n.shift)}</div>` : ''}
+      <div class="opp"><p class="lbl">Opportunity</p>${esc(n.opportunity)}</div>
+      ${n.watch ? `<div class="watch"><p class="lbl">Keep in mind</p>${esc(n.watch)}</div>` : ''}
+      <details><summary>Sources (${n.sources.length})</summary><ul>${n.sources.map(s => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul></details>
+    </article>`).join('');
+  }
+  fetch('/insights/data/frameworks.json').then(r => r.json()).then(d => {
+    data = d;
+    document.getElementById('intro').textContent = d.intro;
+    document.getElementById('upd').textContent = 'Updated ' + d.updated + '.';
+    const regions = ['All', ...new Set(d.nations.map(n => n.region))];
+    const chips = document.getElementById('chips');
+    chips.innerHTML = regions.map(r => `<button class="chip${r === region ? ' on' : ''}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
+    chips.onclick = e => { const r = e.target.dataset.r; if (!r) return; region = r; chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.r === r)); draw(); };
+    draw();
+  });
+})();
+</script>
+</body>
+</html>
