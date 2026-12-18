@@ -840,3 +840,4 @@ html.mx .info-panel-overlay{background:transparent!important;pointer-events:none
 html.mx .info-panel{pointer-events:auto;max-height:68vh;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 html.mx .info-panel button[disabled]{opacity:.38;cursor:not-allowed;filter:grayscale(1)}
 @media (max-width:899px){html.mx .info-panel-overlay{justify-content:center!important;align-items:flex-end!important;padding:0 8px 150px}html.mx .info-panel{max-height:45vh;width:100%}}
+#mx-bar .mx-z{width:32px;padding:7px 0;background:rgba(124,92,255,.35)}

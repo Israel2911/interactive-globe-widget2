@@ -36,7 +36,9 @@
     var offY = -f.h * 0.07, open = expanded >= 0;
     // the cube sits in the middle; when a cube is opened it moves aside to make room
     var cx = open ? (wide ? f.w * 0.06 : 0) : 0, cy = open ? (wide ? offY : offY + f.h * 0.2) : offY;
-    var turn = new THREE.Euler(-0.22, open ? -0.6 : -0.42, 0, 'YXZ');  // tilted and turned so the depth shows
+    var bd = M.getObjectByName('mx-backdrop');
+    if (bd) { var bs = side * (open && wide ? 2.6 : 1.5); tween(bd.scale, { x: bs, y: bs, z: 1 }, ms); tween(bd.position, { x: open && wide ? -side * 0.45 : 0, y: offY + (open && !wide ? f.h * 0.05 : 0), z: -side * 1.2 }, ms); }
+    var turn = new THREE.Euler(0.12, open ? -0.3 : -0.16, 0, 'YXZ');  // nearly straight, a very mild worm's-eye view  // tilted and turned so the depth shows
     var q = new THREE.Quaternion().setFromEuler(turn);
     var k = 0;
     tiles.forEach(function (t, i) {
@@ -45,7 +47,6 @@
       var FACE = [4, 3, 5, 1, 7, 0, 2, 6, 8]; // fill each face from the middle out
       var slot = k++, layer = Math.floor(slot / 9), cell = FACE[slot % 9], r = Math.floor(cell / 3), c = cell % 3;
       var p = new THREE.Vector3((c - 1) * gap, (1 - r) * gap, (1 - layer) * gap).applyQuaternion(q);
-      p.z -= side * 0.6; // push the cube back a little so the camera's perspective doesn't stretch it
       tween(t.mesh.position, { x: p.x + cx, y: p.y + cy, z: p.z }, ms);
       tween(t.mesh.quaternion, { x: q.x, y: q.y, z: q.z, w: q.w }, ms);
       var sc = (t.prog ? tile : tile * 0.9) / vortexCubeSize; tween(t.mesh.scale, { x: sc, y: sc, z: sc }, ms);
@@ -76,10 +77,13 @@
     controls.enableRotate = false; controls.autoRotate = false;
     M = new THREE.Group(); M.name = 'program-matrix';
     var t = controls.target.clone(), dir = camera.position.clone().sub(t).normalize();
-    M.position.copy(t.clone().add(dir.multiplyScalar(GLOBE_RADIUS * 1.32)));
+    M.position.copy(t.clone().add(dir.multiplyScalar(GLOBE_RADIUS * 1.95))); // well clear of the globe
     M.quaternion.copy(camera.quaternion);
     scene.add(M);
     var cube = neuralCubeMap[country]; if (cube) cube.visible = false;
+    // a dark glass backing behind the cube so the neon arcs and lights don't wash out the program names
+    var bd = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({ color: 0x050a14, transparent: true, opacity: 0, depthWrite: false }));
+    bd.name = 'mx-backdrop'; bd.renderOrder = -1; M.add(bd); tween(bd.material, { opacity: 0.72 }, 700);
     var inv = new THREE.Matrix4().copy(M.matrixWorld).invert();
     M.updateMatrixWorld(true); inv.copy(M.matrixWorld).invert();
     tiles = src.map(function (c) {
@@ -182,7 +186,9 @@
     // a partner country: its cube on the globe, or its outline on the map
     var country = null;
     try {
-      var hb = hit(ev, Object.values(countryBlocks));
+      var hn = hit(ev, neuronGroup.children);
+      if (hn.length) { var on = hn[0].object; while (on && !(on.userData && on.userData.neuralName)) on = on.parent; if (on && GROUPS()[on.userData.neuralName]) country = on.userData.neuralName; }
+      var hb = country ? [] : hit(ev, Object.values(countryBlocks));
       if (hb.length) { var o = hb[0].object; while (o && !(o.userData && o.userData.countryName)) o = o.parent; if (o) country = o.userData.countryName; }
       if (!country && typeof shapeAtPointer === 'function') { var s = shapeAtPointer(ev.clientX, ev.clientY); if (s && s.info && s.info.key && GROUPS()[s.info.key]) country = s.info.key; }
     } catch (e) {}
@@ -209,7 +215,10 @@
 
   // ---- bar ----------------------------------------------------------------------------------------------
   var bar = document.createElement('div'); bar.id = 'mx-bar'; bar.hidden = true;
-  bar.innerHTML = '<span id="mx-title"></span><span class="mx-hint">Tap a cube to open it</span><button type="button" id="mx-close">✕ Back to globe</button>';
-  var mount = function () { document.body.appendChild(bar); document.getElementById('mx-close').onclick = function () { closeMatrix(false); }; };
+  bar.innerHTML = '<span id="mx-title"></span><span class="mx-hint">Tap a cube to open it</span><button type="button" class="mx-z" id="mx-zout" aria-label="Smaller">−</button><button type="button" class="mx-z" id="mx-zin" aria-label="Larger">+</button><button type="button" id="mx-close">✕ Back to globe</button>';
+  var mount = function () { document.body.appendChild(bar); document.getElementById('mx-close').onclick = function () { closeMatrix(false); };
+    var zoom = function (k) { if (!M) return; var z = Math.max(0.6, Math.min(2.2, M.scale.x * k)); tween(M.scale, { x: z, y: z, z: z }, 250); };
+    document.getElementById('mx-zin').onclick = function () { zoom(1.2); };
+    document.getElementById('mx-zout').onclick = function () { zoom(1 / 1.2); }; };
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 })();
