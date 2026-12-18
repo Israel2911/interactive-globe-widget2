@@ -42,7 +42,8 @@
     tiles.forEach(function (t, i) {
       if (i === expanded) return;
       // slot order: front face (z = +1) first, then middle, then back
-      var slot = k++, layer = Math.floor(slot / 9), r = Math.floor((slot % 9) / 3), c = slot % 3;
+      var FACE = [4, 3, 5, 1, 7, 0, 2, 6, 8]; // fill each face from the middle out
+      var slot = k++, layer = Math.floor(slot / 9), cell = FACE[slot % 9], r = Math.floor(cell / 3), c = cell % 3;
       var p = new THREE.Vector3((c - 1) * gap, (1 - r) * gap, (1 - layer) * gap).applyQuaternion(q);
       p.z -= side * 0.6; // push the cube back a little so the camera's perspective doesn't stretch it
       tween(t.mesh.position, { x: p.x + cx, y: p.y + cy, z: p.z }, ms);
@@ -82,7 +83,8 @@
     var inv = new THREE.Matrix4().copy(M.matrixWorld).invert();
     M.updateMatrixWorld(true); inv.copy(M.matrixWorld).invert();
     tiles = src.map(function (c) {
-      var m = c.clone(); m.material = c.material; m.userData = Object.assign({}, c.userData, { inMatrix: true });
+      var m = c.clone(); m.material = c.material;
+      if (!isProg(c) && c.material && c.material.clone) { m.material = c.material.clone(); m.material.transparent = true; m.material.opacity = 0.28; m.material.depthWrite = false; } // empty slots show as glass so the cube keeps its shape m.userData = Object.assign({}, c.userData, { inMatrix: true });
       var wp = new THREE.Vector3(); c.getWorldPosition(wp);
       m.position.copy(wp.applyMatrix4(inv));
       var ws = new THREE.Vector3(); c.getWorldScale(ws); m.scale.copy(ws);
