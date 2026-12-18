@@ -30,7 +30,7 @@ document.body.append(host);
 let R={date:'2026-12-17',source:'Twelve Data',usd:{USD:1,INR:92.3011,LKR:333.3912,MYR:4.18217,THB:34.04583,CAD:1.44406,PHP:64.14943,VND:26187.99709}};
 const NAME={USD:'US dollar',INR:'Indian rupee',LKR:'Sri Lankan rupee',MYR:'Malaysian ringgit',THB:'Thai baht',CAD:'Canadian dollar',PHP:'Philippine peso',VND:'Vietnamese dong'};
 /* British Columbia stays on UTC-7 all year. A fixed zone keeps older browsers right. */
-const CITY=[['Burnaby','Etc/GMT+7'],['Toronto','America/Toronto'],['London','Europe/London'],['Chennai','Asia/Kolkata'],['Colombo','Asia/Colombo'],['Bangkok','Asia/Bangkok'],['Cyberjaya','Asia/Kuala_Lumpur'],['Manila','Asia/Manila']];
+const CITY=[['Burnaby','Etc/GMT+7'],['New York','America/New_York'],['Toronto','America/Toronto'],['London','Europe/London'],['Chennai','Asia/Kolkata'],['Colombo','Asia/Colombo'],['Bangkok','Asia/Bangkok'],['Beijing','Asia/Shanghai'],['Cyberjaya','Asia/Kuala_Lumpur'],['Manila','Asia/Manila']];
 const HOME=6; /* the city shown on the closed bar: Cyberjaya */
 const $=i=>root.getElementById(i);
 $('clocks').innerHTML=CITY.map(([n])=>`<li><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><g stroke-width="3">${[0,3,6,9].map(h=>`<line x1="50" y1="8" x2="50" y2="15" transform="rotate(${h*30} 50 50)"/>`).join('')}</g><line x1="50" y1="50" x2="50" y2="27" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="50" x2="50" y2="15" stroke-width="3.5" stroke-linecap="round"/></svg><b>${n}</b><span></span></li>`).join('');
