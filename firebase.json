@@ -74,6 +74,18 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/insights/:tab/study-in-:c",
+        "destination": "/insights/study-in-:c/",
+        "type": 301
+      },
+      {
+        "source": "/insights/:tab/study-in-:c/",
+        "destination": "/insights/study-in-:c/",
+        "type": 301
+      }
     ]
   },
   "functions": {
