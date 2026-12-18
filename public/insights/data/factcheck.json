@@ -1,7 +1,13 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-17",
  "rules": "Every record needs an https source (partner fee sheets cite the partner document). Records or files older than 120 days are flagged for re-checking.",
  "files": [
+  {
+   "file": "answer_bank.json",
+   "records": 1,
+   "withLinks": 1,
+   "updated": "2026-12-17"
+  },
   {
    "file": "asia_markets.json",
    "records": 17,
@@ -39,6 +45,12 @@
    "updated": "2026-12-11"
   },
   {
+   "file": "country_guides_full.json",
+   "records": 1,
+   "withLinks": 1,
+   "updated": "2026-12-11"
+  },
+  {
    "file": "destinations.json",
    "records": 9,
    "withLinks": 9,
@@ -49,6 +61,12 @@
    "records": 13,
    "withLinks": 13,
    "updated": "2026-12-07"
+  },
+  {
+   "file": "frameworks.json",
+   "records": 1,
+   "withLinks": 1,
+   "updated": "2026-12-17"
   },
   {
    "file": "gdp.json",

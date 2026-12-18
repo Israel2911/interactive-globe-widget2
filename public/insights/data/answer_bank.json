@@ -8,7 +8,12 @@
       "question": "Will my marks be enough?",
       "answer": "Every program has its own entry list, and the university makes the final decision. Send us your marks and we'll check them against the program you like and tell you where you stand. If you're a little short, there's usually a foundation or pathway route that gets you there. Chat with our agent any time, or ask to talk to one of our counsellors.",
       "useData": "luct_programs.json entry lines (green, amber, blue) once the student names a program",
-      "sources": [["LUCT 2026 brochures and fee structure", ""]],
+      "sources": [
+        [
+          "LUCT 2026 brochures and fee structure",
+          ""
+        ]
+      ],
       "checked": "2026-12-17"
     },
     {
@@ -16,7 +21,12 @@
       "question": "How are my Indian or Sri Lankan grades read?",
       "answer": "Each university compares your results with its own entry list. Class 12 and A/L results are both common routes into a foundation or degree. Share your results with us and we'll show you how they line up with the program you're interested in, before you apply.",
       "useData": "luct_programs.json entry lines; confirm equivalence with the university for anything unusual",
-      "sources": [["LUCT entry requirements", ""]],
+      "sources": [
+        [
+          "LUCT entry requirements",
+          ""
+        ]
+      ],
       "checked": "2026-12-17"
     },
     {
@@ -24,22 +34,41 @@
       "question": "What will it cost in total?",
       "answer": "There are two parts: tuition, which the university sets, and living costs. Malaysia's education agency, EMGS, says students can live on about USD 5,000 a year, depending on the city and housing. Tell us the program you like and we'll show you the full total in your own currency, semester by semester.",
       "useData": "luct_programs.json tuition; exchange rate with its date",
-      "sources": [["EMGS: Why Malaysia, reasonable cost of living", "https://hub.emgs.com.my/why-malaysia-reasonable-cost-of-living/"]],
+      "sources": [
+        [
+          "EMGS: Why Malaysia, reasonable cost of living",
+          "https://hub.emgs.com.my/why-malaysia-reasonable-cost-of-living/"
+        ]
+      ],
       "checked": "2026-12-10"
     },
     {
       "id": "A4",
       "question": "Can I work while I study?",
       "answer": "In Malaysia, students can work up to 20 hours a week, but only during semester breaks longer than 7 days, and in approved jobs. Internships that are part of your course are allowed. So it's best to plan your funds before you arrive. For the current rules, check EMGS or the Immigration Department of Malaysia.",
-      "sources": [["Immigration Department of Malaysia: Student Pass", "https://www.imi.gov.my/index.php/en/main-services/visa/student-pass"], ["EMGS FAQ", "https://educationmalaysia.gov.my/Get-In-Touch/FAQ"]],
+      "sources": [
+        [
+          "Immigration Department of Malaysia: Student Pass",
+          "https://www.imi.gov.my/index.php/en/main-services/visa/student-pass"
+        ],
+        [
+          "EMGS FAQ",
+          "https://educationmalaysia.gov.my/Get-In-Touch/FAQ"
+        ]
+      ],
       "checked": "2026-12-17"
     },
     {
       "id": "A5",
       "question": "Can I work after I graduate?",
       "answer": "Malaysia has a Graduate Pass that lets graduates with a bachelor's degree or higher stay for 12 months, travel and work part-time. It's open to a list of countries, including India, the Philippines, Thailand, Vietnam, Cambodia and Myanmar. The list can change, so check the Immigration Department of Malaysia for the current one. Our counsellors can also talk you through other options after graduation.",
-      "note": "If the student is from a country not on the list (Sri Lanka, Nepal, Pakistan or Bangladesh as of 17 Dec 2026), say kindly that it isn't on the current list, point to the official page, and offer the counsellor conversation. Never present this as advice on visas.",
-      "sources": [["Immigration Department of Malaysia: Graduate Pass FAQ", "https://www.imi.gov.my/index.php/en/contact-us/frequently-ask-question/faq-graduate-social-visit-pass/"]],
+      "note": "If the student is from a country not on the list (as of 17 Dec 2026: Sri Lanka, Nepal, Pakistan, Bangladesh and every African country, including Nigeria), say kindly that it isn't on the current list, point to the official page, and offer the counsellor conversation. A university flyer says India and China are listed only until 31 Dec 2026; the official page gives no end date, so recheck it in January. Never present this as advice on visas.",
+      "sources": [
+        [
+          "Immigration Department of Malaysia: Graduate Pass FAQ",
+          "https://www.imi.gov.my/index.php/en/contact-us/frequently-ask-question/faq-graduate-social-visit-pass/"
+        ]
+      ],
       "checked": "2026-12-17"
     },
     {
@@ -48,7 +77,12 @@
       "answer": "Malaysia is multicultural, English is widely used on campus, and Limkokwing has students from many countries. Our country guide shows churches, shops, transport and phone plans near campus, so you can picture daily life. Happy to connect you with one of our counsellors who has lived and studied there.",
       "useData": "country_guides_full.json (Malaysia guide)",
       "note": "Sunny may add his own Cyberjaya story here.",
-      "sources": [["GEA Malaysia country guide", "https://interactive-globe-widget.web.app/insights/"]],
+      "sources": [
+        [
+          "GEA Malaysia country guide",
+          "https://interactive-globe-widget.web.app/insights/"
+        ]
+      ],
       "checked": "2026-12-17"
     },
     {
@@ -56,7 +90,12 @@
       "question": "Are scholarships available?",
       "answer": "Scholarships may be available. Limkokwing offers several, and the amount depends on the program and your results. We'll check with the university for your intake and let you know what you could qualify for before you decide.",
       "note": "Public listings give different amounts; never quote a percentage until LUCT confirms it for the intake.",
-      "sources": [["LUCT scholarship listings", ""]],
+      "sources": [
+        [
+          "LUCT scholarship listings",
+          ""
+        ]
+      ],
       "checked": "2026-12-17"
     },
     {
