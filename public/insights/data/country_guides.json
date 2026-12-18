@@ -132,13 +132,6 @@
      "url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20"
     },
     {
-     "label": "California Baptist University (Riverside)",
-     "value": "$57,942 a year",
-     "note": "2026-27 estimate: tuition $42,264, fees $2,460, housing and meal plan $13,218. International students must take CBU's health insurance.",
-     "source": "CBU: estimated annual expenses",
-     "url": "https://calbaptist.edu/financial-aid/undergraduate/"
-    },
-    {
      "label": "LeTourneau University (Longview)",
      "value": "$19,372 tuition a semester",
      "note": "2026-27 rate for 12–18 credit hours.",
@@ -199,6 +192,15 @@
      "url": "https://law.stmarytx.edu/?p=3724",
      "section": "housing",
      "reason": "MOU in progress; put back when signed (Sunny, 18 Dec 2026)"
+    },
+    {
+     "label": "California Baptist University (Riverside)",
+     "value": "$57,942 a year",
+     "note": "2026-27 estimate: tuition $42,264, fees $2,460, housing and meal plan $13,218. International students must take CBU's health insurance.",
+     "source": "CBU: estimated annual expenses",
+     "url": "https://calbaptist.edu/financial-aid/undergraduate/",
+     "section": "costs",
+     "reason": "No MOU yet; put back when signed (Sunny, 18 Dec 2026)"
     }
    ]
   },
