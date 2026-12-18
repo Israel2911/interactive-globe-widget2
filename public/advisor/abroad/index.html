@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan your time abroad (preview) | Global Educare Alliance</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#0b0f1a; --panel:#121829; --line:#24304d; --text:#e8ecf5; --muted:#93a0bd; --accent:#7c5cff; --gold:#ffc400; --green:#3ecf8e; --amber:#ffb46b; --blue:#6fa8ff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:14.5px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:16px; }
+  .preview { background:#2a2140; border:1px solid var(--accent); border-radius:10px; padding:6px 10px; font-size:12.5px; margin-bottom:10px; }
+  h1 { margin:0; font-size:19px; } .lead { color:var(--muted); margin:4px 0 12px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .tab { background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:999px; padding:6px 12px; cursor:pointer; font:inherit; font-size:13px; }
+  .tab.on { border-color:var(--accent); background:#1d1840; }
+  .grid { display:grid; grid-template-columns:320px 1fr; gap:14px; }
+  @media (max-width:800px){ .grid { grid-template-columns:1fr; } }
+  .tray { display:flex; flex-direction:column; gap:8px; }
+  .blk { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--c,#7c5cff); border-radius:10px; padding:8px 10px; cursor:grab; user-select:none; }
+  .blk b { display:block; font-size:13.5px; } .blk small { color:var(--muted); font-size:12px; display:block; }
+  .st { font-size:10.5px; border-radius:999px; padding:0 6px; border:1px solid; margin-left:4px; }
+  .st.partner { color:var(--green); border-color:var(--green); } .st.talks { color:var(--amber); border-color:var(--amber); } .st.idea { color:var(--blue); border-color:var(--blue); }
+  .add { float:right; background:none; border:1px solid var(--line); color:var(--text); border-radius:6px; cursor:pointer; font:inherit; padding:0 6px; }
+  .cal { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px; }
+  .months { display:grid; grid-template-columns:repeat(12,1fr); gap:3px; font-size:11px; color:var(--muted); text-align:center; margin-bottom:6px; }
+  .lane { display:grid; grid-template-columns:repeat(48,1fr); gap:2px 0; min-height:46px; border:1px dashed var(--line); border-radius:8px; padding:4px; margin-bottom:6px; position:relative; }
+  .lane.over { border-color:var(--accent); background:#161a33; }
+  .lane .ph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12px; pointer-events:none; }
+  .placed { background:var(--c); color:#0b0f1a; border-radius:6px; padding:3px 6px; font-size:11.5px; font-weight:600; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; cursor:pointer; }
+  .sum { display:flex; flex-wrap:wrap; gap:16px; margin-top:10px; } .sum div { font-size:13px; } .sum strong { font-size:18px; display:block; }
+  .note { color:var(--muted); font-size:12.5px; margin-top:10px; }
+  .btn { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:9px 14px; font:600 14px system-ui,sans-serif; cursor:pointer; text-decoration:none; display:inline-block; margin-top:10px; }
+  select { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; font:inherit; font-size:12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="preview">Preview for Sunny: not linked anywhere yet. Blocks marked "In talks" or "Idea" are not offered yet and would stay hidden from students until confirmed.</div>
+  <h1>Plan your time abroad</h1>
+  <p class="lead">Pick short programs, study tours and semesters at our partner universities, then drag them onto your year to build your own plan. Our counsellors confirm dates and fit with each university.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid">
+    <div class="tray" id="tray"></div>
+    <div>
+      <div class="cal">
+        <div class="months" id="months"></div>
+        <div id="lanes"></div>
+        <div class="sum" id="sum"></div>
+      </div>
+      <p class="note">Drag a block onto a month (or press + to add it to the next free spot). Click a placed block to remove it. Dates are set with each university; this is your plan to talk through with a counsellor.</p>
+      <a class="btn" href="https://rajaratnams.wixsite.com/global-educare-allia/contact" target="_top">Talk to a counsellor about my plan</a>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  // weeks: length; status: partner (GEA partner), talks (in talks), idea (not set up yet)
+  const BLOCKS = [
+    // Asia to North America
+    { id:'twu', country:'Canada', path:'na', c:'#3ecf8e', name:'Semester at Trinity Western University', where:'Langley, Canada', weeks:16, status:'partner', note:'Semester abroad; credits arranged with your home university' },
+    { id:'letu', country:'USA', path:'na', c:'#3ecf8e', name:'Semester at LeTourneau University', where:'Texas, USA', weeks:16, status:'partner', note:'Semester abroad, by program' },
+    { id:'ubc-pp', country:'Canada', path:'na', c:'#ffb46b', name:'Public policy short program at UBC', where:'Vancouver, Canada', weeks:2, status:'talks', note:'For policy students from Singapore, Thailand or Hong Kong' },
+    // North America to Asia
+    { id:'luct-sem', country:'Malaysia', path:'asia', c:'#3ecf8e', name:'Semester at Limkokwing (LUCT)', where:'Cyberjaya, Malaysia', weeks:16, status:'partner', note:'Creative technology, design, business' },
+    { id:'au-sem', country:'Thailand', path:'asia', c:'#3ecf8e', name:'Semester at Assumption University', where:'Bangkok, Thailand', weeks:16, status:'partner', note:'Business and more, taught in English' },
+    { id:'acj-week', country:'India', path:'asia', c:'#ffb46b', name:'Media and markets week at ACJ', where:'Chennai, India', weeks:1, status:'talks', note:'Journalism training, incl. a Bloomberg Terminal' },
+    { id:'luct-month', country:'Malaysia', path:'asia', c:'#6fa8ff', name:'Creative tech month at LUCT', where:'Cyberjaya, Malaysia', weeks:4, status:'idea', note:'Short program for visiting students' },
+    // Asia study tour (multi-country)
+    { id:'tour-th', country:'Thailand', path:'tour', c:'#3ecf8e', name:'2 weeks in Thailand', where:'Assumption University, Bangkok', weeks:2, status:'partner', note:'Part of a multi-country tour' },
+    { id:'tour-my', country:'Malaysia', path:'tour', c:'#3ecf8e', name:'2 weeks in Malaysia', where:'LUCT, Cyberjaya', weeks:2, status:'partner', note:'Part of a multi-country tour' },
+    { id:'tour-bali', country:'Indonesia', path:'tour', c:'#6fa8ff', name:'2 weeks in Bali', where:'Indonesia', weeks:2, status:'idea', note:'Needs a partner institution' },
+    { id:'tour-hk', country:'Hong Kong', path:'tour', c:'#6fa8ff', name:'2 weeks in Hong Kong', where:'Hong Kong', weeks:2, status:'idea', note:'Needs a partner institution' },
+    // Interest-focused short programs
+    { id:'design-pune', country:'Malaysia', path:'short', c:'#6fa8ff', name:'Design short program', where:'Symbiosis Pune students at LUCT, Malaysia', weeks:2, status:'idea', note:'Fine arts and design' },
+    { id:'thai-acj', country:'India', path:'short', c:'#ffb46b', name:'Thai students to ACJ', where:'Chennai, India', weeks:1, status:'talks', note:'One-week training program' },
+    { id:'ubc-pp2', country:'Canada', path:'short', c:'#ffb46b', name:'Public policy at UBC', where:'Vancouver, Canada', weeks:2, status:'talks', note:'Policy students from Singapore, Thailand or Hong Kong' },
+  ];
+  const PATHS = [['all','All'],['na','From Asia to Canada & USA'],['asia','From North America to Asia'],['tour','Asia study tour'],['short','Interest short programs']];
+  const STATUS = { partner:'Partner', talks:'In talks', idea:'Idea' };
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const LANES = 3, SLOTS = 48; // 4 slots a month, ~1 week each
+  let path = 'all';
+  const plan = []; // {id, lane, start}
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const B = id => BLOCKS.find(b => b.id === id);
+
+  $('tabs').innerHTML = PATHS.map(([k, l]) => `<button class="tab${k === path ? ' on' : ''}" data-p="${k}">${l}</button>`).join('');
+  $('tabs').onclick = e => { const k = e.target.dataset.p; if (!k) return; path = k; document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.p === k)); tray(); };
+  $('months').innerHTML = MONTHS.map(m => `<div>${m}</div>`).join('');
+
+  function tray() {
+    $('tray').innerHTML = BLOCKS.filter(b => path === 'all' || b.path === path).map(b => `<div class="blk" draggable="true" data-id="${b.id}" style="--c:${b.c}">
+      <button class="add" data-add="${b.id}" title="Add to my plan">+</button>
+      <b>${esc(b.name)}<span class="st ${b.status}">${STATUS[b.status]}</span></b><small>${esc(b.where)} · ${b.weeks} week${b.weeks > 1 ? 's' : ''}</small><small>${esc(b.note)}</small></div>`).join('');
+    $('tray').querySelectorAll('.blk').forEach(el => el.ondragstart = e => e.dataTransfer.setData('text/plain', el.dataset.id));
+    $('tray').querySelectorAll('[data-add]').forEach(el => el.onclick = () => { const s = freeSpot(B(el.dataset.add).weeks); if (s) { plan.push({ id: el.dataset.add, ...s }); draw(); } });
+  }
+  const used = (lane, a, len) => plan.some(p => p.lane === lane && a < p.start + B(p.id).weeks && p.start < a + len);
+  function freeSpot(len) { for (let l = 0; l < LANES; l++) for (let s = 0; s + len <= SLOTS; s++) if (!used(l, s, len)) return { lane: l, start: s }; return null; }
+
+  function draw() {
+    $('lanes').innerHTML = Array.from({ length: LANES }, (_, l) => `<div class="lane" data-lane="${l}">${plan.filter(p => p.lane === l).length ? '' : '<div class="ph">Drop here</div>'}${plan.filter(p => p.lane === l).map((p, i) => { const b = B(p.id); return `<div class="placed" style="--c:${b.c};grid-column:${p.start + 1} / span ${Math.min(b.weeks, SLOTS - p.start)}" data-rm="${plan.indexOf(p)}" title="${esc(b.name)} (click to remove)">${esc(b.weeks < 6 ? b.country : b.name)}</div>`; }).join('')}</div>`).join('');
+    $('lanes').querySelectorAll('.lane').forEach(el => {
+      el.ondragover = e => { e.preventDefault(); el.classList.add('over'); };
+      el.ondragleave = () => el.classList.remove('over');
+      el.ondrop = e => { e.preventDefault(); el.classList.remove('over'); const id = e.dataTransfer.getData('text/plain'); const b = B(id); if (!b) return;
+        const r = el.getBoundingClientRect(); let s = Math.floor((e.clientX - r.left) / r.width * SLOTS); s = Math.max(0, Math.min(SLOTS - b.weeks, s));
+        const lane = +el.dataset.lane; if (used(lane, s, b.weeks)) { const f = freeSpot(b.weeks); if (!f) return; plan.push({ id, ...f }); } else plan.push({ id, lane, start: s }); draw(); };
+    });
+    $('lanes').querySelectorAll('[data-rm]').forEach(el => el.onclick = () => { plan.splice(+el.dataset.rm, 1); draw(); });
+    const weeks = plan.reduce((t, p) => t + B(p.id).weeks, 0);
+    const places = [...new Set(plan.map(p => B(p.id).country))];
+    const notYet = plan.filter(p => B(p.id).status !== 'partner').length;
+    $('sum').innerHTML = `<div><strong>${weeks}</strong>weeks abroad</div><div><strong>${places.length}</strong>${places.length === 1 ? 'country' : 'countries'}${places.length ? ': ' + esc(places.join(', ')) : ''}</div><div><strong>${plan.length}</strong>programs</div>${notYet ? `<div style="color:var(--amber)"><strong>${notYet}</strong>not confirmed yet</div>` : ''}`;
+  }
+  tray(); draw();
+})();
+</script>
+</body>
+</html>

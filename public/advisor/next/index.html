@@ -214,7 +214,7 @@
     // 8 Semester abroad
     () => {
       main.innerHTML = `<p class="q">Add a semester abroad?</p>
-        <section class="card"><p>Spending a semester in another country builds the international experience employers look for. Depending on your program, a semester in Thailand or a short program with one of our other partners may be possible. Our counsellors check what fits your course.</p></section>
+        <section class="card"><p>Spending a semester in another country builds the international experience employers look for. Depending on your program, a semester in Thailand or a short program with one of our other partners may be possible. Our counsellors check what fits your course.</p><a class="btn" href="/advisor/abroad/">Plan my time abroad</a></section>
         <section class="card"><h2>You're all set to talk to us</h2><p>${esc(S.program ? S.program.program : '')} · ${esc(S.country)} · from ${esc(S.home)}</p>
         <p>${esc((BANK.A8 || {}).answer || '')}</p>
         <div class="row"><a class="btn" href="${BOOK}" target="_top">Talk to a counsellor</a><button class="btn ghost" id="again">Start again</button></div></section>
