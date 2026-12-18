@@ -816,9 +816,9 @@ body:has(#flow-ticker:not([hidden])) .footer-ui-bar { display:none; }
 
 
 /* Market reference strip (preview ?mk): sits under the category cards; things below it move down by its height */
-#mk-tape{position:fixed;left:0;right:0;z-index:30;height:62px;overflow:hidden;background:rgba(12,18,32,.72);border-top:1px solid rgba(94,231,255,.18);border-bottom:1px solid rgba(94,231,255,.18)}
-#mk-tape .tradingview-widget-container{height:46px}
-#mk-tape .mk-note{position:absolute;right:10px;bottom:2px;font:10px system-ui,sans-serif;color:#7d8aa5;pointer-events:none}
+#mk-tape{position:fixed;left:0;right:0;z-index:30;height:66px;overflow:hidden;background:rgba(12,18,32,.72);border-top:1px solid rgba(94,231,255,.18);border-bottom:1px solid rgba(94,231,255,.18)}
+#mk-tape .tradingview-widget-container{height:52px;overflow:hidden}
+#mk-tape .mk-note{position:absolute;right:10px;top:52px;line-height:12px;font:10px system-ui,sans-serif;color:#7d8aa5;pointer-events:none}
 html.mk .movers{top:calc(160px + var(--mk-shift,46px))}
 html.mk .insight-rail{margin-top:var(--mk-shift,46px)}
 html.mk #floatingScrollBtn{margin-top:var(--mk-shift,46px) !important}
