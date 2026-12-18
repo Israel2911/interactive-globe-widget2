@@ -84,7 +84,10 @@
     M.updateMatrixWorld(true); inv.copy(M.matrixWorld).invert();
     tiles = src.map(function (c) {
       var m = c.clone(); m.material = c.material;
-      if (!isProg(c) && c.material && c.material.clone) { m.material = c.material.clone(); m.material.transparent = true; m.material.opacity = 0.28; m.material.depthWrite = false; } // empty slots show as glass so the cube keeps its shape m.userData = Object.assign({}, c.userData, { inMatrix: true });
+      if (!isProg(c)) { // empty slots show as glass with lit edges, so the whole Rubik's cube keeps its shape
+        m.material = new THREE.MeshBasicMaterial({ color: 0x1b4f72, transparent: true, opacity: 0.35, depthWrite: false });
+        m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: 0x5ee7ff, transparent: true, opacity: 0.75 })));
+      } m.userData = Object.assign({}, c.userData, { inMatrix: true });
       var wp = new THREE.Vector3(); c.getWorldPosition(wp);
       m.position.copy(wp.applyMatrix4(inv));
       var ws = new THREE.Vector3(); c.getWorldScale(ws); m.scale.copy(ws);
