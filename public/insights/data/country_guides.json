@@ -139,13 +139,6 @@
      "url": "https://calbaptist.edu/financial-aid/undergraduate/"
     },
     {
-     "label": "St. Mary's University (San Antonio)",
-     "value": "$38,404 tuition a year",
-     "note": "2026-27 undergraduate tuition ($19,202 a semester for 12–18 credit hours), plus $1,478 in fees.",
-     "source": "St. Mary's University: cost and aid",
-     "url": "https://www.stmarytx.edu/campuslife/student-services/business-office/tuition/2026-2027-tuition-and-fees/"
-    },
-    {
      "label": "LeTourneau University (Longview)",
      "value": "$19,372 tuition a semester",
      "note": "2026-27 rate for 12–18 credit hours.",
@@ -160,13 +153,6 @@
      "note": "Room and board for 2026-27 ($6,740 for a private room).",
      "source": "LeTourneau: tuition and fees",
      "url": "https://www.letu.edu/offices/administration-finance/financial-aid/tuition-fees-trad.html"
-    },
-    {
-     "label": "Meal plans at St. Mary's University",
-     "value": "$2,384 – $2,718 a semester",
-     "note": "2026-27 residential meal plans (Rattler 5 and Rattler 7).",
-     "source": "St. Mary's University: 2026-2027 tuition and fees",
-     "url": "https://law.stmarytx.edu/?p=3724"
     }
    ],
    "living": [
@@ -193,6 +179,26 @@
     {
      "title": "Paperwork",
      "text": "Keep your passport, visa, I-20 and enrolment valid at all times, and get your I-20 signed by your school's designated official before travelling abroad. You only need a Social Security number if you take a job."
+    }
+   ],
+   "parked": [
+    {
+     "label": "St. Mary's University (San Antonio)",
+     "value": "$38,404 tuition a year",
+     "note": "2026-27 undergraduate tuition ($19,202 a semester for 12–18 credit hours), plus $1,478 in fees.",
+     "source": "St. Mary's University: cost and aid",
+     "url": "https://www.stmarytx.edu/campuslife/student-services/business-office/tuition/2026-2027-tuition-and-fees/",
+     "section": "costs",
+     "reason": "MOU in progress; put back when signed (Sunny, 18 Dec 2026)"
+    },
+    {
+     "label": "Meal plans at St. Mary's University",
+     "value": "$2,384 – $2,718 a semester",
+     "note": "2026-27 residential meal plans (Rattler 5 and Rattler 7).",
+     "source": "St. Mary's University: 2026-2027 tuition and fees",
+     "url": "https://law.stmarytx.edu/?p=3724",
+     "section": "housing",
+     "reason": "MOU in progress; put back when signed (Sunny, 18 Dec 2026)"
     }
    ]
   },

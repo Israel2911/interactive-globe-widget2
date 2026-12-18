@@ -226,9 +226,13 @@ const ukContent = [
   null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null
 ];
 
+// Entries with hidden: true stay on file but are not shown to anyone (e.g. a partner whose MOU isn't signed yet).
+// Remove "hidden: true" from an entry to switch it back on.
+const shown = arr => { const v = arr.filter(x => x && !x.hidden); while (v.length < arr.length) v.push(null); return v; };
+
 const usaContent = [
-  { university: "St. Mary's University", logo: "https://static.wixstatic.com/media/d77f36_8fda624fd9634997a589119b22051ac8~mv2.png", programName: "STEM\nPrograms", programLink: "https://www.stmarytx.edu/academics/programs/computer-science/", applyLink: "https://www.globaleducarealliance.com/6?partner=StMarysUniversity" },
-  { university: "St. Mary's University", logo: "https://static.wixstatic.com/media/d77f36_8fda624fd9634997a589119b22051ac8~mv2.png", programName: "Int'l Services", programLink: "https://www.stmarytx.edu/campuslife/international/", applyLink: "https://www.globaleducarealliance.com/6?partner=StMarysUniversity" },
+  { hidden: true, hiddenReason: "MOU in progress; switch on when signed (Sunny, 18 Dec 2026)", university: "St. Mary's University", logo: "https://static.wixstatic.com/media/d77f36_8fda624fd9634997a589119b22051ac8~mv2.png", programName: "STEM\nPrograms", programLink: "https://www.stmarytx.edu/academics/programs/computer-science/", applyLink: "https://www.globaleducarealliance.com/6?partner=StMarysUniversity" },
+  { hidden: true, hiddenReason: "MOU in progress; switch on when signed (Sunny, 18 Dec 2026)", university: "St. Mary's University", logo: "https://static.wixstatic.com/media/d77f36_8fda624fd9634997a589119b22051ac8~mv2.png", programName: "Int'l Services", programLink: "https://www.stmarytx.edu/campuslife/international/", applyLink: "https://www.globaleducarealliance.com/6?partner=StMarysUniversity" },
   { university: "California Baptist University", logo: "https://static.wixstatic.com/shapes/d77f36_efa51305eeef47e2b02a13e35d17e251.svg", programName: "STEM\nDegrees", programLink: "https://calbaptist.edu/admissions-aid/international/stem", applyLink: "https://www.globaleducarealliance.com/6?partner=CaliforniaBaptistUniversity" },
   { university: "California Baptist University", logo: "https://static.wixstatic.com/shapes/d77f36_efa51305eeef47e2b02a13e35d17e251.svg", programName: "Int'l Exchange", programLink: "https://calbaptist.edu/admissions-aid/international/international-programs/", applyLink: "https://www.globaleducarealliance.com/6?partner=CaliforniaBaptistUniversity" },
   { university: "LeTourneau University", logo: "https://static.wixstatic.com/media/d77f36_2f89b58cab8349eabfafae4ee16e68a2~mv2.png", programName: "Aviation", programLink: "https://www.letu.edu/academics/aviation/index.html", applyLink: "https://www.globaleducarealliance.com/6?partner=LeTourneauUniversity" },
@@ -488,7 +492,7 @@ app.get("/api/globe-data", (req, res) => {
     newThailandContent: newThailandContent.map(encryptLinksInObject),
     canadaContent: canadaContent.map(encryptLinksInObject),
     ukContent: ukContent.map(encryptLinksInObject),
-    usaContent: usaContent.map(encryptLinksInObject),
+    usaContent: shown(usaContent).map(encryptLinksInObject),
     indiaContent: indiaContent.map(encryptLinksInObject),
     singaporeContent: singaporeContent.map(encryptLinksInObject),
     malaysiaContent: malaysiaContent.map(encryptLinksInObject),
@@ -603,7 +607,7 @@ app.get("/api/applications/notifications", requireAuth, (req, res) => {
 const { makeAdvisorHandler } = require("./advisor");
 const PARTNER_CONTENT = {
   Europe: europeContent, Thailand: newThailandContent, Canada: canadaContent, UK: ukContent,
-  USA: usaContent, India: indiaContent, Singapore: singaporeContent, Malaysia: malaysiaContent,
+  USA: shown(usaContent), India: indiaContent, Singapore: singaporeContent, Malaysia: malaysiaContent,
 };
 // Optional AI chat (off unless ANTHROPIC_API_KEY is set; not used by default).
 app.post("/api/advisor/chat", noCache, requireAuth, makeAdvisorHandler(PARTNER_CONTENT));
