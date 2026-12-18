@@ -50,7 +50,7 @@ const calc=()=>{const a=Math.max(0,+$('amt').value||0),f=$('cur').value;
  $('note').textContent=`Rates from ${R.source}, ${new Date(R.date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}.`;};
 $('amt').addEventListener('input',calc);$('cur').addEventListener('change',calc);
 const B=[['b-time','p-time'],['b-rate','p-rate']];
-const open=k=>B.forEach(([b,p])=>{$(p).hidden=p!==k;$(b).setAttribute('aria-expanded',p===k);});
+const open=k=>{B.forEach(([b,p])=>{$(p).hidden=p!==k;$(b).setAttribute('aria-expanded',p===k);});document.documentElement.classList.toggle('gea-pan-open',!!k);};
 B.forEach(([b,p])=>$(b).addEventListener('click',()=>open($(p).hidden?p:null)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const x=B.find(([,p])=>!$(p).hidden);if(x){open(null);$(x[0]).focus();}}});
 document.addEventListener('pointerdown',e=>{if(e.target!==host)open(null);});

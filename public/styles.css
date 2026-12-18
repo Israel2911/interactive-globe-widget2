@@ -813,3 +813,6 @@ body:has(#flow-ticker:not([hidden])) .footer-ui-bar { display:none; }
 @media (max-height:560px) and (orientation:landscape) {
   .country-panel{bottom:calc(84px + env(safe-area-inset-bottom,0px));max-height:calc(100vh - 190px);left:auto;right:8px;width:min(360px,48vw)}
 }
+
+/* While the clock or converter is open, the stock cards step aside so nothing overlaps; they come back when it closes */
+html.gea-pan-open .movers{visibility:hidden}
