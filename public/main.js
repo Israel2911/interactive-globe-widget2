@@ -2064,7 +2064,7 @@ function highlightAdvisorPicks(names) {
     if (!highlightAdvisorPicks._home) highlightAdvisorPicks._home = { target: t0.clone(), dist: camera.position.clone().sub(t0).length() };
     const out = p.clone().normalize(); if (out.lengthSq() < 1e-6) out.copy(camera.position).normalize();
     out.y = Math.max(-0.6, Math.min(0.6, out.y)); out.normalize();
-    const c0 = camera.position.clone(), c1 = p.clone().add(out.multiplyScalar(0.5));
+    const c0 = camera.position.clone(), c1 = p.clone().add(out.multiplyScalar(0.8));
     if (controls) { const was = controls.autoRotate; controls.autoRotate = false; highlightAdvisorPicks._was = (highlightAdvisorPicks._was === undefined ? was : highlightAdvisorPicks._was); }
     const st = { k: 0 };
     const step = () => { const tt = t0.clone().lerp(p, st.k); camera.position.copy(c0.clone().lerp(c1, st.k)); if (controls) controls.target.copy(tt); camera.lookAt(tt); };
