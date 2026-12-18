@@ -31,7 +31,10 @@
   function layout(ms) {
     var n = tiles.length; if (!n) return;
     var f = frame();
-    var usableW = f.w * (innerWidth < 700 ? 0.86 : 0.5), usableH = f.h * 0.5;
+    var wide = innerWidth >= 900;
+    var usableW = f.w * (wide ? 0.46 : 0.86), usableH = f.h * 0.42;
+    // keep clear of Unlock Scroll at the top; when a cube is open on a wide screen, sit left of the university card
+    var offY = -f.h * 0.07, offX = (expanded >= 0 && wide) ? -f.w * 0.14 : 0;
     if (expanded < 0) {
       var cols = Math.max(1, Math.min(n, Math.ceil(Math.sqrt(n * (usableW / usableH)))));
       var rows = Math.ceil(n / cols);
@@ -39,8 +42,8 @@
       tiles.forEach(function (t, i) {
         var r = Math.floor(i / cols), c = i % cols, inRow = Math.min(cols, n - r * cols);
         var x = (c - (inRow - 1) / 2) * cell, y = ((rows - 1) / 2 - r) * cell;
-        tween(t.mesh.position, { x: x, y: y, z: 0 }, ms);
-        var s = (cell * 0.78) / vortexCubeSize; tween(t.mesh.scale, { x: s, y: s, z: s }, ms);
+        tween(t.mesh.position, { x: x + offX, y: y + offY, z: 0 }, ms);
+        var s = (cell * 0.74) / vortexCubeSize; tween(t.mesh.scale, { x: s, y: s, z: s }, ms);
       });
     } else {
       // the opened cube comes forward in the middle; the others make room in a row above and down the sides
@@ -48,7 +51,7 @@
       var others = tiles.filter(function (t, i) { return i !== expanded; });
       var small = Math.min(big * 0.42, usableW / Math.max(4, Math.ceil(others.length / 2) + 1));
       var t0 = tiles[expanded];
-      tween(t0.mesh.position, { x: 0, y: -small * 0.35, z: big * 0.35 }, ms);
+      tween(t0.mesh.position, { x: offX, y: offY - small * 0.35, z: big * 0.35 }, ms);
       var sb = big / vortexCubeSize; tween(t0.mesh.scale, { x: sb, y: sb, z: sb }, ms);
       var topCount = Math.min(others.length, Math.max(3, Math.floor((big + 2 * small) / small)));
       others.forEach(function (t, k) {
@@ -56,7 +59,7 @@
         if (k < topCount) { x = (k - (topCount - 1) / 2) * small * 1.15; y = big / 2 + small * 0.9; }
         else { var j = k - topCount, side = j % 2 ? 1 : -1, lvl = Math.floor(j / 2);
                x = side * (big / 2 + small * 1.0); y = big / 2 - small * 0.4 - lvl * small * 1.15; }
-        tween(t.mesh.position, { x: x, y: y, z: -small * 0.2 }, ms);
+        tween(t.mesh.position, { x: x + offX, y: y + offY, z: -small * 0.2 }, ms);
         var s = (small * 0.8) / vortexCubeSize; tween(t.mesh.scale, { x: s, y: s, z: s }, ms);
       });
     }

@@ -835,3 +835,8 @@ html.mk #floatingScrollBtn{margin-top:var(--mk-shift,46px) !important}
 #mx-bar button{background:#7c5cff;color:#fff;border:0;border-radius:999px;padding:7px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
 .mx-signin{margin-top:8px}
 @media (max-width:640px){#mx-bar .mx-hint{display:none}#mx-bar{bottom:calc(140px + env(safe-area-inset-bottom,0px))}}
+/* matrix preview: the university card sits beside the opened cube instead of covering the screen */
+html.mx .info-panel-overlay{background:transparent!important;pointer-events:none;justify-content:flex-end!important;align-items:center!important;padding-right:24px}
+html.mx .info-panel{pointer-events:auto;max-height:68vh;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+html.mx .info-panel button[disabled]{opacity:.38;cursor:not-allowed;filter:grayscale(1)}
+@media (max-width:899px){html.mx .info-panel-overlay{justify-content:center!important;align-items:flex-end!important;padding:0 8px 150px}html.mx .info-panel{max-height:45vh;width:100%}}
