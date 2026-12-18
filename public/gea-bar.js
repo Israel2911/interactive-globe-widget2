@@ -5,7 +5,7 @@ if(document.getElementById('gea-bar'))return;
 const host=document.createElement('div');host.id='gea-bar';
 const root=host.attachShadow({mode:'open'});
 root.innerHTML=`<style>
-.gw{--bg:#fff;--ink:#101418;--mut:#55606c;--line:#dfe3e7;--day:#ffd84a;--night:#101418;color-scheme:light;position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;width:min(300px,calc(100vw - 32px));color:var(--ink);font:14px/1.4 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.gw{--bg:#fff;--ink:#101418;--mut:#55606c;--line:#dfe3e7;--day:#ffd84a;--night:#101418;color-scheme:light;position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:min(300px,calc(100vw - 32px));color:var(--ink);font:14px/1.4 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .gw *{box-sizing:border-box;min-width:0}.gw [hidden]{display:none!important}
 .gw .bar{display:flex;width:max-content;max-width:100%;background:var(--bg);border-radius:8px;box-shadow:0 2px 10px #10141833}
 .gw button{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font:600 13px Manrope,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
