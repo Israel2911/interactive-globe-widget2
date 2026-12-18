@@ -111,7 +111,7 @@ def main():
     chips = []
     for name, flag in FLAGS:
         if name in sw_names:
-            chips.append(f'      <a class="gei-flag" href="study-in-{slug(name)}/">{flag_img(flag)} {e(name)}</a>')
+            chips.append(f'      <a class="gei-flag" href="/insights/study-in-{slug(name)}/">{flag_img(flag)} {e(name)}</a>')
         else:
             chips.append(f'      <span class="gei-flag soon" title="Guide being updated">{flag_img(flag)} {e(name)} <small>soon</small></span>')
     template = re.sub(r'<!--FLAGS-->.*?<!--/FLAGS-->', lambda m: '<!--FLAGS-->\n' + '\n'.join(chips) + '\n<!--/FLAGS-->', template, count=1, flags=re.S)
