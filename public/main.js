@@ -2049,7 +2049,10 @@ function highlightAdvisorPicks(names) {
   try {
     // Face the matched university's country cube (university cubes float inside the globe).
     const groups = { Europe: europeSubCubes, Thailand: newThailandSubCubes, Canada: canadaSubCubes, UK: ukSubCubes, USA: usaSubCubes, India: indiaSubCubes, Singapore: singaporeSubCubes, Malaysia: malaysiaSubCubes };
-    const country = Object.keys(groups).find(k => groups[k].includes(all[0]));
+    // Fly to the advisor's first-ranked match (names arrive in rank order), not whichever cube comes first in our list.
+    const firstName = wanted.find(w => all.some(c => c.userData.university.trim().toLowerCase() === w));
+    const firstCube = all.find(c => c.userData.university.trim().toLowerCase() === firstName) || all[0];
+    const country = Object.keys(groups).find(k => groups[k].includes(firstCube));
     if (window.__advisorMinimize) window.__advisorMinimize();
     if (country && typeof openCountryCube === 'function') openCountryCube(country); // open the cube so the matched programs show
     // Aim at the country's program cube itself (the middle of its university tiles), not its label on the map.
