@@ -2040,8 +2040,10 @@ function highlightAdvisorPicks(names) {
     const country = Object.keys(groups).find(k => groups[k].includes(all[0]));
     if (window.__advisorMinimize) window.__advisorMinimize();
     if (country && typeof openCountryCube === 'function') openCountryCube(country); // open the cube so the matched programs show
-    const anchor = (country && countryBlocks[country]) || meshes[0];
-    const p = new THREE.Vector3(); anchor.getWorldPosition(p);
+    // Aim at the country's program cube itself (the middle of its university tiles), not its label on the map.
+    const p = new THREE.Vector3(), v = new THREE.Vector3(); let n = 0;
+    (country ? groups[country] : all).filter(Boolean).forEach(c => { c.getWorldPosition(v); p.add(v); n++; });
+    if (n) p.divideScalar(n); else meshes[0].getWorldPosition(p);
     // Turn the camera (up/down as well as around) so the opened country cube faces the viewer, a little closer in.
     const t = controls && controls.target ? controls.target.clone() : new THREE.Vector3();
     const r0 = camera.position.clone().sub(t), dist = r0.length();
