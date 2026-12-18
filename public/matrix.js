@@ -195,6 +195,15 @@
     if (country && openMatrix(country)) ev.stopImmediatePropagation();
   }, true);
   addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && M) closeMatrix(false); });
+  // Signed in while a cube is open (on the Wix page the sign-in happens in place): refresh the card so its links unlock,
+  // with the cube and the student's matches still where they were.
+  addEventListener('message', function (ev) {
+    if (!ev.data || ev.data.type !== 'SSO_TOKEN') return;
+    var tries = 0, wait = setInterval(function () {
+      if (++tries > 20) { clearInterval(wait); return; }
+      if (authStatus && authStatus.isAuthenticated) { clearInterval(wait); if (M && expanded >= 0) showCard(tiles[expanded].data); }
+    }, 500);
+  });
   addEventListener('resize', function () { if (M) layout(0); });
 
   // ---- study match: blink the country outline with its cubes --------------------------------------------
