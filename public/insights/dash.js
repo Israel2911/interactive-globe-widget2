@@ -24,7 +24,10 @@
     redraw() { Object.keys(draws).forEach(run); },
     setLink(id) { try { history.replaceState(null, '', '/insights/' + (id === 'overview' ? '' : id + '/')); } catch (e) {} }
   };
-  Promise.all(SOURCES.map(s => fetch('data/' + s + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j !== null) store[s] = j; }).catch(() => {})))
+  const NEXT = /[?&]next\b/.test(location.search); // preview: ?next reads data/<name>.next.json where one exists
+  const get = s => fetch('data/' + s + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null);
+  const getNext = s => fetch('data/' + s + '.next.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null).then(j => j !== null ? j : get(s));
+  Promise.all(SOURCES.map(s => (NEXT ? getNext(s) : get(s)).then(j => { if (j !== null) store[s] = j; }).catch(() => {})))
     .then(() => { ready = true; window.dash.redraw(); });
   let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => window.dash.redraw(), 200); });
 })();

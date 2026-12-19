@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-19",
  "rules": "Every record needs an https source (partner fee sheets cite the partner document). Records or files older than 120 days are flagged for re-checking.",
  "files": [
   {
@@ -42,7 +42,7 @@
    "file": "country_guides.json",
    "records": 1,
    "withLinks": 1,
-   "updated": "2026-12-11"
+   "updated": "2026-12-18"
   },
   {
    "file": "country_guides_full.json",
@@ -99,6 +99,12 @@
    "updated": "2026-12-07"
   },
   {
+   "file": "policy.next.json",
+   "records": 12,
+   "withLinks": 12,
+   "updated": "2026-12-19"
+  },
+  {
    "file": "sectors.json",
    "records": 9,
    "withLinks": 9,
@@ -109,6 +115,12 @@
    "records": 32,
    "withLinks": 32,
    "updated": "2026-12-07"
+  },
+  {
+   "file": "sources.next.json",
+   "records": 36,
+   "withLinks": 36,
+   "updated": "2026-12-19"
   },
   {
    "file": "study_work.json",
