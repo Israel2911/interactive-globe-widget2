@@ -1908,7 +1908,23 @@ function escHtml(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c =>
 function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
 function fmtDate(d) { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }); }
 
-function renderInsightRail(points) {
+// Repo-hosted insight cards (agents update data/globe-insights.json via GitHub). ?next previews the .next file.
+window.__repoInsights = false;
+(async () => {
+  const next = /[?&]next\b/.test(location.search);
+  if (!next) return;
+  try {
+    const r = await fetch('/data/globe-insights.next.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const pts = await r.json();
+    if (!Array.isArray(pts) || !pts.length) return;
+    window.__repoInsights = true;
+    const go = () => renderInsightRail(pts, true);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  } catch (e) {}
+})();
+function renderInsightRail(points, fromRepo) {
+  if (window.__repoInsights && !fromRepo) return;
   const rail = document.getElementById('insight-rail');
   const box = document.getElementById('insight-cards');
   if (!rail || !box || !points.length) return;

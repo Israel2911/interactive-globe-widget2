@@ -1,0 +1,122 @@
+[
+ {
+  "country": "Asia",
+  "card": "Studying closer to home",
+  "title": "Growth is shifting to study within Asia",
+  "detail": "QS expects more of the growth in student mobility to happen inside Asia rather than to the Big Four.",
+  "kind": "opportunity",
+  "source": "QS",
+  "sourceUrl": "https://www.qs.com/insights/shifts-in-asian-intraregional-student-mobility-2026",
+  "asOf": "2026-01-01"
+ },
+ {
+  "country": "Asia",
+  "card": "Studying closer to home",
+  "title": "Big Four share of mobile students falling",
+  "detail": "BONARD projects the Big Four's share of globally mobile students dropping to about half by 2026-27.",
+  "kind": "opportunity",
+  "source": "BONARD via amber",
+  "sourceUrl": "https://amberstudent.com/news/post/international-student-mobility-tilts-towards-asia",
+  "asOf": "2026-10-29"
+ },
+ {
+  "country": "Malaysia",
+  "card": "Momentum",
+  "title": "95,000+ applications in 2025 (+17%)",
+  "detail": "EMGS counts over 95,000 international applications in 2025; the minister puts students hosted at about 175,000.",
+  "kind": "opportunity",
+  "source": "EMGS via Bernama; Higher Education Minister via TVS",
+  "sourceUrl": "https://bernama.com/en/news.php?id=2633310",
+  "asOf": "2026-12-16"
+ },
+ {
+  "country": "Malaysia",
+  "card": "Work after graduating",
+  "title": "EP Foreign Graduate: up to 24 months of work",
+  "detail": "Graduates of Malaysian institutions can apply to work up to two years in eligible sectors, subject to MIDA approval. It can't be extended, so plan the next step early.",
+  "kind": "opportunity",
+  "source": "MIDA guidelines (1 June 2026)",
+  "sourceUrl": "https://www.mida.gov.my/wp-content/uploads/2026/06/Guidelines-EP-Foreign-Graduate_1-June-2026.pdf",
+  "asOf": "2026-06-01"
+ },
+ {
+  "country": "Canada",
+  "card": "Study permits in 2027",
+  "title": "Cap trimmed to 403,000",
+  "detail": "About 150,000 places are for new students; master's and PhD students at public institutions sit outside the cap.",
+  "kind": "plan",
+  "source": "IRCC notice (1 Dec 2026), via CIC News",
+  "sourceUrl": "https://www.cicnews.com/?p=83086",
+  "asOf": "2026-12-01"
+ },
+ {
+  "country": "Canada",
+  "card": "Study permits in 2027",
+  "title": "India–Canada mobility deal",
+  "detail": "Faster study permit processing is planned for eligible students at selected institutions; details still to come from IRCC.",
+  "kind": "opportunity",
+  "source": "Joint statement, Prime Minister of Canada (12 Dec 2026); IRCC comments via Business Standard (16 Dec 2026)",
+  "sourceUrl": "https://www.pm.gc.ca/en/news/statements/2026/12/12/joint-statement-prime-minister-carney-and-prime-minister",
+  "asOf": "2026-12-12"
+ },
+ {
+  "country": "UK",
+  "card": "Work and stay rules",
+  "title": "Graduate visa goes to 18 months",
+  "detail": "Applications from 1 January 2027 get 18 months instead of two years; PhD graduates keep three.",
+  "kind": "plan",
+  "source": "UK Home Office (HC 1333) and Budget 2026, via The PIE News and Times Higher Education; sponsor compliance via Doyle Clayton and The PIE News (3 Dec 2026)",
+  "sourceUrl": "https://thepienews.com/breaking-uk-to-extend-graduate-visa-to-two-years-for-graduates-of-high-compliance-universities/",
+  "asOf": "2026-10-28"
+ },
+ {
+  "country": "UK",
+  "card": "Work and stay rules",
+  "title": "Settlement moves to 10 years",
+  "detail": "From 27 January 2027 most Skilled Workers face a ten-year route to settlement, with some exceptions.",
+  "kind": "plan",
+  "source": "UK Home Office, HC 791 Explanatory Memorandum (10 Dec 2026); Free Movement",
+  "sourceUrl": "https://assets.publishing.service.gov.uk/media/6b1a797a9155be4b7811ed0a/E03741972__HC_791__-_EXPLANATORY_MEMORANDUM__Web_Accessible_.pdf",
+  "asOf": "2026-12-10"
+ },
+ {
+  "country": "USA",
+  "card": "Visas and length of stay",
+  "title": "Four-year stay limit struck down",
+  "detail": "Students who keep their status can still stay for the length of their program.",
+  "kind": "opportunity",
+  "source": "Boundless weekly immigration news (4 Dec 2026)",
+  "sourceUrl": "https://www.boundless.com/blog/boundless-weekly-immigration-news",
+  "asOf": "2026-11-16"
+ },
+ {
+  "country": "USA",
+  "card": "Visas and length of stay",
+  "title": "Extra visa checks, longer waits",
+  "detail": "F, M and J applicants are covered; the State Department advises applying early.",
+  "kind": "plan",
+  "source": "The White House (9 Dec 2026); The PIE News (16 Dec 2026)",
+  "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/protecting-americans-from-foreign-extremism/",
+  "asOf": "2026-12-09"
+ },
+ {
+  "country": "Europe",
+  "card": "Erasmus+ 2027",
+  "title": "Over €5.3 billion for mobility",
+  "detail": "About 1.6 million people expected to be supported; Asian universities can join capacity-building projects (deadline 9 Feb 2027).",
+  "kind": "opportunity",
+  "source": "European Commission (Erasmus+); deadlines via TU Dresden",
+  "sourceUrl": "https://erasmus-plus.ec.europa.eu/node/6084",
+  "asOf": "2026-11-18"
+ },
+ {
+  "country": "Southeast Asia",
+  "card": "Degree recognition",
+  "title": "Philippines joins the Tokyo Convention",
+  "detail": "First Southeast Asian member of UNESCO's Asia-Pacific degree recognition convention, from 1 January 2027.",
+  "kind": "opportunity",
+  "source": "UNESCO (27 Nov 2026); list of parties via NIC-Japan",
+  "sourceUrl": "https://www.unesco.org/en/articles/philippines-becomes-first-southeast-asian-state-party-unescos-asia-pacific-convention-higher",
+  "asOf": "2026-11-16"
+ }
+]
