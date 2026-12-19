@@ -2061,8 +2061,20 @@ function highlightAdvisorPicks(names) {
   if (advisorLit.timer) clearInterval(advisorLit.timer);
   advisorLit.forEach(({ m, i, s }) => { m.material.emissiveIntensity = i; m.scale.setScalar(s); });
   advisorLit = [];
-  const wanted = (names || []).map(n => String(n).trim().toLowerCase()).filter(Boolean);
+  let wanted = (names || []).map(n => String(n).trim().toLowerCase()).filter(Boolean);
   if (!wanted.length) { window.__mxActiveCountry = null; return; } // "Start again" clears the blinking country
+  // Matrix preview: every result must lead to a real cube. If none of the matched universities has a cube on the globe,
+  // route the student to Malaysia (our partner programs there) rather than leaving them with nothing to open.
+  let routedToMalaysia = false;
+  if (document.documentElement.classList.contains('mx')) {
+    const cubes = [...europeSubCubes, ...newThailandSubCubes, ...canadaSubCubes, ...ukSubCubes, ...usaSubCubes, ...indiaSubCubes, ...singaporeSubCubes, ...malaysiaSubCubes];
+    const has = cubes.some(c => c && c.userData && c.userData.university && wanted.includes(c.userData.university.trim().toLowerCase()));
+    if (!has) {
+      wanted = [...new Set(malaysiaSubCubes.filter(c => c && c.userData && c.userData.university && c.userData.university !== 'Unassigned')
+        .map(c => c.userData.university.trim().toLowerCase()))];
+      routedToMalaysia = wanted.length > 0;
+    }
+  }
   const all = [
     ...europeSubCubes, ...newThailandSubCubes, ...canadaSubCubes, ...ukSubCubes,
     ...usaSubCubes, ...indiaSubCubes, ...singaporeSubCubes, ...malaysiaSubCubes
@@ -2102,7 +2114,7 @@ function highlightAdvisorPicks(names) {
       if (controls) controls.autoRotate = false;
       const step = () => { camera.position.copy(t.clone().add(d0.clone().applyQuaternion(new THREE.Quaternion().slerp(qq, st.k)).multiplyScalar(dist))); camera.lookAt(t); };
       if (typeof TWEEN !== 'undefined') new TWEEN.Tween(st).to({ k: 1 }, 1400).easing(TWEEN.Easing.Cubic.InOut).onUpdate(step).start(); else { st.k = 1; step(); }
-      showNotification('Your matches are glowing. Tap the green country to see its programs.', true);
+      showNotification(routedToMalaysia ? 'No partner cube fits every answer yet, so here are our Malaysia options. Tap the green country to see them.' : 'Your matches are glowing. Tap the green country to see its programs.', true);
       return;
     }
     if (country && typeof openCountryCube === 'function') openCountryCube(country); // open the cube so the matched programs show
