@@ -2514,4 +2514,12 @@ document.addEventListener('DOMContentLoaded', function () {
     document.documentElement.style.setProperty('--m2-row', Math.round(b + 8) + 'px');
   };
   addEventListener('resize', setRow); setRow(); setTimeout(setRow, 1500);
+  // Phones held sideways: zoom the camera in so the globe fills the short screen instead of shrinking
+  const fitGlobe = () => {
+    if (typeof camera === 'undefined' || !camera) return;
+    const land = innerHeight < 500 && innerWidth > innerHeight;
+    const z = land ? 1.55 : 1;
+    if (camera.zoom !== z) { camera.zoom = z; camera.updateProjectionMatrix(); }
+  };
+  addEventListener('resize', fitGlobe); setTimeout(fitGlobe, 800); setTimeout(fitGlobe, 3000);
 });

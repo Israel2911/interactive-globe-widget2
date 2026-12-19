@@ -26,6 +26,7 @@
     // the visible width and height at the matrix's distance from the camera
     var d = camera.position.distanceTo(M.position);
     var h = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    h /= (camera.zoom || 1);
     return { w: h * camera.aspect, h: h };
   }
   function layout(ms) {
