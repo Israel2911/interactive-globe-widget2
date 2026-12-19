@@ -861,3 +861,5 @@ html.ix .mover-val.up{text-shadow:0 0 10px rgba(34,197,94,.55)}html.ix .mover-va
 /* Phones held sideways (phone layout): the market strip steps aside so the globe gets the height */
 @media (max-height:500px) and (orientation:landscape){ html.m2 #mk-tape{display:none} }
 @media (max-height:500px) and (orientation:landscape){ html.m2 #gea-bar{zoom:.78} html.m2 .action-bar{left:auto!important;right:10px!important;transform:none!important} html.m2 .action-bar .advisor-btn, html.m2 .action-bar .action-btn{padding:7px 12px;font-size:12.5px} html.m2 .action-bar .action-btn.ghost{width:34px;height:34px} }
+/* Phone layout: while the ⚙ controls are open, "Back to my answers" steps aside so it never covers them */
+html.m2 body.m2-ctrl .advisor-restore{display:none}
