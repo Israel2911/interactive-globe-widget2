@@ -2112,7 +2112,8 @@ function highlightAdvisorPicks(names) {
       d1.y = Math.max(-0.7, Math.min(0.7, d1.y)); d1.normalize();
       const qq = new THREE.Quaternion().setFromUnitVectors(d0, d1), st = { k: 0 };
       if (controls) controls.autoRotate = false;
-      const step = () => { camera.position.copy(t.clone().add(d0.clone().applyQuaternion(new THREE.Quaternion().slerp(qq, st.k)).multiplyScalar(dist))); camera.lookAt(t); };
+      const endDist = Math.max(dist * 0.7, GLOBE_RADIUS * 2.1); // ease in toward the country, still outside the globe
+      const step = () => { camera.position.copy(t.clone().add(d0.clone().applyQuaternion(new THREE.Quaternion().slerp(qq, st.k)).multiplyScalar(dist + (endDist - dist) * st.k))); camera.lookAt(t); };
       if (typeof TWEEN !== 'undefined') new TWEEN.Tween(st).to({ k: 1 }, 1400).easing(TWEEN.Easing.Cubic.InOut).onUpdate(step).start(); else { st.k = 1; step(); }
       showNotification(routedToMalaysia ? 'No partner cube fits every answer yet, so here are our Malaysia options. Tap the green country to see them.' : 'Your matches are glowing. Tap the green country to see its programs.', true);
       return;

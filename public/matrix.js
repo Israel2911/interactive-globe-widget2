@@ -8,7 +8,7 @@
    - Study match: while the globe turns to the top match, that country's outline blinks green along with its cubes. */
 (function () {
   var q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
-  if (!q.has('mx')) return;
+  if (!q.has('mx') && !q.has('preview')) return; // ?preview turns on all the previews together
   document.documentElement.classList.add('mx');
 
   var M = null, tiles = [], expanded = -1, openCountry = null, saved = null, downAt = null;
@@ -208,18 +208,26 @@
   addEventListener('resize', function () { if (M) layout(0); });
 
   // ---- study match: blink the country outline with its cubes --------------------------------------------
-  var blinkTimer = null;
+  var blinkTimer = null, glowing = [];
+  function stopGlow() {
+    clearInterval(blinkTimer);
+    glowing.forEach(function (g) { g.s.fillMat.color.copy(g.fill); g.s.line.material.color.copy(g.line); setShapeState(g.s, false); });
+    glowing = [];
+  }
   window.__mxBlinkCountry = function (country, names) {
     window.__mxMatched = (names || []).map(function (x) { return String(x).trim().toLowerCase(); });
     window.__mxActiveCountry = country;
-    clearInterval(blinkTimer);
+    stopGlow();
     var shapes = (typeof shapeRegistry !== 'undefined' ? shapeRegistry : []).filter(function (s) { return s.info && s.info.key === country; });
     if (!shapes.length) return;
-    var on = true, n = 0;
-    shapes.forEach(function (s) { s.line.material.color.set(0x39ff14); });
+    // the whole country lights up green (not just its outline) and pulses until the student opens it or starts again
+    glowing = shapes.map(function (s) { return { s: s, fill: s.fillMat.color.clone(), line: s.line.material.color.clone() }; });
+    shapes.forEach(function (s) { s.fillMat.color.set(0x39ff14); s.line.material.color.set(0x39ff14); });
+    var on = true;
     blinkTimer = setInterval(function () {
-      shapes.forEach(function (s) { setShapeState(s, on); });
-      on = !on; if (++n > 400) { clearInterval(blinkTimer); shapes.forEach(function (s) { setShapeState(s, true); }); }
+      if (window.__mxActiveCountry !== country) { stopGlow(); return; }
+      shapes.forEach(function (s) { s.fillMat.opacity = on ? 0.65 : 0.25; s.line.material.opacity = 1; });
+      on = !on;
     }, 450);
   };
   window.__mxOpen = openMatrix;
@@ -227,7 +235,11 @@
   // ---- bar ----------------------------------------------------------------------------------------------
   var bar = document.createElement('div'); bar.id = 'mx-bar'; bar.hidden = true;
   bar.innerHTML = '<span id="mx-title"></span><span class="mx-hint">Tap a cube to open it</span><button type="button" class="mx-z" id="mx-zout" aria-label="Smaller">−</button><button type="button" class="mx-z" id="mx-zin" aria-label="Larger">+</button><button type="button" id="mx-close">✕ Back to globe</button>';
-  var mount = function () { document.body.appendChild(bar); document.getElementById('mx-close').onclick = function () { closeMatrix(false); };
+  var openBtn = document.createElement('button'); openBtn.id = 'mx-open'; openBtn.type = 'button'; openBtn.hidden = true;
+  openBtn.textContent = '🟢 Open my matches';
+  openBtn.onclick = function () { if (window.__mxActiveCountry) openMatrix(window.__mxActiveCountry); };
+  setInterval(function () { openBtn.hidden = !(window.__mxActiveCountry && !M); }, 400);
+  var mount = function () { document.body.appendChild(bar); document.body.appendChild(openBtn); document.getElementById('mx-close').onclick = function () { closeMatrix(false); };
     var zoom = function (k) { if (!M) return; var z = Math.max(0.6, Math.min(2.2, M.scale.x * k)); tween(M.scale, { x: z, y: z, z: z }, 250); };
     document.getElementById('mx-zin').onclick = function () { zoom(1.2); };
     document.getElementById('mx-zout').onclick = function () { zoom(1 / 1.2); }; };
