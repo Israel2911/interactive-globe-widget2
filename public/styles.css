@@ -867,3 +867,14 @@ html.m2 body.m2-ctrl .advisor-restore{display:none}
 #mx-open{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(142px + env(safe-area-inset-bottom,0px));z-index:12001;background:#16a34a;color:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer}
 #mx-open[hidden]{display:none}
 html.m2 body.m2-ctrl #mx-open{display:none}
+
+/* Rolling student-numbers card (?ix) */
+.mover.roll{cursor:pointer}
+.roll-pos{float:right;color:#5b6b84;font-weight:600}
+.roll-win{overflow:hidden}
+.roll-item.in{animation:rollin .45s ease-out}
+@keyframes rollin{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+.movers{overflow-y:auto;scrollbar-width:thin}
+.movers .mover{flex:none}
+.movers #region-index{flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.movers{overflow:hidden}

@@ -62,6 +62,8 @@ const place=()=>{const L=gw.getBoundingClientRect().left,W=root.querySelector('.
  let top=0;document.querySelectorAll('.header-ui-bar,#floatingScrollBtn').forEach(e=>{const b=e.getBoundingClientRect(),c=getComputedStyle(e);
   if(c.display!=='none'&&c.visibility!=='hidden'&&b.width&&b.left<L+W&&b.right>L&&b.bottom<lim&&b.bottom>top)top=b.bottom;});
  gw.style.bottom=(innerHeight-lim+8)+'px';
+ /* Keep the stock cards above the clock bar (tablets): cap their height and let them scroll. */
+ {const m=document.querySelector('.movers');if(m&&getComputedStyle(m).display!=='none'){const bt=gw.getBoundingClientRect().bottom-root.querySelector('.bar').getBoundingClientRect().height,mt=m.getBoundingClientRect().top;m.style.maxHeight=Math.max(120,bt-mt-12)+'px';}}
  /* When the stock cards are showing on the left, open the panels beside them (to the right of the bar) so the cards stay visible. */
  const mv=document.querySelector('.movers'),mb=mv&&mv.getBoundingClientRect(),side=mb&&mb.width&&getComputedStyle(mv).display!=='none'&&mb.right>L;
  if(side){const x=Math.max(W,mb.right-L)+12,gb=gw.getBoundingClientRect();let ht=0;document.querySelectorAll('.header-ui-bar,#floatingScrollBtn').forEach(e=>{const b=e.getBoundingClientRect();if(b.width&&getComputedStyle(e).display!=='none'&&b.left<L+x+300&&b.right>L+x&&b.bottom<gb.bottom&&b.bottom>ht)ht=b.bottom;});

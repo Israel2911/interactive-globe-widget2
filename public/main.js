@@ -1989,9 +1989,41 @@ function renderMovers(items) {
       <div class="mover-val ${ch >= 0 ? 'up' : 'down'}">${ch >= 0 ? '▲ +' : '▼ −'}${Math.abs(ch).toFixed(1)}%</div>
       <div class="mover-meta">${Number(f.latest).toLocaleString()} · ${escHtml(f.period)}</div></div>`;
   };
+  if (document.documentElement.classList.contains('ix')) { renderRoller(box, valid); return; }
   box.innerHTML = card('Fastest growing', up) + (down !== up ? card('Biggest decline', down) : '');
   box.hidden = false;
-  if (document.documentElement.classList.contains('ix')) renderRegionIndex(box);
+}
+
+// ===== Rolling stock-style card (preview ?ix): every corridor and destination, one at a time =====
+let rollTimer = null;
+async function renderRoller(box, flows) {
+  let dest = [];
+  try { dest = await fetch('/insights/data/destinations.json').then(r => r.json()); } catch (e) {}
+  const list = [
+    ...flows.map(f => ({ name: f.title, ch: Number(f.changePct), meta: `${Number(f.latest).toLocaleString()} · ${f.period}`, src: f.source, url: f.sourceUrl })),
+    ...dest.filter(r => r.change_pct !== null && isFinite(Number(r.change_pct)))
+      .map(r => ({ name: r.country + ' · all students', ch: Number(r.change_pct), meta: `${Number(r.students).toLocaleString()} · ${r.period}`, src: r.source, url: r.url }))
+  ].sort((a, b) => b.ch - a.ch);
+  if (!list.length) return;
+  box.innerHTML = `<div class="mover roll"><div class="mover-label">Student numbers <span class="roll-pos"></span></div><div class="roll-win"><div class="roll-item"></div></div></div>`;
+  box.hidden = false;
+  const item = box.querySelector('.roll-item'), pos = box.querySelector('.roll-pos');
+  let i = 0, paused = false;
+  const show = () => {
+    const r = list[i], upc = r.ch >= 0;
+    item.innerHTML = `<div class="mover-name">${escHtml(r.name)}</div>
+      <div class="mover-val ${upc ? 'up' : 'down'}">${upc ? '▲ +' : '▼ −'}${Math.abs(r.ch).toFixed(1)}%</div>
+      <div class="mover-meta">${escHtml(r.meta)}${r.src ? ' · ' + escHtml(r.src) : ''}</div>`;
+    pos.textContent = `${i + 1}/${list.length}`;
+    item.classList.remove('in'); void item.offsetWidth; item.classList.add('in');
+  };
+  show();
+  box.querySelector('.roll').addEventListener('mouseenter', () => paused = true);
+  box.querySelector('.roll').addEventListener('mouseleave', () => paused = false);
+  box.querySelector('.roll').addEventListener('click', () => { i = (i + 1) % list.length; show(); });
+  clearInterval(rollTimer);
+  rollTimer = setInterval(() => { if (!paused && !document.hidden) { i = (i + 1) % list.length; show(); } }, 3500);
+  renderRegionIndex(box);
 }
 
 // ===== Destinations index by region (preview: ?ix) =====
