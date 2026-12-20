@@ -1,5 +1,20 @@
 [
  {
+  "region": "Malaysia",
+  "signal": "mixed",
+  "headline": "Malaysia moves its digital arrival card to MyNIISe 2.0 from 1 January 2027",
+  "date": "2026-12-16",
+  "fact": "On 16 December 2026, Malaysia's Home Ministry said that from 1 January 2027, non-citizen travellers who must submit the Malaysia Digital Arrival Card (MDAC) will do so before arrival through the MyNIISe 2.0 app or the NIISe portal on the Immigration Department website. The card now has two parts: a travel information declaration and a new health declaration. Holders of Malaysian long-term passes, permanent residents and diplomatic or official passport holders complete only the health declaration. The app is for chip-enabled e-passports, the portal is open to all travellers, and a group option covers accompanying children and dependants. The ministry advises allowing extra time during the early transition.",
+  "source": "Ministry of Home Affairs Malaysia (KDN) statement (16 Dec 2026), via Bernama",
+  "url": "https://www.bernama.com/en/news.php?id=2648992",
+  "analysis": "Our analysis: this is a practical, digital step rather than a change to who may study in Malaysia. For students arriving for a January or February 2027 intake, completing the card before the flight can help arrival go smoothly. The statement does not spell out how Student Pass holders are treated under the long-term pass category, so returning students may wish to confirm which parts apply to them before travelling.",
+  "lookout": [
+   "Whether Student Pass holders returning to Malaysia complete only the health declaration as long-term pass holders",
+   "Possible delays at entry points in the first weeks of January 2027; submit the card before travelling",
+   "Check the Immigration Department of Malaysia (imi.gov.my) and EMGS for the current entry and Student Pass rules; this is not legal or immigration advice"
+  ]
+ },
+ {
   "region": "Canada / India",
   "signal": "up",
   "headline": "India and Canada sign a mobility arrangement covering students",
@@ -163,21 +178,6 @@
    "The Home Office's definition of 'high-compliance' universities and when the two-year option starts",
    "Whether the UK university you are considering, or the UK partner on a twinning route, is on the current register of licensed student sponsors",
    "Check UK Visas and Immigration (gov.uk) for the current Graduate visa and sponsorship rules; this is not legal or immigration advice"
-  ]
- },
- {
-  "region": "United States",
-  "signal": "down",
-  "headline": "US proposes a $70,000 fee for post-study work authorisation (OPT)",
-  "date": "2026-10-08",
-  "fact": "On 8 October 2026 the US Department of Homeland Security proposed a $70,000 fee for a first Optional Practical Training (OPT) recommendation and $30,000 for each later one. Comments closed on 9 November 2026, with 8,768 received according to Boston University. This is a proposal only: current OPT rules and fees still apply. If finalised, it would take effect 60 days after publication of the final rule.",
-  "source": "DHS proposed rule (8 Oct 2026), via Boston University ISSO",
-  "url": "https://www.bu.edu/isso/2026/10/08/usdhs-proposes-new-opt-fees/",
-  "analysis": "Our analysis: a fee of this size would change the return on a US degree for students who count on work experience after graduating. Nothing has changed yet and legal challenges are widely expected, so it is a factor to weigh rather than a settled cost. Comparing work options after study across several countries, including Malaysia, Singapore and Canada, can help students make a more balanced decision.",
-  "lookout": [
-   "Whether DHS publishes a final rule in 2027, and any change to the amounts",
-   "Guidance from your university's international office on OPT applications",
-   "Check USCIS and DHS Study in the States for the current OPT rules; this is not legal or immigration advice"
   ]
  }
 ]
