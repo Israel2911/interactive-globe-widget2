@@ -30,6 +30,21 @@
   ]
  },
  {
+  "region": "Finland / Europe",
+  "signal": "down",
+  "headline": "Finland adds a language test to student residence permits from October 2027",
+  "date": "2026-12-11",
+  "fact": "Finland's president confirmed a new law on 11 December 2026 that changes residence permits for students from outside the EU and EEA. From 5 April 2027, family members can generally join a student only after the student has held a Finnish residence permit for one year, with exceptions such as compelling reasons or a child's best interests. From 4 October 2027, applicants must show they can study in their language of instruction (for English-taught programmes, the English evidence the university accepted at admission); universities still check language skills first, but a permit can be refused if the requirement is not met. The living-cost amount (currently about €800 a month in most cases) will be set by government decree and reviewed every three years, and money set aside for tuition does not count towards it.",
+  "source": "Finland Ministry of Economic Affairs and Employment and government decision (11 Dec 2026), via The PIE News and Nordisk Post",
+  "url": "https://thepienews.com/finland-to-tie-student-residence-permits-to-language-proficiency/",
+  "analysis": "Our analysis: for most students who already meet their university's English requirement, the language rule formalises what admission already asks for, so Finland may remain a realistic European option, including after a first degree or diploma in Malaysia. The bigger practical change is for students planning to bring family, who would now plan for a year apart. Clear funding rules can also help students arrive better prepared, subject to the Finnish Immigration Service's decision on each application.",
+  "lookout": [
+   "The government decree that sets the monthly living-cost amount for 2027",
+   "How universities and the Finnish Immigration Service handle English evidence for applications from October 2027",
+   "Check the Finnish Immigration Service (migri.fi) for the current student residence permit rules; this is not legal or immigration advice"
+  ]
+ },
+ {
   "region": "United Kingdom",
   "signal": "down",
   "headline": "UK sets 10-year standard route to settlement from January 2027",
@@ -163,21 +178,6 @@
    "Publication of the specific CGPA and English proficiency thresholds and the date they apply from",
    "How universities and EMGS reflect the screening in their 2027 intake requirements",
    "Check Education Malaysia Global Services (EMGS) and the Immigration Department of Malaysia for the current Student Pass rules; this is not legal or immigration advice"
-  ]
- },
- {
-  "region": "United Kingdom",
-  "signal": "mixed",
-  "headline": "UK Graduate visa moves to 18 months in January 2027, with a two-year option planned",
-  "date": "2026-10-28",
-  "fact": "Under Statement of Changes HC 1333 (October 2025), Graduate visa applications made from 1 January 2027 give bachelor's and master's graduates 18 months instead of two years; PhD graduates keep three years. The UK Budget on 28 October 2026 said graduates of 'high-compliance' universities with strong labour-market outcomes would keep two years, but the Home Office has not yet published the criteria or a start date. Separately, the yearly compliance check on universities that sponsor students was tightened on 1 June 2026: visa refusals under 5%, enrolment of at least 95% and course completion of at least 85%, rising to 90% from June 2027. On 3 December 2026 the Home Office revoked one public university's student sponsor licence over its completion rate and record keeping, and said many of its current students will be able to finish their programs.",
-  "source": "UK Home Office (HC 1333) and Budget 2026, via The PIE News and Times Higher Education; sponsor compliance via Doyle Clayton and The PIE News (3 Dec 2026)",
-  "url": "https://thepienews.com/breaking-uk-to-extend-graduate-visa-to-two-years-for-graduates-of-high-compliance-universities/",
-  "analysis": "Our analysis: 18 months is still a meaningful window to gain UK work experience, and the planned two-year option may reward choosing a well-regarded university. A university's sponsorship record is now a useful part of that choice, alongside course, cost and career fit. Students on 2+1 or 1+2 routes that finish in the UK can factor both points into their plans, subject to the Home Office's final criteria.",
-  "lookout": [
-   "The Home Office's definition of 'high-compliance' universities and when the two-year option starts",
-   "Whether the UK university you are considering, or the UK partner on a twinning route, is on the current register of licensed student sponsors",
-   "Check UK Visas and Immigration (gov.uk) for the current Graduate visa and sponsorship rules; this is not legal or immigration advice"
   ]
  }
 ]

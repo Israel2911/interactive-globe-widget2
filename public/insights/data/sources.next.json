@@ -286,5 +286,13 @@
   "covers": "Summary of UK student sponsor thresholds; confirm with Home Office guidance",
   "frequency": "As published",
   "url": "https://doyleclayton.co.uk/stricter-sponsor-compliance-standards-for-student-sponsors/"
+ },
+ {
+  "tier": "Official data",
+  "region": "Finland",
+  "name": "Finnish Government / Finnish Immigration Service (Migri)",
+  "covers": "Student residence permit rules, language and funding requirements",
+  "frequency": "As announced",
+  "url": "https://migri.fi/en/studying-in-finland"
  }
 ]
