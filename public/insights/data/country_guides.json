@@ -328,7 +328,7 @@
   },
   "Germany": {
    "summary": {
-    "role": "Partners in Passau and North Rhine-Westphalia",
+    "role": "Public universities with low or no tuition",
     "opportunity": "Public universities charge little or no tuition, and graduates get 18 months to find a job.",
     "during": "Up to 140 full days or 280 half days a year, or up to 20 hours a week as a working student; full-time in semester breaks.",
     "after": "A residence permit of up to 18 months to look for work, with any job allowed during that time; a qualified job offer can lead to a skilled-worker permit.",
@@ -354,7 +354,6 @@
     ]
    },
    "currency": "EUR",
-   "partnerCities": "Passau (Bavaria) and KatHO NRW campuses",
    "costs": [
     {
      "label": "Funds you must show",
@@ -364,13 +363,6 @@
      "url": "https://www.auswaertiges-amt.de/en/sperrkonto/388600"
     },
     {
-     "label": "Tuition at the University of Passau",
-     "value": "No tuition fees",
-     "note": "Only a semester contribution of about €128, which includes the Passau bus pass.",
-     "source": "University of Passau fact sheet 2026/27",
-     "url": "https://www.uni-passau.de/fileadmin/dokumente/internationales/auslandsamt/incomings/Fact_Sheet_Passau_2627.pdf"
-    },
-    {
      "label": "Minimum wage",
      "value": "€13.90 an hour",
      "note": "Since 1 January 2026, rising to €14.60 in 2027.",
@@ -378,22 +370,7 @@
      "url": "https://www.bmas.de/EN/Labour/Minimum-Wage/the-minimum-wage-questions-and-answers.html"
     }
    ],
-   "housing": [
-    {
-     "label": "Student halls in Passau",
-     "value": "€260 – €550 a month",
-     "note": "Depending on the room; rent is paid in monthly instalments per semester.",
-     "source": "University of Passau: student residences",
-     "url": "https://www.uni-passau.de/en/housing/student-residences-in-passau"
-    },
-    {
-     "label": "Private rooms in Passau",
-     "value": "About €350 – €550 a month",
-     "note": "Average one-bedroom rent, depending on location, size and utilities (summer semester 2026).",
-     "source": "University of Passau: housing solutions 2026",
-     "url": "https://www.uni-passau.de/fileadmin/dokumente/internationales/auslandsamt/incomings/Housing_Solutions_SoSe_2026.pdf"
-    }
-   ],
+   "housing": [],
    "living": [
     {
      "title": "Getting around",
@@ -413,17 +390,42 @@
     },
     {
      "title": "Climate",
-     "text": "Cold winters with frost and some snow (Passau sits where three rivers meet and can be foggy); warm summers."
+     "text": "Cold winters with frost and some snow; warm summers."
     },
     {
      "title": "Paperwork",
      "text": "Register your address at the local citizens' office (Anmeldung) within two weeks of moving in; you need it for a bank account, residence permit and tax ID."
     }
-   ]
+   ],
+   "parked": [
+    {
+     "label": "Tuition at the University of Passau",
+     "value": "No tuition fees",
+     "note": "Only a semester contribution of about €128, which includes the Passau bus pass.",
+     "source": "University of Passau fact sheet 2026/27",
+     "url": "https://www.uni-passau.de/fileadmin/dokumente/internationales/auslandsamt/incomings/Fact_Sheet_Passau_2627.pdf"
+    },
+    {
+     "label": "Student halls in Passau",
+     "value": "€260 – €550 a month",
+     "note": "Depending on the room; rent is paid in monthly instalments per semester.",
+     "source": "University of Passau: student residences",
+     "url": "https://www.uni-passau.de/en/housing/student-residences-in-passau"
+    },
+    {
+     "label": "Private rooms in Passau",
+     "value": "About €350 – €550 a month",
+     "note": "Average one-bedroom rent, depending on location, size and utilities (summer semester 2026).",
+     "source": "University of Passau: housing solutions 2026",
+     "url": "https://www.uni-passau.de/fileadmin/dokumente/internationales/auslandsamt/incomings/Housing_Solutions_SoSe_2026.pdf"
+    }
+   ],
+   "parkedReason": "Hidden 20 Dec 2026 (Sunny): contact not followed up for about a year; switch back on after he emails them",
+   "parkedPartnerCities": "Passau (Bavaria) and KatHO NRW campuses"
   },
   "France": {
    "summary": {
-    "role": "Partners in Lille, Angers, La Roche-sur-Yon and INSEEC campuses",
+    "role": "Universities and business schools across France",
     "opportunity": "Low public-university fees, generous work hours and a year to job-hunt after a master's.",
     "during": "Up to 964 hours a year (about 60% of full time) on a student visa, with no separate work permit.",
     "after": "A 12-month permit to look for work or start a business after a master's-level degree, working under the same 964-hour rule meanwhile; a qualifying job can lead to a Talent Passport or EU Blue Card.",
@@ -445,7 +447,6 @@
     ]
    },
    "currency": "EUR",
-   "partnerCities": "Lille, Angers, La Roche-sur-Yon and Paris",
    "costs": [
     {
      "label": "Resources you must show",
@@ -476,13 +477,6 @@
      "note": "Furnished public student rooms; they qualify for housing benefit (ALS).",
      "source": "Justice.fr: CROUS student housing",
      "url": "https://www.justice.fr/fiche/demander-logement-etudiant-crous"
-    },
-    {
-     "label": "Monthly budget at Université Catholique de Lille",
-     "value": "About €500 – €750 a month",
-     "note": "University residence about €500, private residence about €700, apartment about €750; budget more for the first month.",
-     "source": "UCLille housing guide 2026",
-     "url": "https://www.univ-catholille.fr/wp-content/uploads/RI-guide-du-logement-EN-2026.pdf"
     }
    ],
    "living": [
@@ -512,7 +506,19 @@
      "source": "Ministry of the Interior: validate your VLS-TS",
      "url": "https://administration-etrangers-en-france.interieur.gouv.fr/"
     }
-   ]
+   ],
+   "parked": [
+    {
+     "label": "Monthly budget at Université Catholique de Lille",
+     "value": "About €500 – €750 a month",
+     "note": "University residence about €500, private residence about €700, apartment about €750; budget more for the first month.",
+     "source": "UCLille housing guide 2026",
+     "url": "https://www.univ-catholille.fr/wp-content/uploads/RI-guide-du-logement-EN-2026.pdf"
+    }
+   ],
+   "parkedReason": "Hidden 20 Dec 2026 (Sunny): contact not followed up for about a year; switch back on after he emails them",
+   "parkedPartnerCities": "Lille, Angers, La Roche-sur-Yon and Paris",
+   "housingTitle": "Housing in France"
   },
   "Sweden": {
    "summary": {
