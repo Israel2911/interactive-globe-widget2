@@ -72,6 +72,22 @@
 "url": "https://thepienews.com/?p=280166"
 },
 {
+"id": "us_jobs_lost",
+"value": 15000,
+"unit": "",
+"label": "US jobs lost from the fall 2025 drop in new international students (about $2.1bn of GDP; living costs only, tuition excluded)",
+"source": "IMPLAN via The Chronicle of Higher Education, Latitudes, 16 Dec 2026",
+"url": "https://www.chronicle.com/newsletter/latitudes/2026-12-16"
+},
+{
+"id": "us_h1b_entry",
+"value": 58.4,
+"unit": "%",
+"label": "Entry-level share of H-1B sponsorship petitions, fiscal 2025 (down from 62.3%)",
+"source": "US Department of Labor data compiled by LandedOffer, via The Chronicle of Higher Education, Latitudes, 16 Dec 2026",
+"url": "https://www.chronicle.com/newsletter/latitudes/2026-12-16"
+},
+{
 "id": "my_apps",
 "value": 95000,
 "unit": "+",
