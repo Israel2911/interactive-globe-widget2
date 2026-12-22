@@ -75,6 +75,21 @@
   ]
  },
  {
+  "region": "Malaysia / India",
+  "signal": "down",
+  "headline": "Malaysia ends visa-free entry for Indian visitors from 1 January 2027",
+  "date": "2026-12-07",
+  "fact": "On 7 December 2026, Deputy Home Minister Datuk Seri Dr Shamsul Anuar Nasarah told the Dewan Negara that the Home Ministry will go ahead with ending the 30-day visa exemption for short-term social visits by Indian nationals under the Visa Liberalisation Plan. From 1 January 2027, Indian nationals must obtain a visa before travelling to Malaysia, so that the Immigration Department can screen travel purpose and documents before arrival (Bernama). In a statement on 25 November 2026, the Immigration Department of Malaysia said visa applications are made through the MyVISA portal, open from 1 December 2026, and that visa processing fees are non-refundable.",
+  "source": "Bernama (7 Dec 2026); Immigration Department of Malaysia statement (25 Nov 2026), via Bernama and The Star",
+  "url": "https://bernama.com/en/news.php?id=2645051",
+  "analysis": "Our analysis: the announced change covers 30-day short-term social visits by Indian nationals. For Indian families, short trips to Malaysia, such as campus visits, open days or travelling with a student, may now need an extra step and more lead time, so planning these visits earlier can help. Malaysia continues to welcome Indian students, and the change is framed by the government as stronger pre-arrival screening rather than a change to study routes.",
+  "lookout": [
+   "Visa processing times and document requirements on the MyVISA portal for travel from January 2027",
+   "Any further Home Ministry or Immigration Department notices on entry conditions, which the Department says may change under government directives",
+   "Check the Immigration Department of Malaysia (imi.gov.my) and EMGS for the current entry and Student Pass rules; this is not legal or immigration advice"
+  ]
+ },
+ {
   "region": "United Kingdom / China",
   "signal": "up",
   "headline": "UK and China agree a five-year education cooperation framework",
@@ -163,21 +178,6 @@
    "How the Philippines puts the convention into practice after 1 January 2027, including its national information centre",
    "Whether other Southeast Asian countries, such as Malaysia, Thailand or Vietnam, decide to join",
    "Check the Philippine Commission on Higher Education (CHED) and the national recognition body where you plan to study or work for current rules; this is not legal or immigration advice"
-  ]
- },
- {
-  "region": "Malaysia",
-  "signal": "mixed",
-  "headline": "Malaysia tightens international student screening while aiming for 500,000 by 2035",
-  "date": "2026-11-12",
-  "fact": "On 12 November 2026, Malaysia's Higher Education Director-General, Prof Datuk Dr Azlinda Azman, said international applicants to Malaysian universities now go through stricter screening, with the main emphasis on CGPA and English proficiency. The Malaysia Higher Education Blueprint 2026–2035 targets 500,000 international students by 2035, up from about 175,000 today (Higher Education Minister, 16 December 2026). All international students, including postgraduates, take a one-semester Bahasa Melayu course when they enrol. EMGS reported more than 95,000 applications in 2025, about 17% more than in 2024. Specific thresholds and a start date have not been published.",
-  "source": "Ministry of Higher Education and EMGS (12 Nov 2026), via Bernama and The Star; TVS (16 Dec 2026)",
-  "url": "https://bernama.com/en/news.php?id=2633405",
-  "analysis": "Our analysis: Malaysia is planning for strong growth and pairing it with a focus on quality, which can add to the value of a Malaysian degree for students who later look to the UK, Canada or other destinations. Applicants with solid academic results and English scores can present a stronger application, subject to each university's decision; others may wish to allow time for a foundation or English course first. The Bahasa Melayu semester is also a good way to settle in and connect with local life.",
-  "lookout": [
-   "Publication of the specific CGPA and English proficiency thresholds and the date they apply from",
-   "How universities and EMGS reflect the screening in their 2027 intake requirements",
-   "Check Education Malaysia Global Services (EMGS) and the Immigration Department of Malaysia for the current Student Pass rules; this is not legal or immigration advice"
   ]
  }
 ]
