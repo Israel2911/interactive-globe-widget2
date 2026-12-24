@@ -35,6 +35,8 @@ jobs:
         run: python3 tools/build_research.py
       - name: Build per-tab and per-country insight pages
         run: python3 tools/build_insight_pages.py
+      - name: Build Educator insights preview
+        run: python3 tools/build_educators.py
 
       - name: Write backend secret (shared with Wix GLOBE_JWT_SECRET)
         env:

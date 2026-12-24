@@ -1,0 +1,158 @@
+<style>
+.edu-prev{background:#fff7e6;border:1px solid #f5c26b;color:#7a4b00;border-radius:10px;padding:10px 14px;font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-lg)}
+.edu-meter{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:14px 18px;margin:0 0 var(--cds-gap-lg)}
+.edu-meter b{font-weight:600}
+.edu-btn{appearance:none;border:0;border-radius:999px;background:var(--color-fg);color:var(--color-bg,#fff);font:600 14px var(--font-anthropic-sans);padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block;min-height:44px;box-sizing:border-box}
+.edu-btn.ghost{background:none;color:var(--color-fg);border:1px solid var(--color-fg)}
+.edu-tier{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.edu-tier.t{background:#e0f2fe;color:#075985}.edu-tier.m{background:#ede9fe;color:#5b21b6}
+.edu-lock{margin-top:12px;border:1px dashed var(--color-border-line);border-radius:10px;padding:14px 16px;background:var(--color-bg,#fff)}
+.edu-lock p{margin:0 0 10px}
+.edu-gate[hidden],.edu-full[hidden]{display:none}
+.edu-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.edu-form label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);font-weight:500}
+.edu-form input,.edu-form select{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--color-border-line);border-radius:8px;min-height:44px;box-sizing:border-box}
+.edu-err{color:#b91c1c;font-size:13px;min-height:1em}
+.edu-plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--cds-gap-md)}
+.edu-plan ul{margin:8px 0 0;padding-left:1.2em;line-height:1.6}
+.edu-price{font-family:var(--font-anthropic-serif);font-size:28px;margin:6px 0}
+.gei-article table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);margin:8px 0}
+.gei-article td,.gei-article th{padding:6px 8px;border-bottom:1px solid var(--color-border-line);text-align:left}
+.gei-article td.n{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+
+<div class="gei">
+  <header class="gei-head" id="top">
+    <p class="gei-kicker">Global Educare Alliance · REAL Engine · For educators</p>
+    <h1 class="gei-title">Educator insights</h1>
+    <p class="gei-lede">Market intelligence for university leaders, international offices and admissions teams: where students are coming from next, what recruitment really costs, and where the openings are.</p>
+  </header>
+
+  <p class="edu-prev"><b>Preview for Sunny.</b> Not linked from the live site. The sign-up below is a mock: no details are saved or sent. Payment is not connected.</p>
+
+  <div class="edu-meter" id="edu-meter">
+    <span id="edu-meter-text"><b>2 free educator insights.</b> Sign up with your work email to read them in full.</span>
+    <a class="edu-btn ghost" href="#membership">See membership</a>
+  </div>
+
+  <div class="gei-articles">
+
+    <article class="gei-card gei-article" id="edu-malaysia-next" data-tier="taster">
+      <span class="gei-meta">Malaysia · December 2026 <span class="edu-tier t">Free with sign-up</span></span>
+      <h3>Malaysia's next students: China, South Asia and Central Asia</h3>
+      <p>Malaysia received 95,522 new international student applications in 2025, up 16%, and the mix is changing fast. China's share of applications fell to about 27% in early 2026 as South Asia and Central Asia each grew 41%.</p>
+      <div class="edu-gate"><div class="edu-lock"><p>Sign up free with your work email to read this insight in full.</p><button class="edu-btn" type="button" data-signup>Sign up to read</button></div></div>
+      <div class="edu-full" hidden>
+        <h4>Where applications came from in 2025</h4>
+        <table><thead><tr><th>Country</th><th class="n">Applications, 2025</th></tr></thead><tbody>
+          <tr><td>China</td><td class="n">31,866</td></tr><tr><td>Bangladesh</td><td class="n">9,998</td></tr><tr><td>Indonesia</td><td class="n">6,513</td></tr><tr><td>India</td><td class="n">3,797</td></tr><tr><td>Pakistan</td><td class="n">3,619</td></tr><tr><td>Sudan</td><td class="n">3,217</td></tr><tr><td>Myanmar</td><td class="n">3,189</td></tr><tr><td>Japan</td><td class="n">2,100</td></tr><tr><td>Yemen</td><td class="n">2,061</td></tr><tr><td>Kazakhstan</td><td class="n">1,704</td></tr>
+        </tbody></table>
+        <p class="gei-src">Source: EMGS 2025 figures, as reported by <a href="https://liuxue.xdf.cn/news/qingdao_7847106.shtml" rel="noopener">New Oriental</a>.</p>
+        <h4>China is still first, but top campuses are full</h4>
+        <p>Chinese enrolments in Malaysia rose from 2,382 in 2013 to 56,198 in 2024, 41% of all international students (<a href="https://www.freemalaysiatoday.com/category/opinion/2026/01/14/chinese-lifeline-for-struggling-malaysian-varsities" rel="noopener">Free Malaysia Today</a>). The small dip in 2025, about 3%, came from leading universities reaching their international quotas (<a href="https://www.malaymail.com/news/malaysia/2025/12/18/why-malaysian-campuses-are-a-hit-with-students-from-china-bangladesh-and-india/201793" rel="noopener">Malay Mail</a>). Demand did not fall; capacity did.</p>
+        <h4>The growth is now in South, Southeast and Central Asia</h4>
+        <p>South Asia and Central Asia applications each grew 41% in 2025, and China's share of applications was about 27% in the first four months of 2026 (<a href="https://www.malaymail.com/amp/news/malaysia/2026/10/27/china-still-tops-list-of-international-students-in-malaysia-but-other-markets-are-growing-says-emgs/240837" rel="noopener">Malay Mail</a>). Southeast Asian applications rose about 18%, and about 86% of applications became enrolments (<a href="https://www.bernama.com/en/news.php?id=2579760" rel="noopener">Bernama</a>). Smaller markets matter too: about 60% of Maldivian students abroad on government loans and scholarships study in Malaysia (<a href="https://www.plus.mv/?p=157319" rel="noopener">MV+</a>).</p>
+        <h4>Room to grow</h4>
+        <p>Malaysia counted about 159,000 international students among 1.26 million in higher education at the end of 2025 (<a href="https://www.bernama.com/en/news.php?id=2579760" rel="noopener">Bernama</a>), and QS projects 8.5% average annual growth through 2030 (<a href="https://www.qs.com/magazine/articles/malaysia-outlook" rel="noopener">QS</a>).</p>
+        <h4>What it means for institutions</h4>
+        <ul><li>Private universities have room where public quotas are full, especially for Chinese applicants.</li><li>Diversify: South and Central Asia are growing fastest from a smaller base.</li><li>Post-study work rules differ by nationality and are under review after 2026; check the official EMGS page before you promote them.</li></ul>
+      </div>
+    </article>
+
+    <article class="gei-card gei-article" id="edu-recruit-cost" data-tier="taster">
+      <span class="gei-meta">Recruitment · December 2026 <span class="edu-tier t">Free with sign-up</span></span>
+      <h3>What it really costs to recruit an international student</h3>
+      <p>Recruitment costs keep rising while net revenue per student falls. US institutions report paying agents $2,000 to $3,500 per enrolled student, and providers spend at least US$6.75 billion a year on agent commission.</p>
+      <div class="edu-gate"><div class="edu-lock"><p>Sign up free with your work email to read this insight in full.</p><button class="edu-btn" type="button" data-signup>Sign up to read</button></div></div>
+      <div class="edu-full" hidden>
+        <h4>Commission is the biggest single cost</h4>
+        <p>US institutions on fixed-fee agent agreements mostly report paying $2,000 to $3,500 per enrolled student (<a href="https://monitor.icef.com/2026/07/survey-provides-a-snapshot-of-agency-commission-practices-of-us-institutions/" rel="noopener">AIRC via ICEF Monitor</a>). Across the sector, providers spend at least AUD$10 billion (US$6.75 billion) a year on agent commission (<a href="https://thepienews.com/?p=234264" rel="noopener">The PIE News</a>).</p>
+        <h4>Margins are thinning</h4>
+        <p>Agent commission, marketing and in-market operations are all rising, which puts net revenue per student under pressure (<a href="https://thepienews.com/from-volume-to-value-rethinking-international-recruitment-strategy/" rel="noopener">The PIE News</a>). A significant number of UK universities earn less than £9,000 net per international student, below the regulated home undergraduate fee (<a href="https://thepienews.com/the-fragile-future-of-uk-international-student-recruitment/" rel="noopener">The PIE News</a>).</p>
+        <h4>Where students actually decide</h4>
+        <p>59% of prospective international students say social media influences where they study (<a href="https://www.keg.com/social-media-influences-nearly-60-of-international-students-decisions" rel="noopener">KEG</a>), and many use TikTok and Instagram as search engines (<a href="https://monitor.icef.com/?p=37504" rel="noopener">ICEF Monitor</a>). Speed matters: 34% of Chinese students expect a reply to an enquiry within 24 hours (<a href="https://www.qs.com/insights/international-student-recruitment-understanding-the-chinese-market" rel="noopener">QS</a>).</p>
+        <h4>Lower-cost channels</h4>
+        <p>A virtual fair seat costs about $349 to $600 (<a href="https://www.wetravel.com/i/68e67f7cf7d78a2a0deea2ea" rel="noopener">Simpled</a>, <a href="https://www.nacacnet.org/get-involved/exhibit-at-a-nacac-college-fair/exhibit-at-a-virtual-college-fair/" rel="noopener">NACAC</a>), a fraction of one commission. Live sessions, fast replies and honest, data-led content bring students in at a lower cost per enrolment.</p>
+        <h4>What it means for institutions</h4>
+        <ul><li>Measure cost per enrolled student by channel, not just application volume.</li><li>Shift budget toward channels you own: live sessions, content, fast replies.</li><li>Work with partners who share data on where students come from and why.</li></ul>
+      </div>
+    </article>
+
+    <article class="gei-card gei-article" id="edu-china-opening" data-tier="member">
+      <span class="gei-meta">China · December 2026 <span class="edu-tier m">Members</span></span>
+      <h3>The China opening for Malaysian private universities</h3>
+      <p>Chinese students are 41% of Malaysia's international enrolment, and leading public campuses are full. 38% of Chinese students now say affordable tuition matters, up from 30% in 2022.</p>
+      <div class="edu-lock"><p><b>Members read:</b> which programme areas match Chinese demand, the platform playbook for Xiaohongshu, Douyin and WeChat, and response-time benchmarks for Chinese enquiries.</p><a class="edu-btn" href="#membership">Become a member</a></div>
+    </article>
+
+  </div>
+
+  <section id="membership" style="margin-top: var(--cds-gap-xl)">
+    <div class="gei-hub"><h2>Membership</h2><p class="gei-sec-intro" style="margin:0">Educators pay for a bundle: the insights, and GEA bringing them students. Students keep their own one-time pass.</p></div>
+    <div class="edu-plan">
+      <div class="gei-card">
+        <h3>Educator membership</h3>
+        <p class="edu-price">[Price to be set]</p>
+        <p class="gei-sub">Per institution, multi-member access</p>
+        <ul>
+          <li>Every educator insight, with the data tables behind it</li>
+          <li>Market scores and a monthly briefing by region</li>
+          <li>Slots at GEA Live sessions to meet students</li>
+          <li>Access to GEA's student audience by region and field</li>
+          <li>The curriculum alignment hub</li>
+        </ul>
+        <p style="margin-top:14px"><a class="edu-btn" href="/?partner=membership">Request membership</a></p>
+      </div>
+      <div class="gei-card">
+        <h3>Student pass</h3>
+        <p class="edu-price">US$10 one time</p>
+        <p class="gei-sub">For students; core insights stay free</p>
+        <ul>
+          <li>Deeper country and career insights</li>
+          <li>Time with a GEA advisor</li>
+          <li>Malaysia and LUCT information and advice always free</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="gei-card edu-gatebox" id="edu-signup" hidden style="margin-top: var(--cds-gap-lg)">
+    <h3>Sign up to read 2 educator insights free</h3>
+    <form id="edu-form" novalidate>
+      <div class="edu-form">
+        <label>Name<input name="name" autocomplete="name" aria-describedby="edu-e"></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" aria-describedby="edu-e"></label>
+        <label>Institution<input name="org" autocomplete="organization" aria-describedby="edu-e"></label>
+        <label>Role<select name="role"><option>International office</option><option>Admissions</option><option>Dean or faculty leader</option><option>Senior leadership</option><option>Other</option></select></label>
+      </div>
+      <p class="edu-err" id="edu-e" aria-live="polite"></p>
+      <button class="edu-btn" type="submit">Unlock 2 free insights</button>
+    </form>
+  </div>
+
+  <details class="gei-foot gei-note"><summary>Our standards</summary><p>Every figure links to its published source. Analysis is our own interpretation and may change as new data arrives. General information, not immigration advice.</p></details>
+</div>
+
+<script>
+(function(){
+  var KEY='gea_edu_preview';
+  var signed=false; try{signed=localStorage.getItem(KEY)==='1';}catch(e){}
+  var box=document.getElementById('edu-signup'), form=document.getElementById('edu-form'), err=document.getElementById('edu-e'), meter=document.getElementById('edu-meter-text');
+  function render(){
+    document.querySelectorAll('[data-tier="taster"]').forEach(function(a){
+      a.querySelector('.edu-gate').hidden=signed; a.querySelector('.edu-full').hidden=!signed;
+    });
+    if(signed){ meter.innerHTML='<b>You have read access to 2 free educator insights.</b> Members get the full library.'; box.hidden=true; }
+  }
+  document.querySelectorAll('[data-signup]').forEach(function(b){ b.addEventListener('click', function(){ box.hidden=false; box.scrollIntoView({behavior:'smooth',block:'center'}); form.querySelector('input').focus(); }); });
+  form.addEventListener('input', function(){ err.textContent=''; });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var f=new FormData(form);
+    if(!String(f.get('name')||'').trim() || !String(f.get('org')||'').trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(f.get('email')||''))){ err.textContent='Add your name, institution and a valid work email.'; return; }
+    signed=true; try{localStorage.setItem(KEY,'1');}catch(e2){}
+    render(); document.getElementById('edu-malaysia-next').scrollIntoView({behavior:'smooth'});
+  });
+  render();
+})();
+</script>

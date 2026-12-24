@@ -2425,6 +2425,10 @@ function setupPartnerInquiry() {
   const open = () => { modal.hidden = false; status.textContent = ''; status.className = ''; const f = form.querySelector('input[name="name"]'); if (f) f.focus(); };
   const close = () => { modal.hidden = true; btn.focus(); };
   btn.addEventListener('click', open);
+  if (new URLSearchParams(window.location.search).get('partner') === 'membership') {
+    const msg = form.querySelector('textarea[name="message"]'); if (msg && !msg.value) msg.value = 'I would like to know more about Educator membership.';
+    setTimeout(open, 600);
+  }
   modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
   form.addEventListener('submit', async e => {
