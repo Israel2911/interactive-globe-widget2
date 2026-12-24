@@ -133,7 +133,9 @@ function register(app) {
     res.json({ ok: true });
    } catch (e) {
     console.error("rooms post failed", e);
-    res.status(500).json({ error: "Could not send right now", code: String(e.code || ""), detail: String(e.message || "").slice(0, 200) });
+    let runsAs = "";
+    try { runsAs = await (await fetch("http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/email", { headers: { "Metadata-Flavor": "Google" } })).text(); } catch (x) { runsAs = ""; }
+    res.status(500).json({ error: "Could not send right now", code: String(e.code || ""), detail: String(e.message || "").slice(0, 200), runsAs });
    }
   });
 
