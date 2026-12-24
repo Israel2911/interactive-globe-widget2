@@ -33,7 +33,7 @@ const LUCT_AD = {
   text: "Undergraduate and postgraduate programmes with industry placements, about 35 minutes from Kuala Lumpur.",
   ask: "Are scholarships available at LUCT?",
   askLabel: "Ask the host about scholarships",
-  link: "/?advisor=1", linkLabel: "Find my study match",
+  link: "/advisor/", linkLabel: "Find my study match",
 };
 const SPONSORS = { main: LUCT_AD, "south-asia": LUCT_AD, "southeast-asia": LUCT_AD, "africa-middle-east": LUCT_AD, workshop: LUCT_AD };
 
