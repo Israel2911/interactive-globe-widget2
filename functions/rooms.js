@@ -105,6 +105,7 @@ function register(app) {
   });
 
   app.post("/api/rooms/:id/messages", noCache, async (req, res) => {
+   try {
     const room = ROOMS.find(r => r.id === req.params.id);
     if (!room) return res.status(404).json({ error: "No such room" });
     if (await isOff()) return res.status(503).json({ error: "Chat is paused for a moment" });
@@ -130,6 +131,10 @@ function register(app) {
       });
     }
     res.json({ ok: true });
+   } catch (e) {
+    console.error("rooms post failed", e);
+    res.status(500).json({ error: "Could not send right now", code: String(e.code || ""), detail: String(e.message || "").slice(0, 200) });
+   }
   });
 
   app.post("/api/rooms/:id/flag", noCache, async (req, res) => {
