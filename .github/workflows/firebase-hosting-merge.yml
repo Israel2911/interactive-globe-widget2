@@ -53,8 +53,14 @@ jobs:
           cp public/insights/data/*.json functions/knowledge/
           if [ -n "$ANTHROPIC_API_KEY" ]; then printf 'ANTHROPIC_API_KEY=%s\n' "$ANTHROPIC_API_KEY" >> functions/.env; else echo "ANTHROPIC_API_KEY not set: advisor stays off"; fi
 
-      - name: Deploy Hosting and Functions
+      - name: Make sure the Firestore database exists (GEA Live rooms)
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
         run: |
-          firebase deploy --only hosting,functions --project interactive-globe-widget
+          if firebase firestore:databases:list --project interactive-globe-widget | grep -q "(default)"; then echo "Firestore ready"; else firebase firestore:databases:create "(default)" --location nam5 --project interactive-globe-widget; fi
+
+      - name: Deploy Hosting, Functions and Firestore rules
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: |
+          firebase deploy --only hosting,functions,firestore:rules --project interactive-globe-widget

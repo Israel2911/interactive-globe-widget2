@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>GEA Live rooms (preview) | Global Educare Alliance</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#e8eefc;background:#060b18 radial-gradient(rgba(127,231,255,.09) 1px,transparent 1px) 0 0/22px 22px;min-height:100vh}
+a{color:#7fe7ff}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+.kick{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#7fe7ff;margin:0}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4vw,44px);margin:6px 0 8px}
+.lede{color:#c9d3e6;max-width:70ch;line-height:1.55;margin:0 0 18px}
+.prev{background:rgba(255,200,90,.12);border:1px solid rgba(255,200,90,.45);color:#ffd88a;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.room{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:18px;border:1px solid rgba(127,231,255,.3);background:rgba(11,20,40,.8);color:inherit;text-align:left;font:inherit;cursor:pointer;min-height:150px}
+.room:hover,.room:focus-visible{border-color:#7fe7ff;outline:none}
+.room h2{font-family:'Space Grotesk',sans-serif;font-size:19px;margin:0}
+.room p{margin:0;color:#a8b3c7;font-size:14px;line-height:1.45}
+.pill{align-self:flex-start;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;border:1px solid rgba(127,231,255,.45);color:#c9f6ff}
+.pill.live{background:#ff4d6d;border-color:#ff4d6d;color:#fff}
+.meta{margin-top:auto;font-size:13px;color:#a8b3c7}
+.view{display:none}
+.view.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}
+@media(max-width:860px){.view.on{grid-template-columns:1fr}}
+.panel{border-radius:18px;border:1px solid rgba(127,231,255,.3);background:rgba(11,20,40,.85);padding:18px}
+.msgs{height:min(56vh,520px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:6px}
+.msg{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);line-height:1.45;font-size:15px}
+.msg.host{background:rgba(127,231,255,.1);border:1px solid rgba(127,231,255,.35)}
+.msg.q{border-left:3px solid #b69cff;border-radius:0 12px 12px 0}
+.msg b{font-weight:600}.msg .c{color:#a8b3c7;font-size:12px;margin-left:6px}
+.msg button{float:right;background:none;border:0;color:#7d8aa3;font-size:12px;cursor:pointer;min-height:28px}
+.compose{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input,select,textarea{font:inherit;font-size:15px;color:#e8eefc;background:#0b1428;border:1px solid rgba(127,231,255,.35);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:2px solid #7fe7ff;outline-offset:1px}
+textarea{width:100%;resize:vertical;min-height:60px}
+.btn{appearance:none;border:0;border-radius:999px;background:#7fe7ff;color:#06101f;font:600 15px Inter,sans-serif;padding:0 20px;min-height:44px;cursor:pointer}
+.btn.ghost{background:none;border:1px solid #7fe7ff;color:#7fe7ff}
+.err{color:#ff9b9b;font-size:13px;min-height:1em;margin:0}
+.side h3{font-family:'Space Grotesk',sans-serif;font-size:17px;margin:0 0 8px}
+.side p{color:#c9d3e6;font-size:14px;line-height:1.5;margin:0 0 10px}
+.ins{border-radius:14px;border:1px solid rgba(182,156,255,.45);background:rgba(182,156,255,.08);padding:14px;margin-bottom:14px}
+.ins span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#cdbdff}
+.spon{border-radius:14px;border:1px dashed rgba(127,231,255,.35);padding:14px;font-size:13px;color:#a8b3c7}
+.back{margin:0 0 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kick">Global Educare Alliance · GEA Live</p>
+  <h1 id="title">Live rooms</h1>
+  <p class="lede" id="lede">Pick your room. Ask a question and our host answers right away, or passes it to a GEA advisor.</p>
+  <p class="prev"><b>Preview for Sunny.</b> Not linked from the site. Messages are real and stored, so use test names. Sessions go live on Friday 8 January 2027.</p>
+
+  <div id="lobby" class="grid" aria-live="polite"></div>
+
+  <div id="room" class="view">
+    <section class="panel" aria-label="Room chat">
+      <p class="back"><button class="btn ghost" type="button" id="backBtn">← All rooms</button></p>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <form class="compose" id="form" novalidate>
+        <div class="row">
+          <label style="flex:1;min-width:140px">Name<br><input id="nm" maxlength="40" autocomplete="name" style="width:100%" aria-describedby="err"></label>
+          <label style="flex:1;min-width:140px">Country<br><input id="ct" maxlength="40" autocomplete="country-name" style="width:100%"></label>
+        </div>
+        <label>Message<textarea id="tx" maxlength="500" aria-describedby="err"></textarea></label>
+        <p class="err" id="err" aria-live="polite"></p>
+        <div class="row">
+          <button class="btn" type="submit" data-kind="question">Ask a question</button>
+          <button class="btn ghost" type="submit" data-kind="chat">Send to chat</button>
+        </div>
+      </form>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="ins" id="insight"></div>
+        <h3>This room</h3>
+        <p id="roomDesc"></p>
+        <p id="roomNext"></p>
+        <div class="spon" id="sponsor">Partner slot: a partner university's message appears here.</div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>
+(function(){
+  var API='/api/rooms', cur=null, since=0, timer=null, kind='chat';
+  var INSIGHT={
+    'main':['Insight','Study in Malaysia: costs, work rules and routes','/insights/study-in-malaysia/'],
+    'south-asia':['Insight',"South Asia's student routes are shifting",'/insights/south-asia/'],
+    'southeast-asia':['Insight','Southeast Asia: study and work, country by country','/insights/southeast-asia/'],
+    'china':['Insight','East Asia: where students are heading','/insights/east-asia/'],
+    'africa-middle-east':['Insight','Study to work: where your degree can take you','/insights/study-work/'],
+    'educators':['Educator insight',"Malaysia's next students: China, South Asia and Central Asia",'/insights/educators/'],
+    'workshop':['Insight','Case studies: decisions students face','/insights/cases/']
+  };
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function when(iso){var d=new Date(iso);return d.toLocaleString([], {weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});}
+  function lobby(){
+    fetch(API).then(function(r){return r.json();}).then(function(d){
+      var el=document.getElementById('lobby');
+      el.innerHTML=d.rooms.map(function(r){
+        var st=r.live?'<span class="pill live">Live now</span>':'<span class="pill">'+esc(r.group)+'</span>';
+        var nx=r.live?esc(r.liveLabel):(r.next?'Next live: '+esc(when(r.next.start)):'Open for questions');
+        return '<button class="room" type="button" data-id="'+esc(r.id)+'">'+st+'<h2>'+esc(r.name)+'</h2><p>'+esc(r.desc)+'</p><span class="meta">'+nx+' · '+r.recent+' messages in the last 30 min</span></button>';
+      }).join('');
+      el.querySelectorAll('.room').forEach(function(b){b.addEventListener('click',function(){open(d.rooms.find(function(x){return x.id===b.dataset.id;}));});});
+    }).catch(function(){document.getElementById('lobby').innerHTML='<p class="err">Rooms are not available right now.</p>';});
+  }
+  function open(r){
+    cur=r; since=0;
+    document.getElementById('lobby').style.display='none';
+    document.getElementById('room').classList.add('on');
+    document.getElementById('title').textContent=r.name;
+    document.getElementById('lede').textContent=r.desc+' · '+r.lang;
+    document.getElementById('roomDesc').textContent=r.desc;
+    document.getElementById('roomNext').textContent=r.live?'Live now':(r.next?'Next live: '+when(r.next.start):'Open for questions any time');
+    var ins=INSIGHT[r.id];
+    document.getElementById('insight').innerHTML='<span>'+esc(ins[0])+'</span><p style="margin:6px 0 8px;font-weight:600">'+esc(ins[1])+'</p><a href="'+ins[2]+'" target="_blank" rel="noopener">Read it</a>';
+    if(r.sponsor){document.getElementById('sponsor').textContent=r.sponsor;}
+    document.getElementById('msgs').innerHTML='';
+    poll(); clearInterval(timer); timer=setInterval(poll,4000);
+  }
+  function poll(){
+    if(!cur)return;
+    fetch(API+'/'+cur.id+'/messages?since='+since).then(function(r){return r.json();}).then(function(d){
+      var box=document.getElementById('msgs'), atEnd=box.scrollTop+box.clientHeight>=box.scrollHeight-40;
+      (d.messages||[]).forEach(function(m){
+        since=Math.max(since,m.ts);
+        var div=document.createElement('div');
+        div.className='msg'+(m.host?' host':'')+(m.kind==='question'?' q':'');
+        div.innerHTML=(m.host?'':'<button type="button" data-flag="'+esc(m.id)+'" aria-label="Flag this message">Flag</button>')+'<b>'+esc(m.name)+'</b>'+(m.country?'<span class="c">'+esc(m.country)+'</span>':'')+(m.kind==='question'?'<span class="c">question</span>':'')+'<br>'+esc(m.text);
+        box.appendChild(div);
+      });
+      if(atEnd)box.scrollTop=box.scrollHeight;
+    }).catch(function(){});
+  }
+  document.getElementById('msgs').addEventListener('click',function(e){
+    var id=e.target.getAttribute('data-flag'); if(!id)return;
+    fetch(API+'/'+cur.id+'/flag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id})});
+    e.target.textContent='Flagged'; e.target.disabled=true;
+  });
+  document.querySelectorAll('#form button[type=submit]').forEach(function(b){b.addEventListener('click',function(){kind=b.dataset.kind;});});
+  ['nm','tx'].forEach(function(i){document.getElementById(i).addEventListener('input',function(){document.getElementById('err').textContent='';});});
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nm=document.getElementById('nm').value.trim(), tx=document.getElementById('tx').value.trim(), err=document.getElementById('err');
+    if(!nm||!tx){err.textContent='Add your name and a message first.';return;}
+    fetch(API+'/'+cur.id+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,country:document.getElementById('ct').value.trim(),text:tx,kind:kind})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){ if(!x.ok){err.textContent=x.j.error||'Could not send.';return;} document.getElementById('tx').value=''; poll(); })
+      .catch(function(){err.textContent='Could not send. Try again.';});
+  });
+  document.getElementById('backBtn').addEventListener('click',function(){
+    cur=null; clearInterval(timer);
+    document.getElementById('room').classList.remove('on');
+    document.getElementById('lobby').style.display='';
+    document.getElementById('title').textContent='Live rooms';
+    document.getElementById('lede').textContent='Pick your room. Ask a question and our host answers right away, or passes it to a GEA advisor.';
+    lobby();
+  });
+  lobby();
+})();
+</script>
+</body>
+</html>

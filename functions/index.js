@@ -682,6 +682,7 @@ app.post("/api/align", (req, res) => {
 });
 
 // REAL Engine MCP connector (read-only, public data).
+require("./rooms").register(app);
 const { mcpHandler } = require("./mcp");
 app.post("/api/mcp", mcpHandler(PARTNER_CONTENT));
 app.get("/api/mcp", (req, res) => res.status(405).set("Allow", "POST").json({ error: "Use POST (MCP Streamable HTTP)." }));
