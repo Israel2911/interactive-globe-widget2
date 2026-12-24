@@ -47,6 +47,14 @@ textarea{width:100%;resize:vertical;min-height:60px}
 .ins span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#cdbdff}
 .spon{border-radius:14px;border:1px dashed rgba(127,231,255,.35);padding:14px;font-size:13px;color:#a8b3c7}
 .back{margin:0 0 14px}
+.ad{border-radius:14px;border:1px solid rgba(127,231,255,.45);background:rgba(127,231,255,.06);overflow:hidden}
+.ad img.hero{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}
+.ad .in{padding:14px;display:flex;flex-direction:column;gap:8px}
+.ad .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7fe7ff}
+.ad img.logo{height:40px;width:auto;align-self:flex-start;border-radius:6px}
+.ad h4{margin:0;font-family:'Space Grotesk',sans-serif;font-size:16px;line-height:1.25}
+.ad p{margin:0;font-size:13px;color:#c9d3e6;line-height:1.45}
+.ad .btn{min-height:40px;font-size:14px;width:100%}
 </style>
 </head>
 <body>
@@ -121,7 +129,18 @@ textarea{width:100%;resize:vertical;min-height:60px}
     document.getElementById('roomNext').textContent=r.live?'Live now':(r.next?'Next live: '+when(r.next.start):'Open for questions any time');
     var ins=INSIGHT[r.id];
     document.getElementById('insight').innerHTML='<span>'+esc(ins[0])+'</span><p style="margin:6px 0 8px;font-weight:600">'+esc(ins[1])+'</p><a href="'+ins[2]+'" target="_blank" rel="noopener">Read it</a>';
-    if(r.sponsor){document.getElementById('sponsor').textContent=r.sponsor;}
+    var sp=document.getElementById('sponsor');
+    if(r.sponsor){
+      var a=r.sponsor;
+      sp.className='ad';
+      sp.innerHTML='<img class="hero" src="'+esc(a.image)+'" alt="'+esc(a.partner)+' campus"><div class="in"><span class="tag">Partner university</span><img class="logo" src="'+esc(a.logo)+'" alt="'+esc(a.partner)+' logo"><h4>'+esc(a.headline)+'</h4><p>'+esc(a.text)+'</p><button class="btn" type="button" id="adAsk">'+esc(a.askLabel)+'</button><a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(a.link)+'">'+esc(a.linkLabel)+'</a></div>';
+      document.getElementById('adAsk').addEventListener('click',function(){
+        var nm=document.getElementById('nm');
+        if(!nm.value.trim()){document.getElementById('err').textContent='Add your name first, then tap again.';nm.focus();return;}
+        document.getElementById('tx').value=a.ask; kind='question';
+        document.getElementById('form').requestSubmit();
+      });
+    } else { sp.className='spon'; sp.textContent='Partner slot: a partner university\'s message appears here.'; }
     document.getElementById('msgs').innerHTML='';
     poll(); clearInterval(timer); timer=setInterval(poll,4000);
   }

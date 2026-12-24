@@ -25,7 +25,17 @@ const SLOTS = [
   { label: "GEA Live #1 · Africa and Middle East", start: "2027-01-08T17:00:00Z", end: "2027-01-08T17:45:00Z", rooms: ["main", "africa-middle-east", "educators"] },
 ];
 // Partner slot per room (filled once a partner signs up; empty means none shown).
-const SPONSORS = {};
+const LUCT_AD = {
+  partner: "Limkokwing University of Creative Technology",
+  logo: "https://static.wixstatic.com/media/d77f36_589e343b268d4b6992a715fe21c33435~mv2.jpg",
+  image: "https://static.wixstatic.com/media/d77f36_2fbeba6c8bca415c9a4bb8b4f876db51~mv2.webp",
+  headline: "Design, multimedia and communication degrees in Cyberjaya",
+  text: "Undergraduate and postgraduate programmes with industry placements, about 35 minutes from Kuala Lumpur.",
+  ask: "Are scholarships available at LUCT?",
+  askLabel: "Ask the host about scholarships",
+  link: "/?advisor=1", linkLabel: "Find my study match",
+};
+const SPONSORS = { main: LUCT_AD, "south-asia": LUCT_AD, "southeast-asia": LUCT_AD, "africa-middle-east": LUCT_AD, workshop: LUCT_AD };
 
 let bank = { answers: [] };
 try {
@@ -133,9 +143,7 @@ function register(app) {
     res.json({ ok: true });
    } catch (e) {
     console.error("rooms post failed", e);
-    let runsAs = "";
-    try { runsAs = await (await fetch("http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/email", { headers: { "Metadata-Flavor": "Google" } })).text(); } catch (x) { runsAs = ""; }
-    res.status(500).json({ error: "Could not send right now", code: String(e.code || ""), detail: String(e.message || "").slice(0, 200), runsAs });
+    res.status(500).json({ error: "Could not send right now" });
    }
   });
 
