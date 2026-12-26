@@ -289,6 +289,14 @@
  },
  {
   "tier": "Official data",
+  "region": "United Kingdom",
+  "name": "GOV.UK – Immigration Rules: statements of changes",
+  "covers": "Student and Graduate route rule changes, effective dates",
+  "frequency": "As published",
+  "url": "https://www.gov.uk/government/collections/immigration-rules-statement-of-changes"
+ },
+ {
+  "tier": "Official data",
   "region": "Finland",
   "name": "Finnish Government / Finnish Immigration Service (Migri)",
   "covers": "Student residence permit rules, language and funding requirements",

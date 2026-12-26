@@ -33,6 +33,14 @@
  },
  {
   "tier": "Official data",
+  "region": "United Kingdom",
+  "name": "GOV.UK – Immigration Rules: statements of changes",
+  "covers": "Student and Graduate route rule changes, effective dates",
+  "frequency": "As published",
+  "url": "https://www.gov.uk/government/collections/immigration-rules-statement-of-changes"
+ },
+ {
+  "tier": "Official data",
   "region": "United States",
   "name": "IIE Open Doors",
   "covers": "International students by origin, level, OPT",

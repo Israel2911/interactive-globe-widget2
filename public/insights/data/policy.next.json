@@ -1,5 +1,20 @@
 [
  {
+  "region": "United Kingdom",
+  "signal": "down",
+  "headline": "UK Graduate visa shortens to 18 months for applications from 1 January 2027",
+  "date": "2027-01-01",
+  "fact": "Under the UK Home Office's Statement of Changes HC 1333 (laid 14 October 2025), the Graduate route is cut from two years to 18 months for graduates of bachelor's, master's and other eligible UK qualifications. The explanatory memorandum says the change applies to applications submitted on or after 1 January 2027, and that PhD graduates continue to receive three years of leave.",
+  "source": "UK Home Office, Statement of Changes HC 1333 and Explanatory Memorandum (14 Oct 2025), GOV.UK; The PIE News (15 Oct 2025)",
+  "url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-1333-14-october-2025/explanatory-memorandum-to-the-statement-of-changes-to-the-immigration-rules-hc-1333-14-october-2025-accessible",
+  "analysis": "Our analysis: the UK remains a well-established study destination, and 18 months still gives eligible graduates time to gain UK work experience after their degree. Students considering a UK master's, including as a next step after study in Malaysia or elsewhere in the region, may want to factor the shorter window into their career and cost planning. Doctoral graduates keep the three-year period.",
+  "lookout": [
+   "How UK employers and university careers services respond to the 18-month window",
+   "Any further Home Office Statements of Changes to the Student or Graduate routes during 2027",
+   "Check UK Visas and Immigration (gov.uk) for the current Graduate route rules; this is not legal or immigration advice"
+  ]
+ },
+ {
   "region": "Malaysia",
   "signal": "mixed",
   "headline": "Malaysia moves its digital arrival card to MyNIISe 2.0 from 1 January 2027",
@@ -147,22 +162,6 @@
    "Which Southeast Asian universities, including in Malaysia, join funded capacity-building or Erasmus Mundus projects for 2027",
    "How UK universities use their return to Erasmus+ for partnerships beyond Europe",
    "Check the European Commission's Erasmus+ Programme Guide and the relevant government immigration authority for current rules; this is not legal or immigration advice"
-  ]
- },
- {
-  "region": "United States",
-  "signal": "up",
-  "headline": "US court strikes down fixed four-year limit on student stays",
-  "date": "2026-11-16",
-  "fact": "A federal judge struck down the DHS rule that would have replaced 'duration of status' with fixed admission periods for F-1 and J-1 visa holders. On 2 December 2026 the Senate voted 52–46 not to take up a resolution on the rule. Students who keep their status can still stay for the length of their program.",
-  "source": "Boundless weekly immigration news (4 Dec 2026)",
-  "url": "https://www.boundless.com/blog/boundless-weekly-immigration-news",
-  "analysis": "Our analysis: this removes a near-term source of uncertainty for students on longer programs, such as PhDs or degrees with co-op years. The ruling could still be appealed, so it is a relief rather than a settled outcome.",
-  "lookout": [
-   "Whether DHS appeals the ruling or proposes a new rule",
-   "Guidance from your university's international office on any change to I-20 or DS-2019 dates",
-   "Separate US policy changes on OPT and H-1B that affect work after study",
-   "Check the US Department of State, DHS Study in the States and your university's international office for the current rules; this is not legal or immigration advice"
   ]
  },
  {
